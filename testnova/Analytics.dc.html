@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Performance and weekly report</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.tr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;align-items:end;height:170px}
+.tr div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.tr span.b{width:100%;max-width:32px;border-radius:4px 4px 1px 1px;background:var(--primary)}
+.sb{display:grid;grid-template-columns:150px minmax(0,1fr) 54px 70px;gap:10px;align-items:center;font-size:13px;padding:6px 0}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="analytics" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>{{ title }}</h1><p class="sub" style="margin-top: 4px">{{ sub }}</p></div><div class="seg" role="group" aria-label="View"><sc-for list="{{ views }}" as="v" hint-placeholder-count="2"><button class="{{ v.cls }}" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}">{{ v.l }}</button></sc-for></div></div>
+
+<sc-if value="{{ vP }}">
+<div class="row"><label for="ex" class="lbl">Exam lens</label><select id="ex" class="select" style="width: 200px" value="{{ ex }}" onChange="{{ onEx }}"><option value="g1">TGPSC Group I</option><option value="upsc">UPSC CSE</option><option value="all">All exams combined</option></select><span class="hint">{{ attempts }}</span></div>
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ k.acc }}%</b><span>accuracy, last 30 days</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ k.spd }}</b><span>avg seconds per question</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ k.ret }}%</b><span>retention (7+ days later)</span></div></div>
+<div class="card tight"><div class="kpi"><b>18%</b><span>mistake recurrence (was 31%)</span></div></div>
+</div>
+<div class="grid g2">
+<section class="card"><div class="card-h"><h2>Is my accuracy improving?</h2><span class="tag outline">weekly, last 10 weeks</span></div>
+<div class="tr" role="img" aria-label="{{ trDesc }}"><sc-for list="{{ trend }}" as="t" hint-placeholder-count="10"><div><span class="num" style="font-size: 11px">{{ t.v }}</span><span class="b" style="height: {{ t.h }}"></span><span style="font-size: 10.5px" class="muted">{{ t.w }}</span></div></sc-for></div></section>
+<section class="card"><h2>Where am I strong or weak?</h2>
+<div class="sb" style="padding-top: 0"><span class="eyebrow">Subject</span><span class="eyebrow">Accuracy</span><span class="eyebrow">Acc.</span><span class="eyebrow">Attempts</span></div>
+<sc-for list="{{ subj }}" as="r" hint-placeholder-count="6"><div class="sb"><span>{{ r.l }}</span><div class="{{ r.bar }}"><span style="width: {{ r.w }}"></span></div><span class="num">{{ r.a }}%</span><span class="num hint">{{ r.n }}</span></div></sc-for></section>
+</div>
+<div class="grid g3">
+<section class="card"><h2>By difficulty</h2><sc-for list="{{ diff }}" as="r" hint-placeholder-count="3"><div class="sb" style="grid-template-columns: 90px minmax(0,1fr) 50px"><span>{{ r.l }}</span><div class="bar thin"><span style="width: {{ r.w }}"></span></div><span class="num">{{ r.a }}%</span></div></sc-for></section>
+<section class="card"><h2>Plan &amp; revision adherence</h2><div class="kpi"><b>82%</b><span>planned tasks completed (4 weeks)</span></div><div class="kpi"><b>88%</b><span>revisions done on time</span></div></section>
+<section class="card"><h2>Recommended actions</h2><sc-for list="{{ recs }}" as="r" hint-placeholder-count="3"><a class="li" href="{{ r.h }}" style="color: var(--ink); text-decoration: none; font-size: 13px"><span class="tag {{ r.tone }}">{{ r.k }}</span>{{ r.t }}</a></sc-for></section>
+</div>
+</sc-if>
+
+<sc-if value="{{ vW }}">
+<div class="row"><button class="btn btn-sm" onClick="{{ prevW }}" disabled="{{ firstW }}">Previous week</button><b>{{ wk.l }}</b><button class="btn btn-sm" onClick="{{ nextW }}" disabled="{{ lastW }}">Next week</button><span class="spacer"></span><button class="btn btn-sm" onClick="{{ dl }}">{{ dlL }}</button></div>
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ wk.h }} h</b><span>studied</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ wk.q }}</b><span>questions · {{ wk.a }}% accuracy</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ wk.t }}</b><span>topics completed</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ wk.d }}/7</b><span>study days</span></div></div>
+</div>
+<div class="grid g-main">
+<section class="card"><h2>Day by day</h2>
+<sc-for list="{{ wk.days }}" as="d" hint-placeholder-count="7"><div class="li" style="align-items: flex-start"><b style="width: 64px; font-size: 13px">{{ d.d }}</b><span style="flex: 1 1 auto; font-size: 13px">{{ d.n }}</span><span class="num hint">{{ d.h }}</span></div></sc-for></section>
+<section class="card"><h2>Weekly goal review</h2>
+<sc-for list="{{ goals }}" as="g" hint-placeholder-count="3"><label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ g.done }}" onChange="{{ g.toggle }}">{{ g.l }}</label></sc-for>
+<div class="divider"></div><h3>Next week, suggested</h3><p class="sub" style="font-size: 13px">Finish Articles 32–35, start Judiciary, and move the Telangana Movement reading to two 20-minute slots.</p>
+<a class="btn btn-sm" href="Planner.dc.html">Apply to plan</a>
+<p class="hint">This report also arrives on Sunday evening by in-app notification, and by WhatsApp or SMS if you turned those on in Settings.</p></section>
+</div>
+</sc-if>
+<p class="demo-note">Demonstration data consistent with Overview and the tracker.</p>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-19" screen-name="Performance analytics" context="View: {{ view }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { view:'p', ex:'g1', w:1, goals:[true,false,false], dl:false }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const EX = { g1:{ acc:74, spd:52, ret:76, n:'1,240 attempts', tr:[58,61,63,62,66,68,70,71,73,74] }, upsc:{ acc:61, spd:71, ret:70, n:'310 UPSC-pattern attempts', tr:[48,50,52,51,54,55,57,58,60,61] }, all:{ acc:71, spd:56, ret:75, n:'1,860 attempts', tr:[56,58,60,60,63,65,67,68,70,71] } };
+    const e = EX[s.ex];
+    const SB = { g1:[['Indian Polity',82,420],['Telangana History',76,260],['Economy',68,210],['Geography',61,150],['Reasoning',58,120],['Environment',49,80]], upsc:[['Indian Polity',66,140],['Economy',60,70],['Geography',55,40],['Environment',44,30],['Sci & Tech',41,20],['History',57,10]], all:[['Indian Polity',79,600],['Telangana History',76,260],['Economy',66,300],['Geography',60,220],['Reasoning',58,180],['Environment',47,140]] };
+    const WEEKS = [
+      { l:'25 Nov–1 Dec', h:21.5, q:318, a:72, t:3, d:6, days:[['Wed','Union & territory; 40 Qs','3.4 h'],['Thu','Rest','—'],['Fri','Economy: inflation basics','3.8 h'],['Sat','Polity mock (50 Qs, 68%)','4.0 h'],['Sun','Weekly revision','3.2 h'],['Mon','Directive Principles','3.5 h'],['Tue','Preamble +30 revision; Citizenship new','3.6 h']] },
+      { l:'2–8 Dec', h:20.2, q:301, a:73, t:3, d:6, days:[['Wed','Fundamental Rights Arts 12–18; 42 Qs (71%)','3.5 h'],['Thu','Arts 19–22; 55 Qs (68%)','3.8 h'],['Fri','Rest','—'],['Sat','Arts 23–28; 61 Qs (74%)','4.1 h'],['Sun','Arts 29–30; weekly revision; 48 Qs (70%)','3.2 h'],['Mon','Judiciary first study; DPSP +7; Inflation (70 Qs, 77%)','4.4 h'],['Tue','In progress: Art 32 (25 Qs so far)','1.2 h']] }
+    ];
+    const wk0 = WEEKS[s.w]; const wk = { ...wk0, days: wk0.days.map(([d, n, h]) => ({ d, n, h })) };
+    const GL = ['Finish Fundamental Rights (all 10 microtopics)','Complete 6 of 7 daily revisions','Take one cross-exam challenge'];
+    return {
+      crumbs: [{ label:'Intelligence', href:'CrossExam.dc.html' }, { label: s.view === 'p' ? 'Performance analytics' : 'Weekly report' }], view: s.view,
+      title: s.view === 'p' ? 'Performance analytics' : 'Weekly report', sub: s.view === 'p' ? 'Each chart answers one question about your preparation.' : 'What you did, subject by subject, and what to change next week.',
+      views: [['p','Performance'],['w','Weekly report']].map(([k, l]) => ({ l, on: s.view === k, cls: s.view === k ? 'on' : '', pick: () => set({ view:k }) })), vP: s.view === 'p', vW: s.view === 'w',
+      ex: s.ex, onEx: (ev) => set({ ex: ev.target.value }), attempts: e.n, k: e,
+      trend: e.tr.map((v, i) => ({ v: v + '%', h: Math.round(v * 1.6) + 'px', w: 'W' + (i + 1) })), trDesc: 'Weekly accuracy: ' + e.tr.join('%, ') + '%',
+      subj: SB[s.ex].map(([l, a, n]) => ({ l, a, n, w: a + '%', bar: 'bar thin' + (a < 55 ? ' amber' : a >= 75 ? ' ok' : '') })),
+      diff: [['Easy',88],['Medium',72],['Hard',51]].map(([l, a]) => ({ l, a: s.ex === 'upsc' ? a - 12 : a, w: (s.ex === 'upsc' ? a - 12 : a) + '%' })),
+      recs: [['Weakest','Environment: start with Protected Areas (10 mapped PYQs)','Syllabus.dc.html','bad'],['Pattern','Statement-based questions: 15-question drill','Practice.dc.html','amber'],['Retention','Citizenship recall at 54%: revise today','Revision.dc.html','primary']].map(([k, t, h, tone]) => ({ k, t, h, tone })),
+      wk, firstW: s.w === 0, lastW: s.w === WEEKS.length - 1, prevW: () => set({ w: s.w - 1, dl:false }), nextW: () => set({ w: s.w + 1, dl:false }),
+      dlL: s.dl ? 'Saved as PDF' : 'Download report', dl: () => set({ dl:true }),
+      goals: GL.map((l, i) => ({ l, done: s.goals[i], toggle: () => { const g = s.goals.slice(); g[i] = !g[i]; set({ goals:g }); } }))
+    };
+  }
+}
+</script>
+</body>
+</html>

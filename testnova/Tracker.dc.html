@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Syllabus tracker</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.ex{appearance:none;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;min-width:0}
+.ex:hover{border-color:var(--line-strong)}
+.ex.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.ex b{font-family:var(--font-head);font-size:22px;font-variant-numeric:tabular-nums}
+.mx{display:grid;grid-template-columns:150px repeat(5,minmax(56px,1fr));gap:4px;align-items:center;min-width:520px}
+.mx-h{font-size:11.5px;font-weight:600;color:var(--ink-3);text-align:center;padding:4px 0}
+.mx-h.on{color:var(--primary-strong)}
+.trend{display:flex;align-items:flex-end;gap:6px;height:120px}
+.trend span{flex:1 1 0;border-radius:4px 4px 1px 1px;background:var(--primary);min-height:3px}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="tracker" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px"><h1>Syllabus tracker</h1><p class="sub" style="margin-top: 4px">You study each concept once. Its progress lands in every exam that tests it.</p></div>
+<div class="seg" role="group" aria-label="Metric"><sc-for list="{{ metrics }}" as="m" hint-placeholder-count="2"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></sc-for></div>
+</div>
+
+<div class="grid g3" style="grid-template-columns: repeat(auto-fill, minmax(190px, 1fr))">
+<sc-for list="{{ exams }}" as="e" hint-placeholder-count="9">
+<button class="{{ e.cls }}" aria-pressed="{{ e.on }}" onClick="{{ e.pick }}">
+<span class="row" style="justify-content: space-between; width: 100%"><span style="font-weight: 600; font-size: 13px">{{ e.name }}</span><sc-if value="{{ e.primary }}"><span class="tag primary">Primary</span></sc-if></span>
+<b>{{ e.v }}%</b>
+<div class="{{ e.bar }}" style="width: 100%"><span style="width: {{ e.w }}"></span></div>
+<span class="hint">{{ e.note }}</span>
+</button>
+</sc-for>
+</div>
+
+<div class="grid g-main">
+<section class="card" aria-labelledby="mx-h">
+<div class="card-h"><div><h2 id="mx-h">Subject completion by exam</h2><p class="muted" style="font-size: 12.5px">Same studied concepts, different share of each exam’s subject scope</p></div><span class="tag outline">{{ metricLabel }}</span></div>
+<div style="overflow-x: auto">
+<div class="mx" role="table" aria-label="Subject completion by exam">
+<span></span>
+<sc-for list="{{ cols }}" as="c" hint-placeholder-count="5"><span class="{{ c.cls }}" role="columnheader">{{ c.l }}</span></sc-for>
+<sc-for list="{{ matrix }}" as="r" hint-placeholder-count="9">
+<span style="font-size: 13px; font-weight: 500" role="rowheader">{{ r.s }}</span>
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5"><span class="heat {{ c.h }}" role="cell" title="{{ c.t }}">{{ c.v }}</span></sc-for>
+</sc-for>
+</div>
+</div>
+<div class="row" style="gap: 6px; font-size: 11.5px; color: var(--ink-3)"><span>Less</span><span class="heat h0" style="width: 22px; height: 14px"></span><span class="heat h1" style="width: 22px; height: 14px"></span><span class="heat h2" style="width: 22px; height: 14px"></span><span class="heat h3" style="width: 22px; height: 14px"></span><span class="heat h4" style="width: 22px; height: 14px"></span><span>More</span><span class="spacer"></span><span>N/A = not in that exam’s syllabus</span></div>
+</section>
+
+<section class="card" aria-labelledby="why-h">
+<h2 id="why-h">Why {{ sel.name }} is at {{ sel.v }}%</h2>
+<p class="hint">P = Σ (weight × completion) ÷ Σ weight, over subjects in this exam’s syllabus. Weights come from the exam’s syllabus and PYQ share.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Subject</th><th>Weight</th><th>Done</th><th>Adds</th></tr></thead><tbody>
+<sc-for list="{{ contrib }}" as="c" hint-placeholder-count="9"><tr><td>{{ c.s }}</td><td class="num">{{ c.w }}</td><td class="num">{{ c.c }}</td><td class="num" style="font-weight: 600">{{ c.a }}</td></tr></sc-for>
+</tbody></table></div>
+<p style="font-size: 13px">{{ whyText }}</p>
+</section>
+</div>
+
+<div class="grid g3">
+<section class="card" aria-labelledby="st-h">
+<h2 id="st-h">Concept states · {{ sel.short }}</h2>
+<sc-for list="{{ states }}" as="s" hint-placeholder-count="4">
+<div class="col" style="gap: 4px"><div class="row" style="justify-content: space-between"><span style="font-size: 13px">{{ s.l }}</span><b class="num">{{ s.n }}</b></div><div class="{{ s.bar }}"><span style="width: {{ s.w }}"></span></div></div>
+</sc-for>
+<p class="hint">Of {{ sel.concepts }} concepts in this exam’s scope.</p>
+</section>
+<section class="card" aria-labelledby="tr-h">
+<div class="card-h"><h2 id="tr-h">Progress over 10 weeks</h2><span class="tag">{{ sel.short }}</span></div>
+<div class="trend" role="img" aria-label="{{ trendDesc }}"><sc-for list="{{ trend }}" as="t" hint-placeholder-count="10"><span style="height: {{ t }}"></span></sc-for></div>
+<div class="row" style="justify-content: space-between; font-size: 11.5px; color: var(--ink-3)"><span>6 Oct</span><span>this week</span></div>
+</section>
+<section class="card" aria-labelledby="gap-h">
+<h2 id="gap-h">Biggest gaps · {{ sel.short }}</h2>
+<sc-for list="{{ gaps }}" as="g" hint-placeholder-count="4"><div class="li"><span style="flex: 1 1 auto; font-size: 13px">{{ g.l }}</span><span class="tag {{ g.tone }}">{{ g.t }}</span></div></sc-for>
+<a class="btn btn-sm" href="CrossExam.dc.html">Plan a bridge</a>
+</section>
+</div>
+<p class="demo-note">Demonstration data, internally consistent with Overview and the topic workspace. In the live product these come from verified concept mappings.</p>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-07" screen-name="Syllabus tracker" context="{{ fbCtx }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel:'g1', metric:'syl' }; }
+  renderVals() {
+    const s = this.state;
+    const SUB = ['Indian Polity','Indian History','Geography','Indian Economy','Telangana History','Reasoning','Environment','Science & Tech','Current Affairs'];
+    const C = { g1:[80,45,30,40,60,20,10,5,15], upsc:[65,35,25,30,null,15,8,4,12], g2:[95,55,40,50,70,25,12,6,15], si:[100,60,45,55,65,20,15,8,18], g4:[96,58,44,52,72,30,null,10,20] };
+    const W = { g1:[9,13,15,11,8,6,13,10,15], upsc:[8,15,13,11,0,0,17,21,15], g2:[10,9,6,11,14,17,12,11,10], si:[11,11,6,6,8,29,4,17,8], g4:[12,12,10,13,13,22,0,12,6] };
+    const E = [
+      ['g1','TGPSC Group I','Group I',32,24,true,2480],['g4','TGPSC Group IV','Group IV',48,36,false,1120],['g3','TGPSC Group III','Group III',43,33,false,1310],
+      ['g2','TGPSC Group II','Group II',40,30,false,1890],['si','Telangana SI','TG SI',38,29,false,1260],['apsi','AP SI','AP SI',34,26,false,1240],
+      ['ap1','APPSC Group I','APPSC G1',27,21,false,2390],['capf','UPSC CAPF (AC)','CAPF',24,18,false,1650],['upsc','UPSC CSE Prelims','UPSC',21,16,false,2900]
+    ];
+    const syl = s.metric === 'syl';
+    const exams = E.map(e => { const v = syl ? e[3] : e[4]; return { name:e[1], primary:e[5], v, w: v + '%', on: s.sel === e[0], cls: 'ex' + (s.sel === e[0] ? ' on' : ''), bar: 'bar thin' + (e[5] ? '' : ' lens'), note: C[e[0]] ? 'Tap for subject breakdown' : 'Headline only in this demo', pick: () => this.setState({ sel: C[e[0]] ? e[0] : s.sel }) }; });
+    const ek = ['g1','upsc','g2','si','g4'];
+    const cols = ek.map(k => ({ l: E.find(e => e[0] === k)[2], cls: 'mx-h' + (k === s.sel ? ' on' : '') }));
+    const adj = syl ? 1 : 0.76;
+    const h = (v) => v === null ? 'h0' : v >= 80 ? 'h4' : v >= 55 ? 'h3' : v >= 35 ? 'h2' : v > 0 ? 'h1' : 'h0';
+    const matrix = SUB.map((sb, i) => ({ s: sb, cells: ek.map(k => { const raw = C[k][i]; const v = raw === null ? null : Math.round(raw * adj); return { v: v === null ? 'N/A' : v + '%', h: h(v), t: sb + ' · ' + k + ': ' + (v === null ? 'not in syllabus' : v + '%') }; }) }));
+    const sk = s.sel;
+    const se = E.find(e => e[0] === sk);
+    const contrib = SUB.map((sb, i) => ({ s: sb, w: W[sk][i], c: C[sk][i] === null ? 'N/A' : Math.round(C[sk][i] * adj) + '%', raw: C[sk][i] === null || W[sk][i] === 0 ? 0 : W[sk][i] * C[sk][i] * adj / 100 }))
+      .filter(r => r.w > 0).map(r => ({ ...r, a: r.raw.toFixed(1) }));
+    const total = contrib.reduce((a, r) => a + r.raw, 0);
+    const top = contrib.slice().sort((a, b) => b.raw - a.raw)[0];
+    const WHY = { g1:'Polity is nearly done, but Group I spreads its weight widely: Geography, Environment and Current Affairs carry 43 of 100 and are under 31% done.', upsc:'UPSC puts 38 of 100 on Environment and Science & Tech, the two subjects you have barely started, and has no Telangana History to count your strongest state subject.', g2:'Telangana History and Reasoning weigh more in Group II, and both are ahead of your Group I average.', si:'SI is driven by Reasoning (29 of 100). Your Polity is complete for SI, but Reasoning is at 20%.', g4:'Group IV leans on Polity and Telangana topics you have largely finished, so it is your highest figure.' };
+    const conc = se[6];
+    const studied = Math.round(conc * se[3] / 100), mastered = Math.round(studied * 0.42), rev = Math.round(studied * 0.23);
+    const states = [['Mastered',mastered,'bar ok thin'],['Studied, not yet mastered',studied - mastered - rev,'bar thin'],['Needs revision',rev,'bar amber thin'],['Unexplored',conc - studied,'bar thin']].map(([l, n, bar]) => ({ l, n, bar, w: Math.round(n / conc * 100) + '%' }));
+    const fin = syl ? se[3] : se[4];
+    const trendV = [0.36,0.42,0.5,0.55,0.61,0.68,0.74,0.82,0.92,1].map(f => Math.round(fin * f));
+    const trend = trendV.map(v => Math.round(v / 50 * 118) + 'px');
+    const GAP = { g1:[['Environment & Ecology','10% done','bad'],['Science & Technology','5% done','bad'],['Geography','30% done','amber'],['Judicial doctrines (Polity)','Not started','amber']], upsc:[['Science & Technology','4% done','bad'],['Environment & Ecology','8% done','bad'],['World geography','UPSC-specific','amber'],['Statement-based practice','60% accuracy','amber']], g2:[['Paper III: Telangana economy','Not started','bad'],['Reasoning','25% done','amber'],['Environment','12% done','amber'],['Science basics','6% done','amber']], si:[['Reasoning & mental ability','20% done','bad'],['Arithmetic','Not started','bad'],['Science basics','8% done','amber'],['Current affairs (state)','18% done','amber']], g4:[['Mental ability','30% done','bad'],['Science basics','10% done','amber'],['Current affairs','20% done','amber'],['Secretarial abilities','Not mapped yet','']] };
+    return {
+      crumbs: [{ label:'Preparation', href:'Syllabus.dc.html' }, { label:'Syllabus tracker' }],
+      metrics: [['syl','Syllabus completion'],['pyq','PYQ-weighted mastery']].map(([k, l]) => ({ l, on: s.metric === k, cls: s.metric === k ? 'on' : '', pick: () => this.setState({ metric:k }) })),
+      metricLabel: syl ? 'Syllabus completion' : 'PYQ-weighted mastery',
+      exams, cols, matrix, contrib,
+      sel: { name: se[1], short: se[2], v: Math.round(total), concepts: conc },
+      whyText: WHY[sk] + ' Largest contributor: ' + top.s + ' (' + top.a + ' points).',
+      states, trend, trendDesc: se[2] + ' weekly progress from ' + trendV[0] + '% to ' + trendV[9] + '%',
+      gaps: GAP[sk].map(([l, t, tone]) => ({ l, t, tone })),
+      fbCtx: 'Exam: ' + se[1] + ' · metric: ' + (syl ? 'syllabus completion' : 'PYQ-weighted mastery')
+    };
+  }
+}
+</script>
+</body>
+</html>

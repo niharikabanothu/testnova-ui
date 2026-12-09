@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Study plan</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.wkg{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:8px;min-width:1080px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:420px}
+.day.today{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.day.over{border-color:var(--lens);background:var(--lens-soft)}
+.day.rest{background:var(--surface-2)}
+.blk{appearance:none;text-align:left;width:100%;border:1px solid var(--line);border-left-width:3px;background:var(--surface);border-radius:8px;padding:8px 9px;display:flex;flex-direction:column;gap:3px;cursor:grab;font-size:12.5px}
+.blk:hover{box-shadow:var(--shadow-md)}
+.blk.done{opacity:.55}
+.blk.missed{border-style:dashed}
+.blk.sel{outline:2px solid var(--primary);outline-offset:1px}
+.k-new{border-left-color:var(--primary)}.k-rev{border-left-color:var(--amber)}.k-rec{border-left-color:var(--danger)}.k-x{border-left-color:var(--lens)}.k-own{border-left-color:var(--ink-3)}.k-mock{border-left-color:var(--violet)}
+.cap{height:4px;border-radius:9px;background:var(--surface-3);overflow:hidden}
+.cap span{display:block;height:100%;background:var(--primary)}
+.mon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="plan" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 380px"><h1>Study plan</h1><p class="sub" style="margin-top: 4px">Week of 7–13 December · you stay in control of every block</p></div>
+<div class="field"><span class="lbl" id="mode-l">Planning mode</span><div class="seg" role="group" aria-labelledby="mode-l"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></sc-for></div></div>
+<button class="btn btn-primary" onClick="{{ openAdd }}">Add task</button>
+</div>
+<div class="callout" style="font-size: 13px"><span>{{ modeText }}</span></div>
+
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ weekMin }}</b><span>planned minutes this week</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ doneN }}/{{ totalN }}</b><span>blocks completed</span></div></div>
+<div class="card tight"><div class="kpi"><b>82%</b><span>plan adherence, last 4 weeks</span></div></div>
+<div class="card tight" style="flex-direction: row; align-items: center; justify-content: space-between">
+<div class="kpi"><b>{{ missedN }}</b><span>missed blocks</span></div>
+<button class="btn btn-sm" onClick="{{ reschedule }}" disabled="{{ noMissed }}">Reschedule missed</button>
+</div>
+</div>
+
+<section class="card" style="padding: 14px" aria-label="Weekly timetable">
+<div class="card-h"><div class="seg" role="group" aria-label="View"><sc-for list="{{ views }}" as="v" hint-placeholder-count="3"><button class="{{ v.cls }}" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}">{{ v.l }}</button></sc-for></div>
+<span class="hint">Drag blocks between days, or select a block and use “Move to”.</span></div>
+<sc-if value="{{ viewWeek }}">
+<div style="overflow-x: auto">
+<div class="wkg">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<div class="{{ d.cls }}" onDragOver="{{ d.over }}" onDragLeave="{{ d.leave }}" onDrop="{{ d.drop }}" aria-label="{{ d.label }}">
+<div class="row" style="justify-content: space-between"><b style="font-size: 13px">{{ d.name }}</b><span class="muted num" style="font-size: 11.5px">{{ d.load }}</span></div>
+<div class="cap" title="{{ d.capT }}"><span style="width: {{ d.capW }}; background: {{ d.capC }}"></span></div>
+<sc-if value="{{ d.rest }}"><div class="empty" style="padding: 20px 4px"><b style="color: var(--ink-2)">Rest day</b><span style="font-size: 12px">Planned, not missed.</span></div></sc-if>
+<sc-for list="{{ d.blocks }}" as="b" hint-placeholder-count="3">
+<button class="{{ b.cls }}" draggable="true" onDragStart="{{ b.drag }}" onClick="{{ b.select }}" aria-pressed="{{ b.sel }}">
+<span style="font-weight: 600">{{ b.t }}</span>
+<span class="muted">{{ b.meta }}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ viewMonth }}">
+<div class="mon">
+<sc-for list="{{ month }}" as="m" hint-placeholder-count="4"><div class="well col" style="gap: 6px"><span class="eyebrow">{{ m.w }}</span><b>{{ m.f }}</b><span class="hint">{{ m.d }}</span><div class="bar thin"><span style="width: {{ m.p }}"></span></div></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ viewDay }}">
+<div class="col" style="gap: 8px">
+<sc-for list="{{ todayBlocks }}" as="b" hint-placeholder-count="5"><div class="li"><span class="tag {{ b.tone }}">{{ b.k }}</span><span style="flex: 1 1 auto; font-weight: 600">{{ b.t }}</span><span class="muted num">{{ b.min }} min</span><button class="btn btn-sm" onClick="{{ b.toggleDone }}">{{ b.doneLabel }}</button></div></sc-for>
+</div>
+</sc-if>
+</section>
+
+<div class="grid g-main">
+<section class="card" aria-labelledby="sel-h">
+<sc-if value="{{ hasSel }}">
+<div class="card-h"><h2 id="sel-h">{{ sb.t }}</h2><span class="tag {{ sb.tone }}">{{ sb.k }}</span></div>
+<p class="sub" style="font-size: 13px">{{ sb.meta }} · {{ sb.origin }}</p>
+<div class="row">
+<div class="field" style="flex-direction: row; align-items: center; gap: 8px"><label for="mv">Move to</label><select id="mv" class="select" style="width: 160px" value="{{ sb.day }}" onChange="{{ moveSel }}"><sc-for list="{{ dayOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div>
+<div class="field" style="flex-direction: row; align-items: center; gap: 8px"><label for="dur">Minutes</label><input id="dur" type="number" min="10" max="240" step="5" class="input" style="width: 90px" value="{{ sb.min }}" onChange="{{ durSel }}"></div>
+<button class="btn" onClick="{{ doneSel }}">{{ sb.doneLabel }}</button>
+<button class="btn btn-danger" onClick="{{ delSel }}">Remove</button>
+</div>
+</sc-if>
+<sc-if value="{{ noSel }}"><div class="empty"><b style="color: var(--ink)">Select a block</b><span>Move it, change its length, mark it done or remove it.</span></div></sc-if>
+</section>
+<section class="card" aria-labelledby="set-h">
+<h2 id="set-h">Availability &amp; rules</h2>
+<div class="field"><label for="hrs">Study hours on weekdays: {{ hrs }} h</label><input id="hrs" type="range" min="1" max="10" step="0.5" value="{{ hrs }}" onChange="{{ onHrs }}" style="accent-color: var(--primary)"></div>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ restFri }}" onChange="{{ toggleRest }}">Friday is a rest day</label>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ urgency }}" onChange="{{ toggleUrg }}">Exam urgency mode</label>
+<sc-if value="{{ urgency }}"><div class="callout amber" style="font-size: 12.5px">UPSC CSE Prelims is 173 days away. Urgency mode would move 30% of new-learning time to UPSC-only gaps from 31 March (60 days out) while keeping Group I revision intact. Nothing moves until you confirm then.</div></sc-if>
+<p class="hint">Revision allocation: {{ revShare }}% of weekly time · Practice questions: ~{{ qWeek }} this week</p>
+</section>
+</div>
+</div>
+</main>
+</div>
+<sc-if value="{{ addOpen }}">
+<div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="add-h">
+<form class="modal" onSubmit="{{ addSubmit }}" novalidate="novalidate">
+<h2 id="add-h">Add a task</h2>
+<div class="field"><label for="at">What will you study?</label><input id="at" class="input" placeholder="e.g. Parliament · Laxmikanth ch. 22" value="{{ nt }}" onChange="{{ onNt }}"><sc-if value="{{ ntErr }}"><span class="errtxt">Give the task a name.</span></sc-if></div>
+<div class="grid g3" style="gap: 10px">
+<div class="field"><label for="ak">Type</label><select id="ak" class="select" value="{{ nk }}" onChange="{{ onNk }}"><option value="own">Your task</option><option value="new">New learning</option><option value="rev">Revision</option><option value="mock">Mock test</option></select></div>
+<div class="field"><label for="ad">Day</label><select id="ad" class="select" value="{{ nd }}" onChange="{{ onNd }}"><sc-for list="{{ dayOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div>
+<div class="field"><label for="am">Minutes</label><input id="am" type="number" min="10" max="240" step="5" class="input" value="{{ nm }}" onChange="{{ onNm }}"></div>
+</div>
+<div class="row" style="justify-content: flex-end"><button type="button" class="btn" onClick="{{ closeAdd }}">Cancel</button><button type="submit" class="btn btn-primary">Add to plan</button></div>
+</form>
+</div>
+</sc-if>
+<sc-if value="{{ toast }}"><div class="toast" role="status" aria-live="polite">{{ toast }}</div></sc-if>
+<dc-import name="Feedback" screen-id="SCR-STU-05" screen-name="Study plan" context="Week of 7 Dec · mode: {{ mode }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    const B = [
+      ['a1',0,'Directive Principles · revision +7','rev',30,1,1],['a2',0,'Inflation practice · 20 Qs','new',40,1,1],['a3',0,'Wrong-answer recovery','rec',15,1,1],['a4',0,'Constitution: Arts 29–30','new',50,0,1],
+      ['b1',1,'Fundamental Rights · Arts 32–35','new',60,0,0],['b2',1,'Daily mixed revision · 8 topics','rev',75,1,0],['b3',1,'Wrong-answer recovery · 8','rec',15,1,0],['b4',1,'UPSC-lens challenge · FR','x',20,1,0],['b5',1,'Telangana Movement · own notes','own',45,0,0],
+      ['c1',2,'President of India · new','new',60,0,0],['c2',2,'Daily revision','rev',45,1,0],['c3',2,'Recovery','rec',15,1,0],
+      ['d1',3,'Parliament · part 1','new',60,0,0],['d2',3,'Daily revision','rev',40,1,0],['d3',4,'Polity group session · 6 PM','own',60,0,0],
+      ['f1',5,'Polity sectional test · 50 Qs','mock',60,1,0],['f2',5,'Review test mistakes','rec',30,1,0],['f3',5,'Parliament · part 2','new',60,0,0],
+      ['g1',6,'Weekly cumulative revision','rev',60,1,0],['g2',6,'Weekly goal review','own',15,1,0],
+      ['m1',-1,'Geography: Indian rivers practice','new',40,0,0]
+    ];
+    this.state = { mode:'hybrid', view:'week', blocks: B.map(b => ({ id:b[0], day:b[1], t:b[2], k:b[3], min:b[4], auto:!!b[5], done:!!b[6], missed: b[1] === -1 })), sel:'b1', drag:null, overDay:null, hrs:4, restFri:true, urgency:false, addOpen:false, nt:'', nk:'own', nd:'1', nm:45, ntErr:false, toast:'' };
+  }
+  flash(t){ this.setState({ toast:t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast:'' }), 2800); }
+  move(id, day){ this.setState({ blocks: this.state.blocks.map(b => b.id === id ? { ...b, day, missed:false } : b), drag:null, overDay:null }); }
+  renderVals() {
+    const s = this.state;
+    const DN = ['Mon 7','Tue 8','Wed 9','Thu 10','Fri 11','Sat 12','Sun 13'];
+    const KN = { new:['New learning','primary'], rev:['Revision','amber'], rec:['Recovery','bad'], x:['Cross-exam','lens'], own:['Your task',''], mock:['Mock test','violet'] };
+    const cap = (i) => (i === 4 && s.restFri) ? 0 : (i >= 5 ? 5 : s.hrs) * 60;
+    const live = s.blocks.filter(b => b.day >= 0);
+    const days = DN.map((name, i) => {
+      const bl = live.filter(b => b.day === i);
+      const load = bl.reduce((a, b) => a + b.min, 0), c = cap(i);
+      const rest = c === 0 && bl.length === 0;
+      return { name, rest, label: name + ', ' + load + ' of ' + c + ' minutes planned',
+        load: load + '/' + c + 'm', capW: Math.min(100, c ? load / c * 100 : 100) + '%', capC: load > c ? 'var(--danger)' : 'var(--primary)', capT: load > c ? 'Over your available time' : 'Within your available time',
+        cls: 'day' + (i === 1 ? ' today' : '') + (rest || c === 0 ? ' rest' : '') + (s.overDay === i ? ' over' : ''),
+        over: (e) => { e.preventDefault(); if (s.overDay !== i) this.setState({ overDay:i }); },
+        leave: () => this.setState({ overDay:null }),
+        drop: (e) => { e.preventDefault(); if (s.drag) { this.move(s.drag, i); this.flash('Moved to ' + name); } },
+        blocks: bl.map(b => ({ t:b.t, meta: KN[b.k][0] + ' · ' + b.min + ' min' + (b.auto ? ' · auto' : ''), sel: s.sel === b.id,
+          cls: 'blk k-' + b.k + (b.done ? ' done' : '') + (s.sel === b.id ? ' sel' : ''),
+          drag: (e) => { try { e.dataTransfer.setData('text/plain', b.id); } catch(x) {} this.setState({ drag:b.id }); },
+          select: () => this.setState({ sel:b.id }) })) };
+    });
+    const sb0 = s.blocks.find(b => b.id === s.sel);
+    const upd = (f) => this.setState({ blocks: s.blocks.map(b => b.id === s.sel ? { ...b, ...f } : b) });
+    const MT = { manual:'Manual: you place every block. TestNova only reminds you when a revision is due.', ai:'AI-assisted: TestNova drafts the whole week from your targets and history. Review and edit anything before it counts.', hybrid:'Hybrid (recommended): you choose new learning; TestNova adds revision, recovery and cross-exam practice around it. Blocks marked “auto” are TestNova’s.' };
+    const weekMin = live.reduce((a, b) => a + b.min, 0);
+    const revMin = live.filter(b => b.k === 'rev').reduce((a, b) => a + b.min, 0);
+    const missed = s.blocks.filter(b => b.missed);
+    const dayOpts = DN.map((l, i) => ({ v: String(i), l }));
+    return {
+      crumbs: [{ label:'Workspace', href:'Main.dc.html' }, { label:'Study plan' }], mode: s.mode,
+      modes: [['manual','Manual'],['ai','AI-assisted'],['hybrid','Hybrid']].map(([k, l]) => ({ l, on: s.mode === k, cls: s.mode === k ? 'on' : '', pick: () => this.setState({ mode:k }) })),
+      modeText: MT[s.mode],
+      views: [['day','Day'],['week','Week'],['month','Month']].map(([k, l]) => ({ l, on: s.view === k, cls: s.view === k ? 'on' : '', pick: () => this.setState({ view:k }) })),
+      viewWeek: s.view === 'week', viewMonth: s.view === 'month', viewDay: s.view === 'day',
+      days, weekMin, doneN: live.filter(b => b.done).length, totalN: live.length,
+      missedN: missed.length, noMissed: missed.length === 0,
+      reschedule: () => { const loads = DN.map((_, i) => ({ i, l: live.filter(b => b.day === i).reduce((a, b) => a + b.min, 0) - cap(i) })).filter(d => d.i > 1 && cap(d.i) > 0).sort((a, b) => a.l - b.l); const t = loads[0].i; this.setState({ blocks: s.blocks.map(b => b.missed ? { ...b, day:t, missed:false } : b) }); this.flash('Missed block moved to ' + DN[t] + ', your lightest day'); },
+      month: [['Week 1 · 30 Nov','Polity: Constitution core','62 / 70 blocks done','88%'],['Week 2 · 7 Dec','FR, President, Parliament',live.filter(b => b.done).length + ' / ' + live.length + ' blocks done',(live.length ? Math.round(live.filter(b => b.done).length / live.length * 100) : 0) + '%'],['Week 3 · 14 Dec','Judiciary, Federalism','Planned','0%'],['Week 4 · 21 Dec','Polity mock + Economy start','Planned','0%']].map(([w, f, d, p]) => ({ w, f, d, p })),
+      todayBlocks: live.filter(b => b.day === 1).map(b => ({ t:b.t, k:KN[b.k][0], tone:KN[b.k][1], min:b.min, doneLabel: b.done ? 'Undo' : 'Done', toggleDone: () => this.setState({ blocks: s.blocks.map(x => x.id === b.id ? { ...x, done: !x.done } : x) }) })),
+      hasSel: !!sb0, noSel: !sb0,
+      sb: sb0 ? { t:sb0.t, k:KN[sb0.k][0], tone:KN[sb0.k][1], meta: sb0.min + ' min', day: String(sb0.day), min: sb0.min, origin: sb0.auto ? 'added by TestNova (hybrid mode)' : 'added by you', doneLabel: sb0.done ? 'Mark not done' : 'Mark done' } : {},
+      dayOpts,
+      moveSel: (e) => { upd({ day: Number(e.target.value), missed:false }); this.flash('Moved to ' + DN[Number(e.target.value)]); },
+      durSel: (e) => upd({ min: Math.max(10, Number(e.target.value) || 10) }),
+      doneSel: () => upd({ done: !sb0.done }),
+      delSel: () => { this.setState({ blocks: s.blocks.filter(b => b.id !== s.sel), sel:null }); this.flash('Block removed'); },
+      hrs: s.hrs, onHrs: (e) => this.setState({ hrs: Number(e.target.value) }),
+      restFri: s.restFri, toggleRest: () => this.setState({ restFri: !s.restFri }),
+      urgency: s.urgency, toggleUrg: () => this.setState({ urgency: !s.urgency }),
+      revShare: weekMin ? Math.round(revMin / weekMin * 100) : 0, qWeek: 290,
+      addOpen: s.addOpen, openAdd: () => this.setState({ addOpen:true, ntErr:false }), closeAdd: () => this.setState({ addOpen:false }),
+      nt: s.nt, onNt: (e) => this.setState({ nt: e.target.value }), ntErr: s.ntErr, nk: s.nk, onNk: (e) => this.setState({ nk: e.target.value }), nd: s.nd, onNd: (e) => this.setState({ nd: e.target.value }), nm: s.nm, onNm: (e) => this.setState({ nm: Number(e.target.value) }),
+      addSubmit: (e) => { e.preventDefault(); if (!s.nt.trim()) { this.setState({ ntErr:true }); return; } const id = 'n' + Date.now(); this.setState({ blocks: s.blocks.concat([{ id, day:Number(s.nd), t:s.nt.trim(), k:s.nk, min:s.nm || 30, auto:false, done:false }]), addOpen:false, nt:'', sel:id }); this.flash('Task added to ' + DN[Number(s.nd)]); },
+      toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

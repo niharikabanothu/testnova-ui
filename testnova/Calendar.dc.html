@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Exam calendar</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line);min-width:760px}
+.cal-h{font-size:11.5px;font-weight:600;color:var(--ink-3);padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-2)}
+.cell{min-height:112px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px;background:var(--surface)}
+.cell.out{background:var(--surface-2)}
+.cell.today{box-shadow:inset 0 0 0 2px var(--primary)}
+.dn{font-size:12px;font-weight:600;color:var(--ink-2)}
+.ev{appearance:none;text-align:left;width:100%;border:1px solid transparent;border-radius:5px;padding:3px 6px;font-size:11.5px;font-weight:500;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.tent{border-style:dashed}
+.ev.user{border-style:dotted}
+.t-exam{background:var(--primary-soft);color:var(--primary-strong);border-color:var(--primary)}
+.t-deadline{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.t-notif{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+.t-study{background:var(--surface-2);color:var(--ink-2);border-color:var(--line-strong)}
+.t-rev{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.t-mock{background:var(--violet-soft);color:var(--violet);border-color:transparent}
+.t-mentor{background:var(--lens-soft);color:var(--lens);border-color:var(--lens)}
+.tl{position:relative;height:120px;border-top:2px solid var(--line-strong);margin:40px 12px 8px}
+.tl-m{position:absolute;top:-2px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:130px;text-align:center}
+.tl-dot{width:14px;height:14px;border-radius:50%;margin-top:-8px;border:2px solid var(--surface)}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="calendar" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 380px"><h1>Exam calendar</h1><p class="sub" style="margin-top: 4px">Exams, deadlines and your study in one place</p></div>
+<div class="seg" role="group" aria-label="View"><sc-for list="{{ views }}" as="v" hint-placeholder-count="3"><button class="{{ v.cls }}" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}">{{ v.l }}</button></sc-for></div>
+<button class="btn btn-primary" onClick="{{ openAdd }}">Add event</button>
+</div>
+
+<sc-if value="{{ conflict }}">
+<div class="callout amber" style="align-items: center; flex-wrap: wrap; font-size: 13px">
+<span style="flex: 1 1 420px"><b>Conflict on Fri 11 Dec:</b> your Polity group session (6 PM) falls on your planned rest day.</span>
+<button class="btn btn-sm" onClick="{{ keepBoth }}">Keep session, rest Saturday morning</button>
+<button class="btn btn-sm" onClick="{{ keepRest }}">Keep rest day</button>
+</div>
+</sc-if>
+
+<div class="row" style="gap: 6px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="7"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}"><span class="dot" style="background: {{ f.c }}"></span>{{ f.l }}</button></sc-for>
+<span class="spacer"></span>
+<span class="row" style="gap: 10px; font-size: 12px; color: var(--ink-3)"><span class="ev t-exam" style="width: auto; cursor: default">Official · solid</span><span class="ev t-exam tent" style="width: auto; cursor: default">Tentative · dashed</span><span class="ev t-study user" style="width: auto; cursor: default">Yours · dotted</span></span>
+</div>
+
+<div class="grid g-main">
+<section class="card" style="padding: 14px" aria-labelledby="mon-h">
+<sc-if value="{{ vMonth }}">
+<div class="card-h"><h2 id="mon-h">December 2026</h2><div class="row"><button class="btn btn-sm btn-icon" aria-label="Previous month" onClick="{{ noop }}" disabled="disabled"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button class="btn btn-sm">Today</button><button class="btn btn-sm btn-icon" aria-label="Next month (demo shows December)" disabled="disabled"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div></div>
+<div style="overflow-x: auto">
+<div class="cal" role="grid" aria-label="December 2026">
+<sc-for list="{{ dows }}" as="d" hint-placeholder-count="7"><div class="cal-h" role="columnheader">{{ d }}</div></sc-for>
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+<div class="{{ c.cls }}" role="gridcell" aria-label="{{ c.aria }}">
+<span class="dn">{{ c.d }}</span>
+<sc-for list="{{ c.evs }}" as="e" hint-placeholder-count="1"><button class="{{ e.cls }}" onClick="{{ e.open }}" title="{{ e.t }}">{{ e.t }}</button></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ vWeek }}">
+<h2 id="mon-h">Week of 7 December</h2>
+<sc-for list="{{ weekDays }}" as="d" hint-placeholder-count="7">
+<div class="li" style="align-items: flex-start"><b style="width: 70px; font-size: 13px">{{ d.l }}</b><div class="row" style="gap: 6px; flex: 1 1 auto"><sc-for list="{{ d.evs }}" as="e" hint-placeholder-count="2"><button class="{{ e.cls }}" style="width: auto" onClick="{{ e.open }}">{{ e.t }}</button></sc-for><sc-if value="{{ d.none }}"><span class="hint">Nothing scheduled</span></sc-if></div></div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ vTime }}">
+<h2 id="mon-h">Timeline · Dec 2026 to Nov 2027</h2>
+<div style="overflow-x: auto"><div style="min-width: 760px">
+<div class="tl" role="list" aria-label="Exam timeline">
+<sc-for list="{{ tl }}" as="t" hint-placeholder-count="6"><div class="tl-m" style="left: {{ t.x }}" role="listitem"><span class="tl-dot" style="background: {{ t.c }}"></span><b style="font-size: 12px">{{ t.n }}</b><span class="hint">{{ t.d }}</span></div></sc-for>
+</div>
+<div class="row" style="justify-content: space-between; font-size: 11.5px; color: var(--ink-3); padding: 0 12px"><span>Dec</span><span>Feb</span><span>Apr</span><span>Jun</span><span>Aug</span><span>Oct</span><span>Nov</span></div>
+</div></div>
+</sc-if>
+</section>
+<aside class="col" style="gap: 16px; min-width: 0">
+<section class="card" aria-labelledby="cd-h">
+<h2 id="cd-h">Countdown</h2>
+<sc-for list="{{ exams }}" as="e" hint-placeholder-count="5"><div class="li"><div style="flex: 1 1 auto"><div style="font-weight: 600; font-size: 13px">{{ e.n }}</div><div class="hint">{{ e.d }} · {{ e.cert }}</div></div><b class="num">{{ e.days }}d</b></div></sc-for>
+</section>
+<section class="card" aria-labelledby="up-h">
+<h2 id="up-h">Notifications to watch</h2>
+<div class="li"><span class="tag amber">Expected</span><span style="font-size: 13px; flex: 1 1 auto">TGPSC Group I notification</span><span class="hint">mid-Dec</span></div>
+<div class="li"><span class="tag amber">Expected</span><span style="font-size: 13px; flex: 1 1 auto">UPSC CSE 2027 notification</span><span class="hint">Jan–Feb</span></div>
+<div class="li"><span class="tag">Outdated</span><span style="font-size: 13px; flex: 1 1 auto" class="muted">TG SI 2022 cycle notice</span><span class="hint">archived</span></div>
+<p class="hint">Dates turn solid only when matched to an official notification PDF.</p>
+</section>
+</aside>
+</div>
+<p class="demo-note">All exam dates are illustrative placeholders, not official schedules.</p>
+</div>
+</main>
+</div>
+<sc-if value="{{ evOpen }}">
+<div class="scrim" onClick="{{ closeEv }}">
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ev-h" onClick="{{ stop }}">
+<div class="drawer-h"><h2 id="ev-h" style="flex: 1 1 auto">{{ ev.t }}</h2><button class="btn btn-ghost btn-icon" aria-label="Close" onClick="{{ closeEv }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="drawer-b">
+<div class="row" style="gap: 6px"><span class="tag">{{ ev.type }}</span><span class="tag {{ ev.certTone }}">{{ ev.cert }}</span></div>
+<p style="font-size: 13px">{{ ev.desc }}</p>
+<sc-if value="{{ ev.movable }}">
+<div class="field"><label for="rd">Reschedule to</label><select id="rd" class="select" value="{{ ev.day }}" onChange="{{ moveEv }}"><sc-for list="{{ dayOpts }}" as="o" hint-placeholder-count="10"><option value="{{ o }}">{{ o }} Dec</option></sc-for></select></div>
+</sc-if>
+<sc-if value="{{ ev.fixed }}"><p class="hint">Official and tentative exam dates can’t be moved. You can hide them with filters.</p></sc-if>
+<a class="btn" href="{{ ev.href }}">{{ ev.cta }}</a>
+</div>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{ addOpen }}">
+<div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="ae-h">
+<form class="modal" onSubmit="{{ addEv }}" novalidate="novalidate">
+<h2 id="ae-h">Add your own event</h2>
+<div class="field"><label for="et">Title</label><input id="et" class="input" value="{{ nt }}" onChange="{{ onNt }}" placeholder="e.g. Coaching test, library slot"><sc-if value="{{ ntErr }}"><span class="errtxt">Add a title.</span></sc-if></div>
+<div class="field"><label for="ed">Date</label><select id="ed" class="select" value="{{ nd }}" onChange="{{ onNd }}"><sc-for list="{{ dayOpts }}" as="o" hint-placeholder-count="10"><option value="{{ o }}">{{ o }} Dec</option></sc-for></select></div>
+<p class="hint">Saved as a user-entered event (dotted outline).</p>
+<div class="row" style="justify-content: flex-end"><button type="button" class="btn" onClick="{{ closeAdd }}">Cancel</button><button type="submit" class="btn btn-primary">Add</button></div>
+</form>
+</div>
+</sc-if>
+<dc-import name="Feedback" screen-id="SCR-STU-04" screen-name="Exam calendar" context="December 2026 · view: {{ view }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    const E = [
+      [8,'New: Fundamental Rights','study','user'],[8,'Daily revision · 8 topics','rev','auto'],[9,'New: President of India','study','user'],[9,'Daily revision','rev','auto'],
+      [10,'Parliament part 1','study','user'],[11,'Polity group session 6 PM','mentor','conf'],[12,'Polity sectional test','mock','auto'],[13,'Weekly cumulative revision','rev','auto'],
+      [15,'TGPSC Group I notification (expected)','notif','tent'],[12,'FR revision +11','rev','auto'],[22,'FR revision +21','rev','auto'],[18,'Coaching test (yours)','study','user'],
+      [20,'Full Polity mock','mock','auto'],[24,'TG SI application window (expected)','deadline','tent'],[31,'FR revision +30','rev','auto'],[6,'Citizenship +30 missed','rev','auto'],[1,'Started Fundamental Rights','study','user']
+    ];
+    this.state = { view:'month', off:{}, ev:null, events: E.map((e, i) => ({ id:i, day:e[0], t:e[1], type:e[2], cert:e[3] })), conflict:true, addOpen:false, nt:'', nd:'14', ntErr:false };
+  }
+  renderVals() {
+    const s = this.state;
+    const TY = { exam:['Exams','var(--primary)'], deadline:['Deadlines','var(--danger)'], notif:['Notifications','var(--amber)'], study:['Study','var(--ink-3)'], rev:['Revision','var(--amber)'], mock:['Mocks','var(--violet)'], mentor:['Mentor','var(--lens)'] };
+    const CERT = { conf:['Confirmed','ok'], tent:['Tentative','amber'], user:['Added by you',''], auto:['Added by TestNova','primary'] };
+    const evs = s.events.filter(e => !s.off[e.type]);
+    const mk = (e) => ({ t:e.t, cls: 'ev t-' + e.type + (e.cert === 'tent' ? ' tent' : e.cert === 'user' ? ' user' : ''), open: () => this.setState({ ev:e.id }) });
+    const cells = [];
+    for (let i = 0; i < 35; i++) { const d = i; const inM = d >= 1 && d <= 31; const dd = inM ? d : (d < 1 ? 30 + d : d - 31);
+      const list = inM ? evs.filter(e => e.day === d).map(mk) : [];
+      cells.push({ d: dd, cls: 'cell' + (inM ? '' : ' out') + (d === 8 ? ' today' : ''), aria: inM ? d + ' December, ' + list.length + ' events' : 'Outside December', evs: list }); }
+    const ev0 = s.events.find(e => e.id === s.ev);
+    const HREF = { study:['Topic.dc.html','Open topic'], rev:['Revision.dc.html','Open revision'], mock:['Practice.dc.html','Open test'], mentor:['Mentors.dc.html','Open session'], notif:['Opportunities.dc.html','Exam details'], deadline:['Opportunities.dc.html','Exam details'], exam:['Opportunities.dc.html','Exam details'] };
+    const DESC = { tent:'Tentative: based on past cycles. It becomes solid when the official notification is published and verified.', conf:'Confirmed booking.', user:'You added this. Move it any time.', auto:'Added by your plan or revision schedule. Moving it reschedules the task.' };
+    const ev = ev0 ? { t:ev0.t, type:TY[ev0.type][0], cert:CERT[ev0.cert][0], certTone:CERT[ev0.cert][1], desc: DESC[ev0.cert], movable: ev0.cert !== 'tent', fixed: ev0.cert === 'tent', day:String(ev0.day), href:HREF[ev0.type][0], cta:HREF[ev0.type][1] } : {};
+    const WD = ['Mon 7','Tue 8','Wed 9','Thu 10','Fri 11','Sat 12','Sun 13'];
+    const EX = [['UPSC CSE Prelims','30 May 2027',173,'Tentative',0.475],['UPSC CAPF','27 Jun 2027',201,'Tentative',0.55],['TGPSC Group I','22 Aug 2027',257,'Tentative · primary',0.71],['TGPSC Group II','10 Oct 2027',306,'Tentative',0.845],['Telangana SI','21 Nov 2027',348,'Tentative',0.96]];
+    return {
+      crumbs: [{ label:'Workspace', href:'Main.dc.html' }, { label:'Exam calendar' }], view: s.view,
+      views: [['month','Month'],['week','Week'],['time','Timeline']].map(([k, l]) => ({ l, on: s.view === k, cls: s.view === k ? 'on' : '', pick: () => this.setState({ view:k }) })),
+      vMonth: s.view === 'month', vWeek: s.view === 'week', vTime: s.view === 'time',
+      filters: Object.keys(TY).map(k => ({ l: TY[k][0], c: TY[k][1], on: !s.off[k], cls: s.off[k] ? 'chip' : 'chip on', pick: () => this.setState({ off: { ...s.off, [k]: !s.off[k] } }) })),
+      dows: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], cells,
+      weekDays: WD.map((l, i) => { const list = evs.filter(e => e.day === 7 + i).map(mk); return { l, evs:list, none: list.length === 0 }; }),
+      tl: EX.map(e => ({ n:e[0], d:e[1], x: Math.round(e[4] * 100) + '%', c: e[3].includes('primary') ? 'var(--primary)' : 'var(--lens)' })),
+      exams: EX.map(e => ({ n:e[0], d:e[1], days:e[2], cert:e[3] })),
+      conflict: s.conflict, keepBoth: () => this.setState({ conflict:false }), keepRest: () => this.setState({ conflict:false, events: s.events.map(e => e.type === 'mentor' ? { ...e, t:'Polity session (cancelled seat)', cert:'user' } : e) }),
+      evOpen: !!ev0, ev, closeEv: () => this.setState({ ev:null }), stop: (e) => e.stopPropagation(),
+      dayOpts: Array.from({ length: 24 }, (_, i) => String(i + 8)),
+      moveEv: (e) => this.setState({ events: s.events.map(x => x.id === s.ev ? { ...x, day: Number(e.target.value) } : x) }),
+      noop: () => {},
+      addOpen: s.addOpen, openAdd: () => this.setState({ addOpen:true, ntErr:false }), closeAdd: () => this.setState({ addOpen:false }),
+      nt: s.nt, onNt: (e) => this.setState({ nt: e.target.value }), nd: s.nd, onNd: (e) => this.setState({ nd: e.target.value }), ntErr: s.ntErr,
+      addEv: (e) => { e.preventDefault(); if (!s.nt.trim()) { this.setState({ ntErr:true }); return; } this.setState({ events: s.events.concat([{ id: Date.now(), day:Number(s.nd), t:s.nt.trim(), type:'study', cert:'user' }]), addOpen:false, nt:'' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

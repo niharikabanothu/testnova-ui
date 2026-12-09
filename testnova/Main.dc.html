@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Overview</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.task{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task input{width:20px;height:20px;margin-top:2px;accent-color:var(--primary);flex:none;cursor:pointer}
+.task.done .t-title{text-decoration:line-through;color:var(--ink-3)}
+.cd{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cd:last-child{border-bottom:0}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:150px}
+.wk-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.wk-bar{width:100%;max-width:38px;border-radius:6px 6px 2px 2px;background:var(--primary)}
+.heatgrid{display:grid;grid-template-columns:repeat(10,14px);grid-template-rows:repeat(7,14px);grid-auto-flow:column;gap:4px}
+.heatgrid span{border-radius:3px}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="overview" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 360px">
+<h1>Good evening, Nikki</h1>
+<p class="sub" style="margin-top: 4px">Tuesday, 8 December · <b>TGPSC Group I Prelims</b> in 257 days <span class="tag amber" style="margin-left: 4px">Tentative date</span></p>
+</div>
+<div class="row">
+<a class="btn" href="Practice.dc.html">Practice</a>
+<a class="btn" href="Revision.dc.html">Revise</a>
+<a class="btn btn-primary" href="Topic.dc.html">Continue Fundamental Rights</a>
+</div>
+</div>
+
+<section class="card" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 20px; border-color: var(--primary); background: var(--primary-soft)" aria-labelledby="nba-h">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px">
+<span class="eyebrow" style="color: var(--primary-strong)">Next best action</span>
+<h2 id="nba-h" style="font-size: 18px">Study Article 32 (constitutional remedies) before your UPSC-lens challenge</h2>
+<p class="sub" style="font-size: 13px">It is the unstudied part of Fundamental Rights with the most mapped PYQs (5 in Group I, 4 in UPSC CSE), and 2 of your 24 open mistakes trace back to writs.</p>
+</div>
+<div class="row"><span class="tag outline">~45 min</span><a class="btn btn-primary" href="Topic.dc.html">Open topic</a><button class="btn btn-ghost" onClick="{{ whyToggle }}" aria-expanded="{{ why }}">Why this?</button></div>
+<sc-if value="{{ why }}">
+<div class="well" style="flex: 1 1 100%; font-size: 13px; background: var(--surface)">Ranked from: today’s plan (new learning slot), PYQ frequency for your primary and secondary exams, open mistakes linked to the concept, and 173 days left until your nearest exam. It is a suggestion; your plan stays as you set it.</div>
+</sc-if>
+</section>
+
+<div class="grid g-main">
+<section class="card" aria-labelledby="plan-h">
+<div class="card-h">
+<div><h2 id="plan-h">Today’s plan</h2><p class="muted" style="font-size: 12.5px">Hybrid mode · you set new learning, TestNova adds revision and recovery</p></div>
+<a class="btn btn-sm" href="Planner.dc.html">Edit plan</a>
+</div>
+<div class="row" style="gap: 24px">
+<div class="kpi"><b>{{ doneCount }}/5</b><span>tasks done</span></div>
+<div class="kpi"><b>{{ qLeft }}</b><span>questions left</span></div>
+<div class="kpi"><b>{{ minLeft }}</b><span>est. minutes left</span></div>
+<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px"><div class="bar" role="progressbar" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="Plan completion"><span style="width: {{ pctW }}"></span></div><span class="hint">{{ fitNote }}</span></div>
+</div>
+<div>
+<sc-for list="{{ tasks }}" as="t" hint-placeholder-count="5">
+<div class="{{ t.cls }}">
+<input type="checkbox" checked="{{ t.done }}" onChange="{{ t.toggle }}" aria-label="Mark {{ t.title }} as done">
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<div class="row" style="gap: 8px"><span class="t-title" style="font-weight: 600">{{ t.title }}</span><span class="tag {{ t.tone }}">{{ t.kind }}</span></div>
+<span class="muted" style="font-size: 12.5px">{{ t.meta }}</span>
+</div>
+<a class="btn btn-sm btn-ghost" href="{{ t.href }}">{{ t.cta }}</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div class="col" style="gap: 16px">
+<section class="card tight" aria-labelledby="cd-h">
+<div class="card-h"><h2 id="cd-h">Exam countdown</h2><a href="Calendar.dc.html" style="font-size: 12.5px; font-weight: 600">Calendar</a></div>
+<div>
+<sc-for list="{{ exams }}" as="e" hint-placeholder-count="5">
+<div class="cd">
+<span style="font-weight: 600; font-size: 13px">{{ e.name }} <sc-if value="{{ e.primary }}"><span class="tag primary">Primary</span></sc-if></span>
+<span class="num" style="font-weight: 700; text-align: right">{{ e.days }} d</span>
+<span class="muted" style="font-size: 12px">{{ e.date }}</span>
+<span class="muted" style="font-size: 11.5px; text-align: right">Tentative</span>
+</div>
+</sc-for>
+</div>
+<p class="demo-note">Illustrative dates until official notifications are published.</p>
+</section>
+<section class="card tight" aria-labelledby="rv-h">
+<div class="card-h"><h2 id="rv-h">Revision &amp; recovery</h2></div>
+<a href="Revision.dc.html" class="well" style="display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none">
+<span class="dot" style="background: var(--amber)"></span><span style="flex: 1 1 auto"><b>8 topics due</b> · 60 Qs · 75 min</span><span class="muted" style="font-size: 12px">Start</span>
+</a>
+<a href="WrongBook.dc.html" class="well" style="display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none">
+<span class="dot" style="background: var(--danger)"></span><span style="flex: 1 1 auto"><b>24 open mistakes</b> · 8 due · 1 overdue</span><span class="muted" style="font-size: 12px">Review</span>
+</a>
+<p class="hint">36 mistakes resolved by answering a fresh question correctly.</p>
+</section>
+</div>
+</div>
+
+<div class="grid g2">
+<section class="card" aria-labelledby="x-h">
+<div class="card-h"><div><h2 id="x-h">Your preparation also counts toward</h2><p class="muted" style="font-size: 12.5px">Syllabus completion per exam, from the same studied concepts</p></div><a class="btn btn-sm" href="Tracker.dc.html">Open tracker</a></div>
+<div class="col" style="gap: 10px">
+<sc-for list="{{ xfer }}" as="x" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 150px 1fr 44px; gap: 12px; align-items: center">
+<span style="font-size: 13px; font-weight: 500">{{ x.name }}</span>
+<div class="{{ x.barCls }}"><span style="width: {{ x.w }}"></span></div>
+<span class="num" style="font-weight: 700; text-align: right; font-size: 13px">{{ x.p }}%</span>
+</div>
+</sc-for>
+</div>
+<div class="callout lens" style="font-size: 12.5px">Percentages differ because each exam weights subjects differently. Group IV leans on the Polity and Telangana topics you have finished; UPSC CSE adds Science &amp; Technology and World Geography you haven’t started. <a href="Tracker.dc.html">How this is calculated</a></div>
+</section>
+
+<section class="card" aria-labelledby="wk-h">
+<div class="card-h"><div><h2 id="wk-h">This week</h2><p class="muted" style="font-size: 12.5px">Study hours per day, with practice accuracy</p></div><div class="seg" role="group" aria-label="Metric"><sc-for list="{{ metrics }}" as="m" hint-placeholder-count="2"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></sc-for></div></div>
+<div class="wk" role="img" aria-label="{{ wkDesc }}">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<div class="wk-col">
+<span class="num" style="font-size: 11.5px; color: var(--ink-3)">{{ d.top }}</span>
+<div class="wk-bar" style="height: {{ d.h }}; background: {{ d.bg }}"></div>
+<span style="font-size: 12px; font-weight: {{ d.fw }}">{{ d.d }}</span>
+</div>
+</sc-for>
+</div>
+<div class="row" style="gap: 20px"><div class="kpi"><b>20.2 h</b><span>studied this week</span></div><div class="kpi"><b>301</b><span>questions</span></div><div class="kpi"><b>73%</b><span>avg accuracy</span></div><div class="kpi"><b>6/7</b><span>study days</span></div></div>
+</section>
+</div>
+
+<div class="grid g3">
+<section class="card" aria-labelledby="con-h">
+<div class="card-h"><h2 id="con-h">Consistency</h2><span class="muted" style="font-size: 12px">Last 10 weeks</span></div>
+<div class="row" style="gap: 16px; align-items: flex-start">
+<div class="heatgrid" role="img" aria-label="Study activity heatmap for the last 10 weeks: studied on 58 of 70 days">
+<sc-for list="{{ heat }}" as="h" hint-placeholder-count="70"><span style="background: {{ h }}"></span></sc-for>
+</div>
+<div class="col" style="gap: 4px"><div class="kpi"><b>58/70</b><span>days studied</span></div><span class="hint">Rest days are part of the plan. No streak penalties.</span></div>
+</div>
+<div class="divider"></div>
+<h3>Weekly goals</h3>
+<sc-for list="{{ goals }}" as="g" hint-placeholder-count="3">
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ g.done }}" onChange="{{ g.toggle }}"><span>{{ g.l }}</span></label>
+</sc-for>
+</section>
+
+<section class="card" aria-labelledby="ms-h">
+<div class="card-h"><h2 id="ms-h">Mentor session</h2><a href="Mentors.dc.html" style="font-size: 12.5px; font-weight: 600">All sessions</a></div>
+<div class="well col" style="gap: 6px">
+<span class="tag violet" style="align-self: flex-start">Group · 6 seats</span>
+<b>Indian Polity doubt-clearing</b>
+<span class="muted" style="font-size: 12.5px">Fri 11 Dec · 6:00 PM · 60 min · ₹20 per seat</span>
+<div class="bar thin"><span style="width: 66%; background: var(--violet)"></span></div>
+<span class="hint">4 of 6 seats filled · 2 of your doubts were grouped into it</span>
+</div>
+<a class="btn" href="Mentors.dc.html">Submit a doubt</a>
+<div class="divider"></div>
+<h3>How are you doing today?</h3>
+<div class="seg" role="group" aria-label="Energy check-in"><sc-for list="{{ moods }}" as="m" hint-placeholder-count="4"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></sc-for></div>
+<sc-if value="{{ moodNote }}"><p class="hint">{{ moodNote }}</p></sc-if>
+</section>
+
+<section class="card" aria-labelledby="act-h">
+<div class="card-h"><h2 id="act-h">Recent activity</h2></div>
+<div class="well" style="font-size: 12.5px"><b>Yesterday (Mon):</b> 4.4 h · Judiciary first study, Directive Principles revision, Inflation practice (20 Qs, 75%), 2 mistakes resolved.</div>
+<div>
+<sc-for list="{{ activity }}" as="a" hint-placeholder-count="5">
+<div class="li" style="align-items: flex-start"><span class="dot" style="background: {{ a.c }}; margin-top: 7px"></span><div style="flex: 1 1 auto"><div style="font-size: 13px">{{ a.t }}</div><div class="muted" style="font-size: 12px">{{ a.w }}</div></div></div>
+</sc-for>
+</div>
+</section>
+</div>
+<p class="demo-note">All figures on this screen are internally consistent demonstration data for one aspirant, not measured statistics.</p>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-03" screen-name="Overview" context="Primary exam: TGPSC Group I · no topic selected" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { done: { rev: false }, why: false, metric: 'hours', goals: [true, false, false], mood: '' }; }
+  renderVals() {
+    const s = this.state;
+    const T = [
+      { id:'new', title:'Fundamental Rights · Articles 32–35', kind:'New learning', tone:'primary', meta:'Microtopic study + 30 Group I-pattern questions · 60 min', q:30, m:60, href:'Topic.dc.html', cta:'Open' },
+      { id:'rev', title:'Daily mixed revision', kind:'Revision', tone:'amber', meta:'8 topics studied 1–45 days ago · 60 questions · 75 min', q:60, m:75, href:'Revision.dc.html', cta:'Start' },
+      { id:'wr', title:'Wrong-answer recovery', kind:'Recovery', tone:'bad', meta:'8 mistakes due · one fresh question per concept · 15 min', q:8, m:15, href:'WrongBook.dc.html', cta:'Review' },
+      { id:'x', title:'Cross-exam challenge · UPSC lens', kind:'Cross-exam', tone:'lens', meta:'Fundamental Rights at UPSC difficulty · 15 questions · 20 min', q:15, m:20, href:'CrossExam.dc.html', cta:'Take' },
+      { id:'own', title:'Telangana Movement · your own notes', kind:'Your task', tone:'', meta:'Added by you · reading, no questions · 45 min', q:0, m:45, href:'Planner.dc.html', cta:'View' }
+    ];
+    const tasks = T.map(t => { const d = !!s.done[t.id]; return { ...t, done:d, cls:'task' + (d ? ' done' : ''), toggle: () => this.setState({ done: { ...s.done, [t.id]: !d } }) }; });
+    const doneCount = tasks.filter(t => t.done).length;
+    const qLeft = tasks.filter(t => !t.done).reduce((a, t) => a + t.q, 0);
+    const minLeft = tasks.filter(t => !t.done).reduce((a, t) => a + t.m, 0);
+    const pct = Math.round(doneCount / 5 * 100);
+    const exams = [
+      { name:'UPSC CSE Prelims', date:'Sun 30 May 2027', days:173 },
+      { name:'UPSC CAPF (AC)', date:'Sun 27 Jun 2027', days:201 },
+      { name:'TGPSC Group I Prelims', date:'Sun 22 Aug 2027', days:257, primary:true },
+      { name:'TGPSC Group II', date:'Sun 10 Oct 2027', days:306 },
+      { name:'Telangana SI', date:'Sun 21 Nov 2027', days:348 }
+    ];
+    const xf = [['TGPSC Group I',32,true],['TGPSC Group IV',48],['TGPSC Group III',43],['TGPSC Group II',40],['Telangana SI',38],['UPSC CAPF',24],['UPSC CSE Prelims',21]];
+    const xfer = xf.map(([name, p, prim]) => ({ name, p, w: p + '%', barCls: prim ? 'bar' : 'bar lens' }));
+    const W = [['Wed',3.5,42,71],['Thu',3.8,55,68],['Fri',0,0,null],['Sat',4.1,61,74],['Sun',3.2,48,70],['Mon',4.4,70,77],['Tue',1.2,25,80]];
+    const hrs = s.metric === 'hours';
+    const week = W.map(([d, h, q, a], i) => {
+      const v = hrs ? h : q, max = hrs ? 4.4 : 70;
+      return { d, h: Math.max(4, Math.round(v / max * 110)) + 'px', top: v === 0 ? 'Rest' : (hrs ? h + 'h' : q + ' Qs'), bg: v === 0 ? 'var(--surface-3)' : (i === 6 ? 'var(--primary-strong)' : 'var(--primary)'), fw: i === 6 ? 700 : 500 };
+    });
+    const wkDesc = hrs ? 'Study hours: Wed 3.5, Thu 3.8, Fri rest, Sat 4.1, Sun 3.2, Mon 4.4, Tue 1.2 so far' : 'Questions: Wed 42, Thu 55, Fri 0, Sat 61, Sun 48, Mon 70, Tue 25 so far';
+    const heat = Array.from({ length: 70 }, (_, i) => { const r = (i * 37 + 11) % 10; return (i % 7 === 4 && r < 6) || r === 0 ? 'var(--surface-3)' : r < 4 ? '#C9CFF6' : r < 7 ? '#97A2EC' : '#4F5ED6'; });
+    const GL = ['Finish Fundamental Rights (all 10 microtopics)','Complete 6 of 7 daily revisions','Take one cross-exam challenge'];
+    const goals = GL.map((l, i) => ({ l, done: s.goals[i], toggle: () => { const g = s.goals.slice(); g[i] = !g[i]; this.setState({ goals: g }); } }));
+    const MOODS = [['good','Focused'],['ok','Okay'],['tired','Tired'],['low','Overwhelmed']];
+    const NOTE = { good:'Great. Your plan is unchanged.', ok:'Noted. Nothing changes unless you ask.', tired:'Consider swapping new learning for revision today. Your plan won’t change unless you edit it.', low:'You can move today’s tasks to tomorrow from the study plan. A short break is part of good preparation.' };
+    return {
+      crumbs: [{ label:'Workspace', href:'Main.dc.html' }, { label:'Overview' }],
+      tasks, doneCount, qLeft, minLeft, pct, pctW: pct + '%',
+      fitNote: minLeft <= 240 ? 'Fits your 4 h study window' : 'Over your 4 h window',
+      why: s.why, whyToggle: () => this.setState({ why: !s.why }),
+      exams, xfer, week, wkDesc,
+      metrics: [['hours','Hours'],['qs','Questions']].map(([k, l]) => ({ l, on: s.metric === k, cls: s.metric === k ? 'on' : '', pick: () => this.setState({ metric: k }) })),
+      heat, goals,
+      moods: MOODS.map(([k, l]) => ({ l, on: s.mood === k, cls: s.mood === k ? 'on' : '', pick: () => this.setState({ mood: k }) })),
+      moodNote: s.mood ? NOTE[s.mood] : '',
+      activity: [
+        { t:'Resolved 2 mistakes: Article 21 scope, Ordinance powers', w:'Yesterday, 9:40 PM', c:'var(--success)' },
+        { t:'Practice: Inflation, 20 Qs · 75% accuracy', w:'Yesterday, 7:15 PM', c:'var(--primary)' },
+        { t:'Revision done: Directive Principles (+7 days)', w:'Yesterday, 6:30 PM', c:'var(--amber)' },
+        { t:'Marked Articles 29–30 as studied', w:'Sun, 8:05 PM', c:'var(--lens)' },
+        { t:'Submitted a doubt: Art. 32 vs Art. 226', w:'Sun, 5:20 PM', c:'var(--violet)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

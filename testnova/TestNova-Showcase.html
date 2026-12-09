@@ -1,0 +1,1778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TestNova · UI Showcase</title>
+<meta name="theme-color" content="#4F46E5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* TestNova v2: calm, icon-first UI. Light by default; data-theme="dark" (or system dark when unset). */
+:root{
+  --bg:#F5F6FB; --card:#FFFFFF; --soft:#EEF0FF; --soft2:#F3F4F8; --line:#E8EAF2;
+  --ink:#12162A; --ink2:#59607A; --ink3:#8A90A6;
+  --pri:#4F46E5; --pri2:#7C3AED; --grad:linear-gradient(135deg,#4F46E5,#7C3AED);
+  --ok:#16A34A; --ok-s:#E7F7EC; --bad:#E11D48; --bad-s:#FDE8EE; --warn:#F59E0B; --warn-s:#FEF3DC;
+  --sh:0 1px 2px rgba(18,22,42,.04),0 6px 20px rgba(18,22,42,.06);
+  --sh2:0 12px 32px rgba(79,70,229,.22);
+  --r:20px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B0D16;--card:#151826;--soft:#232552;--soft2:#1C1F30;--line:#252A3C;--ink:#EEF0F8;--ink2:#A9AFC4;--ink3:#737A92;--pri:#8B8CFF;--pri2:#B48CFF;--grad:linear-gradient(135deg,#5B5BF0,#8B5CF6);--ok:#4ADE80;--ok-s:#123020;--bad:#FB7185;--bad-s:#3A1420;--warn:#FBBF24;--warn-s:#3A2C0E;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--sh2:0 12px 32px rgba(0,0,0,.45)}}
+:root[data-theme=dark]{--bg:#0B0D16;--card:#151826;--soft:#232552;--soft2:#1C1F30;--line:#252A3C;--ink:#EEF0F8;--ink2:#A9AFC4;--ink3:#737A92;--pri:#8B8CFF;--pri2:#B48CFF;--grad:linear-gradient(135deg,#5B5BF0,#8B5CF6);--ok:#4ADE80;--ok-s:#123020;--bad:#FB7185;--bad-s:#3A1420;--warn:#FBBF24;--warn-s:#3A2C0E;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--sh2:0 12px 32px rgba(0,0,0,.45)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.2}
+h1{font-size:30px;font-weight:800}h2{font-size:20px;font-weight:800}h3{font-size:16px;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:10px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--ink3)}.num{font-variant-numeric:tabular-nums}
+
+/* Shell */
+.shell{display:flex;min-height:100vh}
+.nav{position:sticky;top:0;height:100vh;width:92px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;background:var(--card);border-right:1px solid var(--line);z-index:40}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;font:800 20px Manrope;margin-bottom:18px;box-shadow:var(--sh2)}
+.nav a{width:68px;padding:10px 0 8px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--ink3);transition:background .15s,color .15s}
+.nav a:hover{color:var(--ink);background:var(--soft2)}
+.nav a.on{color:var(--pri);background:var(--soft)}
+.main{flex:1;min-width:0;max-width:1080px;margin:0 auto;padding:32px 36px 110px;display:flex;flex-direction:column;gap:22px}
+.main.anim,.solo>.box.anim{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .nav{position:fixed;inset:auto 0 0 0;height:auto;width:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px)}
+  .nav .logo{display:none}
+  .nav a{width:auto;flex:1;max-width:84px}
+  .main{padding:20px 16px 100px;gap:18px}
+  h1{font-size:26px}
+}
+
+/* Header */
+.top{display:flex;align-items:center;gap:12px}
+.top .grow{flex:1;min-width:0}
+.hi{font-size:14px;color:var(--ink3);font-weight:500}
+.iconbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh);color:var(--ink2);flex:none;transition:transform .15s}
+.iconbtn:hover{transform:translateY(-1px);color:var(--ink)}
+.avatar{width:44px;height:44px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;font:800 16px Manrope;flex:none}
+.back{display:flex;align-items:center;gap:12px}
+
+/* Building blocks */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g-hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--soft2);font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.pill.pri{background:var(--soft);color:var(--pri)}
+.pill.ok{background:var(--ok-s);color:var(--ok)}.pill.bad{background:var(--bad-s);color:var(--bad)}.pill.warn{background:var(--warn-s);color:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:14px;font-weight:700;font-size:15px;background:var(--soft2);color:var(--ink);transition:transform .15s,box-shadow .15s,filter .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:var(--sh2)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--pri)}
+.btn.wide{width:100%}
+.btn.sm{height:38px;padding:0 14px;font-size:14px;border-radius:12px}
+.btn[disabled]{opacity:.5;cursor:default;transform:none}
+.sec{display:flex;align-items:baseline;justify-content:space-between}
+.sec h2{font-size:18px}
+.sec a{font-size:14px;font-weight:600;color:var(--pri)}
+.emo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;flex:none;background:var(--soft2)}
+.bar{height:8px;border-radius:9px;background:var(--soft2);overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:9px;background:var(--grad);transition:width .4s}
+.badge{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.seg{display:inline-flex;background:var(--soft2);border-radius:14px;padding:4px;gap:4px}
+.seg button{height:38px;padding:0 18px;border-radius:11px;font-weight:600;font-size:14px;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--pri);box-shadow:var(--sh)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{white-space:nowrap;flex:none;height:40px;padding:0 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:14px;color:var(--ink2);transition:all .15s}
+.chip:hover{border-color:var(--pri)}
+.chip.on{background:var(--soft);border-color:var(--pri);color:var(--pri)}
+.scroll-x{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.scroll-x::-webkit-scrollbar{display:none}
+.input{width:100%;height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.input:focus,textarea.input:focus{outline:none;border-color:var(--pri)}
+textarea.input{height:auto;min-height:180px;padding:14px 16px;resize:vertical;line-height:1.6}
+.empty{text-align:center;padding:30px 10px;color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty b{font-size:40px}
+
+/* Home */
+.count{background:var(--grad);color:#fff;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.count::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);right:-90px;top:-110px}
+.count .ringwrap{display:flex;align-items:center;gap:20px;position:relative;z-index:1}
+.count .exams{position:relative;z-index:1}
+.count .chip{background:rgba(255,255,255,.14);border-color:transparent;color:#fff;height:34px;padding:0 13px;font-size:13px}
+.count .chip.on{background:#fff;color:var(--pri)}
+.count small{opacity:.8;font-size:13px}
+.ring{position:relative;display:grid;place-items:center;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font:800 30px Manrope}
+.ring span{font-size:12px;opacity:.75;display:block}
+.next{flex-direction:row;align-items:center;gap:18px}
+.next .emo{width:64px;height:64px;border-radius:20px;font-size:32px;background:var(--soft)}
+.next .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+@media (max-width:520px){.next{flex-wrap:wrap}.next .btn{width:100%}}
+.task{display:flex;align-items:center;gap:14px;padding:10px 0}
+.task+.task{border-top:1px solid var(--line)}
+.task .emo{width:42px;height:42px;border-radius:13px;font-size:20px}
+.task .t{flex:1;min-width:0;font-weight:600}
+.task .t small{display:block;font-weight:500;color:var(--ink3);font-size:13px}
+.task.done .t{color:var(--ink3);text-decoration:line-through}
+.tick{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;flex:none;transition:all .2s}
+.tick:hover{border-color:var(--ok)}
+.task.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+.tile{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-weight:700;position:relative;transition:transform .15s,box-shadow .15s;text-align:left}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.tile .badge{position:absolute;right:14px;top:14px}
+.tile small{font-weight:500;color:var(--ink3);font-size:13px;margin-top:-8px}
+.days{display:flex;justify-content:space-between;gap:6px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ink3);font-weight:600}
+.days i{width:100%;max-width:38px;aspect-ratio:1;border-radius:12px;background:var(--soft2);display:grid;place-items:center;font-style:normal;font-size:16px}
+.days i.on{background:var(--grad);color:#fff}
+.days i.today{outline:2px dashed var(--pri);outline-offset:2px}
+
+/* Practice */
+.subj{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;border:2px solid transparent;transition:all .15s;text-align:center}
+.subj:hover{transform:translateY(-2px)}
+.subj.on{border-color:var(--pri);background:var(--soft)}
+.subj .emo{width:56px;height:56px;font-size:28px;border-radius:18px}
+.subj small{font-weight:600;font-size:13px;color:var(--ink3)}
+.startbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.startbar .grow{flex:1}
+
+/* Quiz */
+.quiz{max-width:720px;width:100%}
+.qtop{display:flex;align-items:center;gap:14px}
+.qtop .bar{flex:1;height:10px}
+.qcard{gap:20px;padding:26px}
+.qtext{font-size:22px;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:16px;text-align:left;transition:all .15s}
+.opt i{width:34px;height:34px;border-radius:10px;background:var(--soft2);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--ink2);flex:none}
+.opt:not([disabled]):hover{border-color:var(--pri);background:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-s)}.opt.right i{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-s)}.opt.wrong i{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.explain{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--ok-s);font-size:15px;animation:in .2s}
+.explain.bad{background:var(--bad-s)}
+.explain b{white-space:nowrap}
+.result{align-items:center;text-align:center;padding:34px 24px}
+.result .ring b{font-size:40px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Revise */
+.flash{display:block;perspective:1200px;height:300px;max-width:560px;width:100%;margin:0 auto}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;box-shadow:var(--sh)}
+.flash .front{background:var(--card)}
+.flash .back{background:var(--grad);color:#fff;transform:rotateY(180deg)}
+.flash .face h2{font-size:28px}
+.flash .back p{font-size:20px;font-weight:600;line-height:1.4}
+.flash .face small{color:var(--ink3);font-weight:600}.flash .back small{color:rgba(255,255,255,.75)}
+.fbtns{display:flex;gap:12px;justify-content:center}
+.fbtns .btn{min-width:140px}
+.mist{flex-direction:row;align-items:center;gap:14px;padding:16px 18px}
+.mist .grow{flex:1;min-width:0;font-weight:700}
+.mist .grow small{display:block;font-weight:500;color:var(--ink3);font-size:13px}
+
+/* Progress */
+.kpi{display:flex;flex-direction:column;gap:4px}
+.kpi b{font:800 32px Manrope;letter-spacing:-.02em}
+.kpi span{font-size:13px;color:var(--ink3);font-weight:600}
+.kpi .emo{width:40px;height:40px;font-size:20px;border-radius:12px;margin-bottom:6px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:20px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;font-size:12px;font-weight:600;color:var(--ink3)}
+.chart i{width:100%;max-width:40px;border-radius:10px 10px 6px 6px;background:var(--grad);position:relative;min-height:6px;transition:height .5s}
+.chart i.rest{background:var(--soft2)}
+.chart i em{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--ink2);white-space:nowrap}
+.sbar{display:flex;align-items:center;gap:12px}
+.sbar .n{width:120px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.sbar .bar{flex:1;height:10px}
+.sbar b{width:42px;text-align:right;font-size:14px}
+@media (max-width:520px){.sbar .n{width:100px}}
+
+/* More + sub pages */
+.mtile{align-items:center;text-align:center;padding:22px 14px}
+.mtile .emo{width:58px;height:58px;font-size:28px;border-radius:18px;background:var(--soft)}
+.acc{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+.acc .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-weight:700}
+.acc .chev{transition:transform .2s;color:var(--ink3)}
+.acc.open .chev{transform:rotate(90deg)}
+.topics{display:flex;flex-direction:column;gap:2px;padding-left:62px}
+.topic{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight:500;text-align:left}
+.topic .tick{width:26px;height:26px}
+.topic.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+.topic.done span{color:var(--ink3)}
+@media (max-width:520px){.topics{padding-left:0}}
+.tl{display:flex;flex-direction:column}
+.tl .ev{display:flex;align-items:center;gap:16px;padding:14px 0}
+.tl .ev+.ev{border-top:1px solid var(--line)}
+.tl .date{width:56px;height:60px;border-radius:16px;background:var(--soft2);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1.1}
+.tl .date b{font:800 20px Manrope}.tl .date small{font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase}
+.tl .ev.is-main .date{background:var(--grad);color:#fff}.tl .ev.is-main .date small{color:rgba(255,255,255,.8)}
+.tl .grow{flex:1;min-width:0;font-weight:700}
+.news{gap:12px}
+.news h3{font-size:18px}
+.news p{color:var(--ink2)}
+.person{align-items:center;text-align:center}
+.person .avatar{width:72px;height:72px;border-radius:24px;font-size:24px}
+.post{gap:12px}
+.post .row{justify-content:space-between}
+.like.on{color:var(--bad)}
+.set{display:flex;align-items:center;gap:14px;padding:12px 0}
+.set+.set{border-top:1px solid var(--line)}
+.set .grow{flex:1;font-weight:600}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:38px;height:38px;border-radius:12px;background:var(--soft2);font-size:20px;font-weight:700}
+.stepper b{min-width:40px;text-align:center;font-size:17px}
+.switch{width:52px;height:30px;border-radius:999px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.switch.on{background:var(--pri)}.switch.on::after{transform:translateX(22px)}
+.select{height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-weight:600}
+.stars{display:flex;gap:4px;font-size:22px}
+
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:90;box-shadow:var(--sh2)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v2.1: screens added from the original design */
+.grow{flex:1;min-width:0}
+.sec-t{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:6px 0 -8px}
+.emo.sm{width:38px;height:38px;font-size:18px;border-radius:12px}
+.solo{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.solo>.box{width:100%;max-width:520px;display:flex;flex-direction:column;gap:18px}
+.hero{background:var(--grad);color:#fff;border-radius:28px;padding:32px 26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08);right:-100px;top:-120px}
+.hero>*{position:relative;z-index:1}
+.hero .logo{margin:0;background:rgba(255,255,255,.18);box-shadow:none}
+.hero h1{font-size:40px;color:#fff;line-height:1.08}
+.hero p{opacity:.85;font-size:16px}
+.hero .chip{display:inline-flex;align-items:center;background:rgba(255,255,255,.14);border-color:transparent;color:#fff;height:32px;font-size:13px;padding:0 12px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feat>div{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px 8px;text-align:center;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.feat .emo{background:var(--soft)}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:all .25s}
+.dots i.on{width:22px;background:var(--pri)}
+.otp{letter-spacing:.7em;text-align:center;font:800 28px Manrope;height:66px;padding-left:.7em}
+.stepper.big b{font:800 44px Manrope;min-width:110px}
+.stepper.big button{width:54px;height:54px;border-radius:16px;font-size:26px}
+.topic a{flex:1;min-width:0}
+.topic.done a{color:var(--ink3)}
+.opt.sel{border-color:var(--pri);background:var(--soft)}
+.opt small{display:block;font-weight:500;font-size:13px;color:var(--ink2);margin-top:2px}
+.opt.sm{min-height:46px;font-size:15px;cursor:default}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:min(80%,560px);padding:12px 16px;border-radius:18px 18px 18px 6px;background:var(--card);box-shadow:var(--sh);align-self:flex-start;white-space:pre-line}
+.bub:last-child{animation:in .2s}
+.bub.me{align-self:flex-end;background:var(--grad);color:#fff;border-radius:18px 18px 6px 18px}
+.bub.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink3);margin:0 2px;animation:blink 1s infinite}
+.bub.typing i:nth-child(2){animation-delay:.15s}.bub.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.2}}
+.sendbar{position:sticky;bottom:16px;display:flex;gap:8px;background:var(--card);padding:6px;border-radius:18px;box-shadow:var(--sh2);z-index:5}
+.sendbar .input{border:0;height:46px;background:transparent}
+@media (max-width:760px){.sendbar{bottom:84px}}
+.heat{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:13px;font-weight:600;text-align:center}
+.heat .n{text-align:left;white-space:nowrap;padding-right:6px}
+.heat i{height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.rings{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap}
+.chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--ink3)}
+.chain svg.i{width:14px;height:14px}
+.moods{display:flex;gap:10px;justify-content:space-between;max-width:440px}
+.moods button{flex:1;max-width:72px;aspect-ratio:1;border-radius:18px;font-size:30px;background:var(--soft2);transition:transform .15s}
+.moods button:hover{transform:scale(1.06)}
+.moods button.on{background:var(--soft);outline:2px solid var(--pri);transform:scale(1.08)}
+.mist .btn{flex:none}
+@media (max-width:520px){.mist{flex-wrap:wrap}.mist .grow{flex-basis:calc(100% - 64px)}.hero h1{font-size:34px}}
+.stars{color:var(--warn)}.stars .muted{color:var(--line)}
+/* v2.2: deeper features */
+a.chip{display:inline-flex;align-items:center}
+.opt.sm2{min-height:44px;padding:6px 12px;font-size:14px;border-radius:13px}
+.opt.sm2 i{width:28px;height:28px;border-radius:8px}
+.sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sched div{background:var(--soft2);border-radius:14px;padding:12px 6px;text-align:center;font-weight:700;font-size:14px}
+.sched div.on{background:var(--ok-s);color:var(--ok)}
+.sched small{display:block;font-weight:500;font-size:12px;color:var(--ink3)}
+.top .seg{flex:none}
+@media (max-width:520px){.top:has(.seg){flex-wrap:wrap}.seg{max-width:100%;overflow-x:auto}.seg button{padding:0 12px;white-space:nowrap}}
+
+/* v3: one file per role */
+[hidden]{display:none!important}
+.nav .navbtn{width:68px;padding:10px 0 8px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--ink3);transition:background .15s,color .15s}
+.nav .navbtn:hover{color:var(--ink);background:var(--soft2)}
+.nav .rl{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);margin:-10px 0 8px}
+@media (max-width:760px){.nav .navbtn{width:auto;flex:1;max-width:84px}.nav .rl{display:none}}
+.seg a{height:38px;padding:0 16px;border-radius:11px;font-weight:600;font-size:14px;color:var(--ink2);display:inline-flex;align-items:center;white-space:nowrap}
+.seg a.on{background:var(--card);color:var(--pri);box-shadow:var(--sh)}
+.avatar.sm{width:38px;height:38px;border-radius:12px;font-size:13px}
+a.set{color:inherit}
+.tour{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);box-shadow:var(--sh2);z-index:80;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+.tour a{white-space:nowrap;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink2)}
+.tour a.on{background:var(--pri);color:#fff}
+/* Landing website */
+.site{max-width:1080px;margin:0 auto;padding:20px 24px 110px;display:flex;flex-direction:column;gap:56px}
+.site.anim{animation:in .25s ease}
+.site-top{display:flex;align-items:center;gap:10px}
+.site-top .logo{margin:0;width:40px;height:40px;font-size:18px}
+.site-top b{font:800 20px Manrope}
+.site .hero{padding:44px 40px}
+.hero-in{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.hero-in>.grow{display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:260px}
+.site .hero h1{font-size:54px}
+.btn.light{background:#fff;color:#4F46E5}
+.btn.glass{background:rgba(255,255,255,.16);color:#fff}
+.peek{background:rgba(255,255,255,.12);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:250px}
+.pk{display:flex;align-items:center;gap:14px}
+.pk small{opacity:.8;font-size:13px}
+.pk2 div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.12);font-weight:600;font-size:14px;margin-top:6px}
+.pk2 i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.pk2 .on i{background:#fff;color:#4F46E5;border-color:#fff}
+.site-sec{display:flex;flex-direction:column;gap:18px}
+.site-sec h2{font-size:30px}
+.step{position:relative}
+.step .n{position:absolute;right:20px;top:12px;font:800 44px Manrope;color:var(--soft2)}
+.cta{align-items:center;text-align:center;padding:40px 24px;background:var(--soft)}
+.site-foot{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink3);font-size:14px;font-weight:600}
+.site-foot span{flex:1}
+.site-foot a{color:var(--pri)}
+@media (max-width:760px){.site{padding:16px 16px 100px;gap:40px}.site .hero{padding:28px 20px}.site .hero h1{font-size:38px}.site-sec h2{font-size:24px}.peek{width:100%;min-width:0}}
+/* Phone splash */
+.splash{min-height:100vh;background:var(--grad);display:grid;place-items:center}
+.splash-in{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;text-align:center;padding:24px}
+.logo.big{width:96px;height:96px;border-radius:30px;font-size:44px;background:rgba(255,255,255,.18);box-shadow:none;margin:0}
+.splash-in h1{font-size:40px;color:#fff}
+.splash-in p{opacity:.85}
+.tap{margin-top:40px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:700;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.45}}
+/* Mentor evaluation */
+.answer{font-size:16px;line-height:1.9}
+.sent{display:inline;text-align:left;padding:2px 4px;border-radius:6px;transition:background .15s;line-height:1.9;font-size:16px}
+.sent:not([disabled]):hover{background:var(--soft2)}
+.sent.good{background:var(--ok-s);box-shadow:inset 0 -2px 0 var(--ok)}
+.sent.fix{background:var(--warn-s);box-shadow:inset 0 -2px 0 var(--warn)}
+.sent[disabled]{cursor:default}
+.dots5{display:flex;gap:6px}
+.dots5 button{width:24px;height:24px;border-radius:50%;background:var(--soft2);border:2px solid var(--line);transition:all .15s}
+.dots5 button.on{background:var(--pri);border-color:var(--pri)}
+/* Interview */
+.set.iq{width:100%;text-align:left;border-radius:14px;padding:12px 10px}
+.set.iq:hover,.set.iq.on{background:var(--soft)}
+.iqt{font:800 40px Manrope;min-width:112px}
+.iqt.low{color:var(--bad)}
+.btn.rec{background:var(--bad-s);color:var(--bad)}
+.btn .dot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block;animation:pulse 1s infinite}
+.stars.tap button{font-size:28px;color:var(--line);line-height:1;padding:0 2px}
+.stars.tap button.on{color:var(--warn)}
+.plan{border:2px solid var(--line)}.plan.on{border-color:var(--pri);background:var(--soft)}
+/* Admin */
+.dupe{display:flex;flex-direction:column;gap:10px;padding:14px 0}
+.dupe+.dupe{border-top:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair p{background:var(--soft2);border-radius:12px;padding:10px 12px;font-size:14px}
+@media (max-width:520px){.pair{grid-template-columns:1fr}.set{flex-wrap:wrap}}
+.phone{width:240px;max-width:100%;height:300px;border-radius:30px;border:8px solid var(--ink);background:var(--grad);padding:16px 10px}
+.notif{background:color-mix(in srgb,var(--card) 94%,transparent);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:13px;word-break:break-word}
+.notif b{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+// TestNova · all roles (index.html). Generated by build.py from src/: edit those files, not this one.
+(function () {
+/* TestNova core: helpers, shared data and registries used by every role build. */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KEY = 'testnova-v2';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+const DEF = { name: 'Nikki', theme: '', exam: 2, goal: 4, done: {}, topics: {}, booked: {}, liked: {}, saved: {}, resolved: {}, extra: [], history: [], cardsDone: 0, mains: '', onboarded: false, lang: 'English', level: 1, planAdd: {}, planDone: {}, micro: {}, notes: {}, track: {}, bridged: {}, flags: {}, mySets: [], avail: {}, slot: 'Morning', rules: { rev: true, mock: true }, others: {}, reflect: {} };
+const S = Object.assign(structuredClone(DEF), load());
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const U = { sel: 'mixed', count: 10, timed: false, seg: 'cards', card: 0, flip: false, open: null, quiz: null, timer: null, mainsSent: false,
+  day: 0, addS: 'polity', addM: 30, lens: 2, pf: 'All', pyqOpen: {}, eth: null, cx: 0, of: 'all', fb: null, adm: 'open', ib: 0, isub: 'polity', assigned: [], cs: 'polity', ctitle: '', chat: null, j: { step: 0, mode: 'up', phone: '', otp: '', mail: '', b: {} },
+  pmode: 'quick', cust: { subs: {}, tops: {}, lev: 'All', mist: false }, tseg: 'over', aseg: 'chat', src: false, rf: null, jgap: {}, seats: 300 };
+
+/* ---------- Icons ---------- */
+const P = {
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  revise: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
+  chart: '<path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/>',
+  grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  right: '<path d="M9 6l6 6-6 6"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  down: '<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>',
+};
+const ic = (n, s = 22) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const ring = (pct, size, stroke, col, track, inner) => {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
+  return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${track}" stroke-width="${stroke}"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg><div class="in"><div>${inner}</div></div></div>`;
+};
+
+/* ---------- Content ---------- */
+const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+const TODAYI = (TODAY.getDay() + 6) % 7; U.day = TODAYI;
+const daysTo = d => Math.max(0, Math.ceil((new Date(d) - TODAY) / 864e5));
+const EXAMS = [
+  { s: 'CSE', n: 'UPSC CSE Prelims', d: '2027-05-30' },
+  { s: 'CAPF', n: 'UPSC CAPF (AC)', d: '2027-06-27' },
+  { s: 'Group I', n: 'TGPSC Group I Prelims', d: '2027-08-22' },
+  { s: 'Group II', n: 'TGPSC Group II', d: '2027-10-10' },
+  { s: 'SI', n: 'Telangana SI', d: '2027-11-21' },
+];
+const SUBJ = [
+  { id: 'polity', e: '⚖️', n: 'Polity', acc: 82, cov: 64 },
+  { id: 'history', e: '🏰', n: 'TS History', acc: 71, cov: 40 },
+  { id: 'economy', e: '💹', n: 'Economy', acc: 68, cov: 52 },
+  { id: 'geo', e: '🌏', n: 'Geography', acc: 74, cov: 45 },
+  { id: 'reason', e: '🧩', n: 'Reasoning', acc: 79, cov: 58 },
+  { id: 'env', e: '🌿', n: 'Environment', acc: 61, cov: 30 },
+];
+const sub = id => SUBJ.find(s => s.id === id) || { e: '✨', n: 'Mixed' };
+const Q = [
+  { s: 'polity', k: 'Article 32', q: 'Which Article lets you go straight to the Supreme Court to enforce Fundamental Rights?', o: ['Article 32', 'Article 226', 'Article 21', 'Article 19'], a: 0, x: 'Article 32, called the “heart and soul” of the Constitution.' },
+  { s: 'polity', k: 'Article 17', q: 'Untouchability is abolished by…', o: ['Article 14', 'Article 15', 'Article 17', 'Article 21'], a: 2, x: 'Article 17 abolishes untouchability.' },
+  { s: 'polity', k: 'Writs: Art 226', q: 'Under Article 226, writs are issued by…', o: ['The President', 'High Courts', 'Parliament', 'District Courts'], a: 1, x: 'Article 226 gives High Courts writ powers.' },
+  { s: 'history', k: 'Telangana formation', q: 'Telangana became a state on…', o: ['1 Nov 1956', '2 Jun 2014', '15 Aug 1947', '26 Jan 1950'], a: 1, x: '2 June 2014, now Telangana Formation Day.' },
+  { s: 'history', k: 'Kakatiya capital', q: 'The capital of the Kakatiya dynasty was…', o: ['Golconda', 'Hampi', 'Orugallu (Warangal)', 'Bidar'], a: 2, x: 'Orugallu, today’s Warangal.' },
+  { s: 'history', k: 'Operation Polo', q: 'Operation Polo (1948) brought which state into India?', o: ['Hyderabad', 'Junagadh', 'Kashmir', 'Travancore'], a: 0, x: 'Hyderabad State joined India in September 1948.' },
+  { s: 'economy', k: 'Repo rate', q: 'Who sets the repo rate?', o: ['Finance Ministry', 'SEBI', 'RBI’s Monetary Policy Committee', 'NITI Aayog'], a: 2, x: 'The RBI’s Monetary Policy Committee.' },
+  { s: 'economy', k: 'GST launch', q: 'GST came into force in…', o: ['2014', '2016', '2017', '2019'], a: 2, x: '1 July 2017.' },
+  { s: 'economy', k: 'CPI data', q: 'India’s CPI inflation data is released by…', o: ['NSO (MoSPI)', 'RBI', 'SEBI', 'CAG'], a: 0, x: 'The National Statistics Office, under MoSPI.' },
+  { s: 'geo', k: 'Godavari', q: 'The largest river flowing through Telangana is…', o: ['Krishna', 'Godavari', 'Musi', 'Manjira'], a: 1, x: 'The Godavari.' },
+  { s: 'geo', k: 'Tropic of Cancer', q: 'The Tropic of Cancer does NOT pass through…', o: ['Jharkhand', 'Tripura', 'Mizoram', 'Odisha'], a: 3, x: 'It misses Odisha.' },
+  { s: 'geo', k: 'Regur soil', q: '“Regur” is another name for…', o: ['Red soil', 'Black soil', 'Laterite soil', 'Alluvial soil'], a: 1, x: 'Black soil, ideal for cotton.' },
+  { s: 'reason', k: 'Number series', q: '2, 6, 12, 20, ?', o: ['28', '30', '32', '36'], a: 1, x: 'n × (n+1): 5 × 6 = 30.' },
+  { s: 'reason', k: 'Letter coding', q: 'If CAT = 24 (C3 + A1 + T20), then DOG = ?', o: ['24', '25', '26', '27'], a: 2, x: 'D4 + O15 + G7 = 26.' },
+  { s: 'reason', k: 'Odd one out', q: 'Odd one out: 121, 144, 169, 196, 200', o: ['121', '169', '196', '200'], a: 3, x: '200 is not a perfect square.' },
+  { s: 'env', k: 'Kawal reserve', q: 'Kawal Tiger Reserve is in…', o: ['Andhra Pradesh', 'Karnataka', 'Telangana', 'Odisha'], a: 2, x: 'Telangana.' },
+  { s: 'env', k: 'Ozone layer', q: 'Most of the ozone layer lies in the…', o: ['Troposphere', 'Stratosphere', 'Mesosphere', 'Thermosphere'], a: 1, x: 'The stratosphere.' },
+  { s: 'env', k: 'Montreal Protocol', q: 'The Montreal Protocol deals with…', o: ['Ozone-depleting substances', 'Wetlands', 'Biodiversity', 'Plastic waste'], a: 0, x: 'It phases out ozone-depleting substances.' },
+];
+/* ---------- Helpers ---------- */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 1800); };
+const dark = () => S.theme ? S.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const back = (title, to) => `<div class="back">${isTop() ? '' : `<a class="iconbtn" href="${to || CFG.back}" aria-label="Back">${ic('back')}</a>`}<h1 class="grow">${title}</h1></div>`;
+const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+const EXE = ['🏛️', '🛡️', '📜', '📗', '👮'];
+const LEVELS = [['🌱', 'New'], ['📘', 'Some prep'], ['🔁', 'Revising']];
+const stars = v => `<div class="stars">${'★'.repeat(v)}<span class="muted">${'★'.repeat(5 - v)}</span></div>`;
+const fmtH = m => (Math.round(m / 6) / 10) + 'h';
+
+const kpis = list => `<div class="grid g4">${list.map(([e, v, l]) => `<section class="card kpi"><div class="emo">${e}</div><b class="num">${v}</b><span>${l}</span></section>`).join('')}</div>`;
+const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MOODS = ['😞', '😐', '🙂', '😄', '🤩'];
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? (m < 2 ? 'just now' : m + ' min ago') : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + ' days ago'; };
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+
+/* ---------- Shared by every role ---------- */
+Object.assign(P, {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .6 3.5 2.3 3.5 5.4"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+});
+const def = o => Object.entries(o).forEach(([k, v]) => { DEF[k] = v; if (S[k] === undefined) S[k] = structuredClone(v); });
+const ROUTES = {}, NAMES = {}, INPUT = {}, CHANGE = {}, HOOK = { after: [], hash: [], key: [], hideNav: [] };
+// Each role is also published as its own file; links to a role this build doesn't contain go to that file.
+const FILES = { welcome: 'visitor-site.html', home: 'student-app.html', mentor: 'mentor-workspace.html', interview: 'interview-prep.html', institution: 'institute-dashboard.html', creator: 'educator-studio.html', admin: 'admin-console.html' };
+const link = r => ROUTES[r.split('/')[0]] ? '#/' + r : FILES[r.split('/')[0]] || '';
+const isTop = () => CFG.nav.some(n => n[0] === route()[0]);
+const subnav = list => list.some(([r]) => CFG.nav.some(n => n[0] === r)) ? '' : `<div class="seg" style="align-self:flex-start">${list.map(([r, l]) => `<a href="#/${r}" class="${route()[0] === r ? 'on' : ''}">${l}</a>`).join('')}</div>`;
+const ACT = {
+  theme: () => { S.theme = dark() ? 'light' : 'dark'; save(); },
+  goal: v => { S.goal = Math.max(1, Math.min(12, S.goal + +v)); save(); },
+  reset: () => { if (!confirm('Reset all your progress on this device?')) return false; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, structuredClone(DEF)); save(); toast('Reset done'); },
+};
+
+/* ---------- Student: the aspirant's full app ---------- */
+const CARDS = [
+  ['Article 32', 'Right to move the Supreme Court', '⚖️'], ['Article 21', 'Life and personal liberty', '⚖️'],
+  ['Article 123', 'President’s ordinance power', '⚖️'], ['Repo rate', 'Rate at which the RBI lends to banks', '💹'],
+  ['Reverse repo', 'Rate at which the RBI borrows from banks', '💹'], ['Kakatiya capital', 'Orugallu (Warangal)', '🏰'],
+  ['Regur soil', 'Black soil, good for cotton', '🌏'], ['Montreal Protocol', 'Phases out ozone-depleting substances', '🌿'],
+];
+const MIST = [
+  { id: 'm1', s: 'polity', t: 'Article 21 scope', n: 2 }, { id: 'm2', s: 'polity', t: 'Ordinance powers', n: 1 },
+  { id: 'm3', s: 'polity', t: 'Art 32 vs Art 226', n: 3 }, { id: 'm4', s: 'economy', t: 'Repo vs reverse repo', n: 2 },
+  { id: 'm5', s: 'geo', t: 'Tropic of Cancer states', n: 1 }, { id: 'm6', s: 'env', t: 'Ozone layer', n: 1 },
+];
+const mistakes = () => [...MIST, ...S.extra].filter(m => !S.resolved[m.id]);
+const TASKS = [
+  { id: 't1', e: '📖', t: 'Art 32 · Remedies', m: 45, go: '#/practice' },
+  { id: 't2', e: '🃏', t: 'Flashcards', m: 15, go: '#/revise' },
+  { id: 't3', e: '🎯', t: 'Fix 3 mistakes', m: 15, go: '#/revise/mistakes' },
+  { id: 't4', e: '📰', t: 'Today’s news', m: 20, go: '#/news' },
+];
+const WEEK = [['W', 3.5], ['T', 3.8], ['F', 0], ['S', 4.1], ['S', 3.2], ['M', 4.4], ['T', 1.2]];
+const TOPICS = {
+  polity: ['Preamble', 'Fundamental Rights', 'DPSP', 'Parliament', 'President', 'Judiciary', 'Local government'],
+  history: ['Kakatiyas', 'Qutb Shahis', 'Asaf Jahis', 'Telangana armed struggle', '1969 movement', 'Statehood 2014'],
+  economy: ['National income', 'Inflation', 'Money & banking', 'Budget', 'GST', 'Schemes'],
+  geo: ['Physiography', 'Rivers', 'Climate', 'Soils', 'Agriculture', 'Telangana geography'],
+  reason: ['Series', 'Coding', 'Blood relations', 'Directions', 'Puzzles', 'Data sufficiency'],
+  env: ['Ecology', 'Biodiversity', 'Protected areas', 'Climate change', 'Pollution', 'Conventions'],
+};
+const NEWS = [
+  { id: 'n1', tag: 'Economy', e: '💹', h: 'Repo rate, in one minute', p: 'What it is, who sets it and why it moves loans.', s: 'economy' },
+  { id: 'n2', tag: 'Environment', e: '🐅', h: 'Tiger reserves of Telangana', p: 'Kawal and Amrabad: where they are and why they matter.', s: 'env' },
+  { id: 'n3', tag: 'Polity', e: '⚖️', h: 'Article 32 vs 226', p: 'Supreme Court or High Court? The key differences.', s: 'polity' },
+  { id: 'n4', tag: 'Geography', e: '🌊', h: 'The Godavari basin', p: 'Source, tributaries and projects in one view.', s: 'geo' },
+];
+const MENTORS = [
+  { id: 'r', i: 'RK', n: 'Ravi K.', s: '⚖️ Polity', r: 4.9, t: 'Tue 6 PM' },
+  { id: 'a', i: 'AS', n: 'Ananya S.', s: '💹 Economy', r: 4.8, t: 'Wed 7 PM' },
+  { id: 'f', i: 'FM', n: 'Farhan M.', s: '🏰 TS History', r: 4.7, t: 'Sat 11 AM' },
+];
+const POSTS = [
+  { id: 'p1', i: 'SV', n: 'Sravya', t: 'Easy way to remember Articles 12–35?', l: 24, c: 8 },
+  { id: 'p2', i: 'MK', n: 'Mahesh', t: 'Group I: Economy or Geography first?', l: 17, c: 12 },
+  { id: 'p3', i: 'DP', n: 'Divya', t: 'Daily 20-question challenge. Who’s in?', l: 41, c: 19 },
+];
+const RES = [
+  { id: 'x1', e: '📘', n: 'Polity notes', z: '2.4 MB' }, { id: 'x2', e: '🗺️', n: 'Telangana maps', z: '5.1 MB' },
+  { id: 'x3', e: '📝', n: 'Group I past papers', z: '3.8 MB' }, { id: 'x4', e: '📊', n: 'Economy charts', z: '1.2 MB' },
+];
+
+/* ---------- Pages ---------- */
+function home() {
+  const ex = EXAMS[S.exam], d = daysTo(ex.d), done = TASKS.filter(t => S.done[t.id]).length, mc = mistakes().length;
+  const streakDays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], todayIdx = (TODAY.getDay() + 6) % 7;
+  return `
+  <div class="top"><div class="grow"><div class="hi">${greet()} 👋</div><h1>${esc(S.name)}</h1></div>
+    <a class="iconbtn" href="#/assistant" aria-label="Assistant" style="font-size:20px">✨</a>
+    <button class="iconbtn" data-act="theme" aria-label="Switch theme">${ic(dark() ? 'sun' : 'moon')}</button>
+    <a class="avatar" href="#/settings" aria-label="Profile">${esc(S.name.slice(0, 1).toUpperCase())}</a></div>
+  <div class="grid g-hero">
+    <section class="card count">
+      <div class="ringwrap">${ring(1 - d / 365, 124, 11, '#fff', 'rgba(255,255,255,.2)', `<b class="num">${d}</b><span>days</span>`)}
+        <div><small>Countdown</small><h2>${ex.n}</h2><small>${new Date(ex.d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</small></div></div>
+      <div class="scroll-x exams">${EXAMS.map((e, i) => `<button class="chip ${i === S.exam ? 'on' : ''}" data-act="exam" data-v="${i}">${e.s}</button>`).join('')}</div>
+    </section>
+    <section class="card next">
+      <div class="emo">📖</div>
+      <div class="grow"><span class="lbl">Up next</span><h2>Art 32 · Remedies</h2>
+        <div class="row"><span class="pill">${ic('clock', 16)} 45 min</span><span class="pill pri">⚖️ Polity</span></div></div>
+      <button class="btn pri" data-act="go" data-v="polity">${ic('play', 18)} Start</button>
+    </section>
+  </div>
+  <div class="grid g2">
+    <section class="card">
+      <div class="card-h"><h2>Today</h2><span class="pill ${done === TASKS.length ? 'ok' : 'pri'}">${done}/${TASKS.length}</span></div>
+      <div class="bar"><span style="width:${done / TASKS.length * 100}%"></span></div>
+      <div>${TASKS.map(t => `<div class="task ${S.done[t.id] ? 'done' : ''}"><a class="emo" href="${t.go}">${t.e}</a><a class="t" href="${t.go}">${t.t}<small>${t.m} min</small></a><button class="tick" data-act="task" data-v="${t.id}" aria-label="Mark done">${ic('check', 16)}</button></div>`).join('')}</div>
+    </section>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="grid g2" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <a class="tile" href="#/practice"><div class="emo">⚡</div>Quick quiz</a>
+        <a class="tile" href="#/revise/mistakes"><div class="emo">🎯</div>Mistakes${mc ? `<span class="badge">${mc}</span>` : ''}</a>
+        <a class="tile" href="#/revise"><div class="emo">🃏</div>Flashcards</a>
+        <a class="tile" href="#/news"><div class="emo">📰</div>News</a>
+      </div>
+      <section class="card">
+        <div class="card-h"><h3>🔥 12-day streak</h3><a class="pill" href="#/progress">Stats ${ic('right', 14)}</a></div>
+        <div class="days">${streakDays.map((l, i) => `<div><i class="${i <= todayIdx ? 'on' : ''} ${i === todayIdx ? 'today' : ''}">${i < todayIdx ? '✓' : i === todayIdx ? '🔥' : ''}</i>${l}</div>`).join('')}</div>
+      </section>
+    </div>
+  </div>`;
+}
+
+const LEV = ['Easy', 'Medium', 'Hard'];
+const customPool = () => {
+  const C = U.cust, anyS = Object.values(C.subs).some(Boolean), anyT = Object.values(C.tops).some(Boolean);
+  const ms = mistakes(), mSub = new Set(ms.map(m => m.s)), mIds = new Set(ms.map(m => m.id));
+  return Q.filter((q, i) => (!anyS || C.subs[q.s]) && (!anyT || C.tops[q.k]) && (C.lev === 'All' || LEV[i % 3] === C.lev) && (!C.mist || mIds.has('q:' + q.k) || mSub.has(q.s)));
+};
+function practice() {
+  const cu = U.pmode === 'custom', C = U.cust, anyS = Object.values(C.subs).some(Boolean), pool = cu ? customPool() : [];
+  return `
+  <div class="top"><div class="grow"><h1>Practice</h1></div>
+    <div class="seg"><button class="${cu ? '' : 'on'}" data-act="pmode" data-v="quick">⚡ Quick</button><button class="${cu ? 'on' : ''}" data-act="pmode" data-v="custom">🛠️ Custom</button></div></div>
+  ${cu ? `<section class="card">
+    <h3>Subjects</h3><div class="chips">${SUBJ.map(s => `<button class="chip ${C.subs[s.id] ? 'on' : ''}" data-act="csubj" data-v="${s.id}">${s.e} ${s.n}</button>`).join('')}</div>
+    <h3>Topics <span class="muted" style="font-weight:500">(optional)</span></h3><div class="chips">${Q.filter(q => !anyS || C.subs[q.s]).map(q => `<button class="chip ${C.tops[q.k] ? 'on' : ''}" data-act="ctop" data-v="${esc(q.k)}">${q.k}</button>`).join('')}</div>
+    <div class="set"><div class="grow">Level</div><div class="seg">${['All', ...LEV].map(l => `<button class="${C.lev === l ? 'on' : ''}" data-act="clev" data-v="${l}">${l}</button>`).join('')}</div></div>
+    <div class="set"><div class="grow">🎯 Only my weak areas</div><button class="switch ${C.mist ? 'on' : ''}" data-act="cmist" aria-label="Only my weak areas"></button></div>
+  </section>` : `<div class="grid g3">
+    ${SUBJ.map(s => `<button class="subj ${U.sel === s.id ? 'on' : ''}" data-act="sel" data-v="${s.id}"><div class="emo">${s.e}</div>${s.n}<small>${s.acc}% right</small></button>`).join('')}
+  </div>`}
+  <section class="card">
+    <div class="startbar">
+      <div class="chips">${[5, 10, 15].map(n => `<button class="chip ${U.count === n ? 'on' : ''}" data-act="count" data-v="${n}">${n} Qs</button>`).join('')}</div>
+      <div class="seg"><button class="${!U.timed ? 'on' : ''}" data-act="timed" data-v="0">Relaxed</button><button class="${U.timed ? 'on' : ''}" data-act="timed" data-v="1">⏱ Timed</button></div>
+      <div class="grow"></div>
+      ${cu ? `<span class="pill ${pool.length ? 'pri' : 'bad'}">${pool.length} Qs ready</span>` : `<span class="pill pri">${sub(U.sel).e} ${sub(U.sel).n}</span>`}
+      <button class="btn pri" data-act="go" data-v="${cu ? 'custom' : U.sel}" ${cu && !pool.length ? 'disabled' : ''}>${ic('play', 18)} Start</button>
+    </div>
+  </section>`;
+}
+
+function makeQuiz(s) {
+  const cu = s === 'custom', own = cu ? customPool() : Q.filter(q => s === 'mixed' || q.s === s), rest = cu ? [] : Q.filter(q => !own.includes(q));
+  const items = [...shuffle(own), ...shuffle(rest)].slice(0, Math.min(U.count, Q.length));
+  if (!items.length) return makeQuiz('mixed');
+  return { s, items, i: 0, pick: null, right: 0, wrong: [], t0: Date.now(), timed: U.timed, left: items.length * 45, end: false };
+}
+function quiz(arg) {
+  if (!U.quiz || (U.quiz.s !== arg && !U.quiz.end)) U.quiz = makeQuiz(arg || 'mixed');
+  const z = U.quiz;
+  if (z.end) {
+    const n = z.items.length, pct = z.right / n, secs = Math.round((z.endT - z.t0) / 1000);
+    const col = pct >= .7 ? 'var(--ok)' : pct >= .4 ? 'var(--warn)' : 'var(--bad)';
+    return `<div class="quiz" style="margin:0 auto">
+      <section class="card result">
+        ${ring(pct, 170, 14, col, 'var(--soft2)', `<b>${Math.round(pct * 100)}%</b><span>score</span>`)}
+        <h2>${pct >= .7 ? 'Great work! 🎉' : pct >= .4 ? 'Good effort 💪' : 'Keep going 🌱'}</h2>
+        <div class="stats"><span class="pill ok">${ic('check', 16)} ${z.right}</span><span class="pill bad">${ic('x', 16)} ${n - z.right}</span><span class="pill">${ic('clock', 16)} ${fmt(secs)}</span></div>
+        <div class="row" style="justify-content:center">
+          <button class="btn pri" data-act="go" data-v="${z.s}">Again</button>
+          ${z.wrong.length ? `<a class="btn" href="#/revise/mistakes">Review mistakes</a>` : ''}
+          <a class="btn ghost" href="#/home">Home</a></div>
+      </section></div>`;
+  }
+  const q = z.items[z.i], s = sub(q.s), n = z.items.length, ok = z.pick === q.a;
+  return `<div class="quiz" style="margin:0 auto;display:flex;flex-direction:column;gap:18px">
+    <div class="qtop"><a class="iconbtn" href="#/practice" aria-label="Quit">${ic('x')}</a>
+      <div class="bar"><span style="width:${(z.i + (z.pick != null)) / n * 100}%"></span></div>
+      <b class="num">${z.i + 1}/${n}</b>${z.timed ? `<span class="pill warn num" id="timer">${ic('clock', 16)} ${fmt(z.left)}</span>` : ''}</div>
+    <section class="card qcard">
+      <div class="row"><span class="pill pri">${s.e} ${s.n}</span><span class="pill">${LEV[Q.indexOf(q) % 3]}</span></div>
+      <h2 class="qtext">${q.q}</h2>
+      <div class="opts">${q.o.map((o, k) => {
+        const c = z.pick == null ? '' : k === q.a ? 'right' : k === z.pick ? 'wrong' : '';
+        return `<button class="opt ${c}" data-act="pick" data-v="${k}" ${z.pick != null ? 'disabled' : ''}><i>${c === 'right' ? '✓' : c === 'wrong' ? '✗' : 'ABCD'[k]}</i>${o}</button>`;
+      }).join('')}</div>
+      ${z.pick != null ? `<div class="explain ${ok ? '' : 'bad'}"><b>${ok ? '✓ Correct' : '✗ Not quite'}</b><span>${q.x}</span></div>
+        <button class="btn pri wide" data-act="next">${z.i + 1 < n ? 'Next' : 'See result'} ${ic('arrow', 18)}</button>` : ''}
+    </section></div>`;
+}
+
+function revise(arg) {
+  if (arg === 'mistakes') U.seg = 'mist'; else if (arg === 'cards') U.seg = 'cards';
+  const ms = mistakes();
+  let body;
+  if (U.seg === 'cards') {
+    if (U.card >= CARDS.length) body = `<section class="card"><div class="empty"><b>🎉</b><h2>All cards done</h2><button class="btn pri" data-act="restartCards">Go again</button></div></section>`;
+    else {
+      const [f, b, e] = CARDS[U.card];
+      body = `<div class="bar" style="max-width:560px;width:100%;margin:0 auto"><span style="width:${U.card / CARDS.length * 100}%"></span></div>
+      <button class="flash ${U.flip ? 'flip' : ''}" data-act="flip" aria-label="Flip card"><div class="in">
+        <div class="face front"><div class="emo">${e}</div><h2>${f}</h2><small>Tap to flip</small></div>
+        <div class="face back"><p>${b}</p><small>${U.card + 1} of ${CARDS.length}</small></div></div></button>
+      <div class="fbtns"><button class="btn" data-act="cardNext" data-v="again">🔁 Again</button><button class="btn pri" data-act="cardNext" data-v="good">✓ Got it</button></div>`;
+    }
+  } else {
+    body = ms.length ? `<div class="grid g2">${ms.map(m => { const s = sub(m.s); return `<section class="card mist"><div class="emo">${s.e}</div>
+      <div class="grow">${esc(m.t)}<small>${s.n} · missed ${m.n}×</small></div>
+      <button class="btn sm" data-act="go" data-v="${m.s}">Retry</button><button class="tick" data-act="resolve" data-v="${m.id}" aria-label="Mark fixed">${ic('check', 16)}</button></section>`; }).join('')}</div>`
+      : `<section class="card"><div class="empty"><b>🌟</b><h2>No mistakes left</h2><p>Nice. New ones from quizzes land here.</p></div></section>`;
+  }
+  return `<div class="top"><div class="grow"><h1>Revise</h1></div></div>
+    <div class="seg" style="align-self:flex-start"><button class="${U.seg === 'cards' ? 'on' : ''}" data-act="seg" data-v="cards">🃏 Flashcards</button><button class="${U.seg === 'mist' ? 'on' : ''}" data-act="seg" data-v="mist">🎯 Mistakes ${ms.length ? `<span class="badge">${ms.length}</span>` : ''}</button></div>
+    ${body}`;
+}
+
+function progress() {
+  const max = Math.max(...WEEK.map(w => w[1])), hrs = WEEK.reduce((a, w) => a + w[1], 0);
+  const qs = S.history.reduce((a, h) => a + h.n, 0), ok = S.history.reduce((a, h) => a + h.r, 0);
+  const acc = qs ? Math.round(ok / qs * 100) : 73, cov = Math.round(SUBJ.reduce((a, s) => a + s.cov, 0) / SUBJ.length);
+  return `<div class="top"><div class="grow"><h1>Progress</h1></div></div>
+  <div class="grid g4">
+    <section class="card kpi"><div class="emo">🎯</div><b>${acc}%</b><span>Accuracy</span></section>
+    <section class="card kpi"><div class="emo">⏱️</div><b>${hrs.toFixed(1)}h</b><span>This week</span></section>
+    <section class="card kpi"><div class="emo">🔥</div><b>12</b><span>Day streak</span></section>
+    <section class="card kpi"><div class="emo">📚</div><b>${cov}%</b><span>Syllabus</span></section>
+  </div>
+  <div class="grid g2">
+    <section class="card"><div class="card-h"><h2>Study hours</h2><span class="pill">7 days</span></div>
+      <div class="chart">${WEEK.map(([d, h], i) => `<div><i class="${h ? '' : 'rest'}" style="height:${h ? h / max * 100 : 4}%"><em>${h ? h + 'h' : '😴'}</em></i>${d}</div>`).join('')}</div></section>
+    <section class="card"><div class="card-h"><h2>By subject</h2><span class="pill">Accuracy</span></div>
+      ${SUBJ.slice().sort((a, b) => b.acc - a.acc).map(s => `<div class="sbar"><span class="n">${s.e} ${s.n}</span><div class="bar"><span style="width:${s.acc}%"></span></div><b class="num">${s.acc}%</b></div>`).join('')}</section>
+  </div>`;
+}
+
+const MORE = [
+  ['Study', [['planner', '🗓️', 'Planner'], ['syllabus', '📚', 'Syllabus'], ['pyq', '📝', 'PYQ Bank'], ['mains', '✍️', 'Mains'], ['ethics', '🧭', 'Ethics'], ['resources', '📂', 'Downloads']]],
+  ['Exams', [['calendar', '📅', 'Exams'], ['cross', '🔀', 'Cross-exam'], ['jobs', '🎯', 'Opportunities'], ['interview', '🎤', 'Interview'], ['news', '📰', 'News']]],
+  ['Help', [['assistant', '✨', 'Assistant'], ['mentors', '🎓', 'Mentors'], ['community', '💬', 'Community'], ['feedback', '💌', 'Feedback']]],
+  ['Portals', [['mentor', '👨‍🏫', 'Mentor'], ['institution', '🏫', 'Institute'], ['creator', '🎨', 'Educator'], ['admin', '🛠️', 'Admin']]],
+  ['App', [['settings', '⚙️', 'Settings'], ['welcome', '👋', 'Website']]],
+];
+function more() {
+  return `<div class="top"><div class="grow"><h1>More</h1></div></div>` + MORE.map(([h, list]) => { const l = list.filter(([r]) => link(r)); return l.length ? `<h3 class="sec-t">${h}</h3>
+  <div class="grid g4">${l.map(([r, e, n]) => `<a class="tile mtile" href="${link(r)}"><div class="emo">${e}</div>${n}</a>`).join('')}</div>` : ''; }).join('');
+}
+
+function syllabus() {
+  return back('Syllabus') + SUBJ.map(s => {
+    const list = TOPICS[s.id], dn = list.filter(t => S.topics[s.id + ':' + t]).length, open = U.open === s.id;
+    return `<section class="card"><button class="acc ${open ? 'open' : ''}" data-act="open" data-v="${s.id}"><div class="emo">${s.e}</div>
+      <div class="grow">${s.n}<div class="bar"><span style="width:${dn / list.length * 100}%"></span></div></div><b class="num muted">${dn}/${list.length}</b><span class="chev">${ic('right')}</span></button>
+      ${open ? `<div class="topics">${list.map(t => { const on = S.topics[s.id + ':' + t]; return `<div class="topic ${on ? 'done' : ''}"><button class="tick" data-act="topic" data-v="${s.id}:${t}" aria-label="Mark done">${ic('check', 14)}</button><a href="#/topic/${encodeURIComponent(s.id + ':' + t)}">${t}</a><span class="muted">${ic('right', 16)}</span></div>`; }).join('')}</div>` : ''}</section>`;
+  }).join('');
+}
+
+function calendar() {
+  return back('Exams') + `<section class="card tl">${EXAMS.map((e, i) => { const dt = new Date(e.d); return `<div class="ev ${i === S.exam ? 'is-main' : ''}">
+    <div class="date"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-IN', { month: 'short' })}</small></div>
+    <div class="grow">${e.n}<div class="muted num" style="font-weight:500;font-size:13px">${daysTo(e.d)} days · ${dt.getFullYear()}</div></div>
+    ${i === S.exam ? '<span class="pill ok">Main</span>' : `<button class="btn sm" data-act="exam" data-v="${i}">Set main</button>`}</div>`; }).join('')}</section>`;
+}
+
+function news() {
+  return back('News', '#/home') + `<div class="grid g2">${NEWS.map(n => `<section class="card news"><div class="row"><div class="emo">${n.e}</div><span class="pill pri">${n.tag}</span></div>
+    <h3>${n.h}</h3><p>${n.p}</p><div class="row"><button class="btn sm" data-act="go" data-v="${n.s}">⚡ Quiz</button>
+    <button class="btn sm ghost" data-act="saveNews" data-v="${n.id}">${S.saved[n.id] ? '★ Saved' : '☆ Save'}</button></div></section>`).join('')}</div>`;
+}
+
+function mains() {
+  const w = (S.mains.trim().match(/\S+/g) || []).length;
+  return back('Mains') + `<section class="card">
+    <span class="pill pri" style="align-self:flex-start">⚖️ Polity · 150 words</span>
+    <h2>Why is Article 32 called the “heart and soul” of the Constitution?</h2>
+    <textarea class="input" id="mainsBox" placeholder="Start writing…">${esc(S.mains)}</textarea>
+    <div class="row"><span class="pill num ${w > 150 ? 'warn' : ''}" id="wc">${w} / 150</span><div style="flex:1"></div><button class="btn pri" data-act="mainsSend" ${w < 20 ? 'disabled' : ''}>Submit</button></div>
+    ${U.mainsSent ? `<div class="grid g3">${[['Structure', 4], ['Content', 3], ['Conclusion', 4]].map(([k, v]) => `<div class="card" style="box-shadow:none;background:var(--soft2);padding:16px;gap:6px"><b>${k}</b><div class="stars">${'★'.repeat(v)}<span class="muted">${'★'.repeat(5 - v)}</span></div></div>`).join('')}</div>` : ''}
+  </section>`;
+}
+
+function mentors() {
+  return back('Mentors') + `<div class="grid g3">${MENTORS.map(m => `<section class="card person"><div class="avatar">${m.i}</div><h3>${m.n}</h3>
+    <div class="row" style="justify-content:center"><span class="pill">${m.s}</span><span class="pill warn">★ ${m.r}</span></div>
+    <span class="muted">${ic('clock', 16)} ${m.t}</span>
+    <button class="btn ${S.booked[m.id] ? '' : 'pri'} wide" data-act="book" data-v="${m.id}">${S.booked[m.id] ? '✓ Booked' : 'Book'}</button></section>`).join('')}</div>`;
+}
+
+function community() {
+  return back('Community') + POSTS.map(p => { const on = S.liked[p.id]; return `<section class="card post"><div class="row"><div class="row"><div class="avatar" style="width:38px;height:38px;border-radius:12px;font-size:13px">${p.i}</div><b>${p.n}</b></div></div>
+    <h3>${p.t}</h3><div class="row" style="justify-content:flex-start"><button class="pill like ${on ? 'on' : ''}" data-act="like" data-v="${p.id}">${ic('heart', 16)} ${p.l + (on ? 1 : 0)}</button><span class="pill">💬 ${p.c}</span></div></section>`; }).join('');
+}
+
+function resources() {
+  return back('Downloads') + `<section class="card">${RES.map(r => `<div class="set"><div class="emo">${r.e}</div><div class="grow">${r.n}<div class="muted" style="font-weight:500;font-size:13px">${r.z}</div></div>
+    <button class="btn sm ${S.saved[r.id] ? '' : 'pri'}" data-act="saveRes" data-v="${r.id}">${S.saved[r.id] ? '✓ Offline' : ic('down', 18)}</button></div>`).join('')}</section>`;
+}
+
+function settings() {
+  return back('Settings') + `<section class="card">
+    <div class="set"><div class="grow">Name</div><input class="input" id="nameBox" style="max-width:220px" value="${esc(S.name)}" maxlength="24"></div>
+    <div class="set"><div class="grow">Main exam</div><select class="select" id="examSel">${EXAMS.map((e, i) => `<option value="${i}" ${i === S.exam ? 'selected' : ''}>${e.n}</option>`).join('')}</select></div>
+    <div class="set"><div class="grow">Daily goal</div><div class="stepper"><button data-act="goal" data-v="-1" aria-label="Less">−</button><b>${S.goal}h</b><button data-act="goal" data-v="1" aria-label="More">+</button></div></div>
+    <div class="set"><div class="grow">Dark mode</div><button class="switch ${dark() ? 'on' : ''}" data-act="theme" aria-label="Dark mode"></button></div>
+  </section>
+  <div class="row" style="justify-content:center"><button class="btn" data-act="signout">Sign out</button><button class="btn ghost" data-act="reset" style="color:var(--bad)">Reset my data</button></div>`;
+}
+
+/* ---------- Planner ---------- */
+const PM = [60, 45, 45];
+const SLOTS = { Morning: ['06:30', '09:30', '17:00', '20:30'], Evening: ['15:00', '18:00', '20:00', '22:00'] };
+const planBlocks = d => {
+  const extra = S.planAdd[d] || [];
+  if (S.avail[d] === false) return extra;
+  const T = SLOTS[S.slot] || SLOTS.Morning;
+  const b = PM.map((m, i) => { const s = SUBJ[(d * 2 + i) % SUBJ.length], tl = TOPICS[s.id]; return { id: `p${d}-${i}`, t: T[i], e: s.e, n: tl[(d + i) % tl.length], sub: s.n, m, s: s.id }; });
+  if (S.rules.rev && d % 3 === 2) b.push({ id: `p${d}-r`, t: '19:00', e: '🔁', n: 'Revision', sub: 'Flashcards + mistakes', m: 30 });
+  if (S.rules.mock && d === 5) b.push({ id: `p${d}-k`, t: '11:00', e: '📝', n: 'Mock test', sub: 'Full length', m: 60 });
+  b.push({ id: `p${d}-n`, t: T[3], e: '📰', n: 'Daily news', sub: 'Current affairs', m: 20 });
+  return [...b.sort((x, y) => x.t.localeCompare(y.t)), ...extra];
+};
+function planner() {
+  const d = U.day, bl = planBlocks(d), rest = S.avail[d] === false, tot = bl.reduce((a, b) => a + b.m, 0), dn = bl.filter(b => S.planDone[b.id]).reduce((a, b) => a + b.m, 0);
+  return back('Planner') + `
+  <div class="scroll-x">${WD.map((w, i) => `<button class="chip ${i === d ? 'on' : ''}" data-act="day" data-v="${i}">${S.avail[i] === false ? '😴 ' : ''}${i === TODAYI ? 'Today' : w}</button>`).join('')}</div>
+  <section class="card"><div class="card-h"><h2>${d === TODAYI ? 'Today' : WD[d]}</h2><span class="pill ${tot >= S.goal * 60 ? 'ok' : 'pri'}">${fmtH(tot)} / ${S.goal}h</span></div>
+    ${rest ? `<div class="empty" style="padding:14px"><b>😴</b><h3>Rest day</h3><button class="btn sm" data-act="avail" data-v="${d}">Study anyway</button></div>` : `<div class="bar"><span style="width:${tot ? Math.min(100, dn / tot * 100) : 0}%"></span></div>`}
+    <div>${bl.map(b => `<div class="task ${S.planDone[b.id] ? 'done' : ''}"><div class="emo">${b.e}</div><div class="t">${esc(b.n)}<small>${b.t} · ${b.m} min · ${esc(b.sub)}</small></div>
+      ${b.s ? `<button class="btn sm" data-act="go" data-v="${b.s}" aria-label="Practise">${ic('play', 16)}</button>` : ''}<button class="tick" data-act="pdone" data-v="${b.id}" aria-label="Mark done">${ic('check', 16)}</button></div>`).join('')}</div></section>
+  <div class="grid g2">
+  <section class="card"><h3>➕ Add a session</h3>
+    <div class="chips">${SUBJ.map(s => `<button class="chip ${U.addS === s.id ? 'on' : ''}" data-act="addS" data-v="${s.id}">${s.e} ${s.n}</button>`).join('')}</div>
+    <div class="row"><div class="chips">${[15, 30, 45, 60].map(m => `<button class="chip ${U.addM === m ? 'on' : ''}" data-act="addM" data-v="${m}">${m}m</button>`).join('')}</div><div class="grow"></div><button class="btn pri" data-act="padd">Add</button></div></section>
+  <section class="card"><h3>⚙️ My rules</h3>
+    <div class="chips">${WD.map((w, i) => `<button class="chip ${S.avail[i] === false ? '' : 'on'}" data-act="avail" data-v="${i}" aria-label="${w}">${w.slice(0, 2)}</button>`).join('')}</div>
+    <div><div class="set"><div class="grow">Best time</div><div class="seg">${['Morning', 'Evening'].map(t => `<button class="${S.slot === t ? 'on' : ''}" data-act="slot" data-v="${t}">${t === 'Morning' ? '🌅' : '🌙'} ${t}</button>`).join('')}</div></div>
+    <div class="set"><div class="grow">🔁 Revise every 3rd day</div><button class="switch ${S.rules.rev ? 'on' : ''}" data-act="rule" data-v="rev" aria-label="Revise every third day"></button></div>
+    <div class="set"><div class="grow">📝 Mock every Saturday</div><button class="switch ${S.rules.mock ? 'on' : ''}" data-act="rule" data-v="mock" aria-label="Mock every Saturday"></button></div>
+    <div class="set"><div class="grow">⏱️ Daily goal</div><div class="stepper"><button data-act="goal" data-v="-1" aria-label="Less">−</button><b>${S.goal}h</b><button data-act="goal" data-v="1" aria-label="More">+</button></div></div></div></section>
+  </div>`;
+}
+
+/* ---------- Assistant ---------- */
+const ASK = ['Explain Article 32', 'What is the repo rate?', 'Plan my day', 'Who were the Kakatiyas?', 'I feel stressed'];
+const REPLY = [
+  [/32|226|writ|remed/i, () => 'Article 32 lets anyone go straight to the Supreme Court when a Fundamental Right is violated.\n\n💡 Art 32 is itself a Fundamental Right. Art 226 (High Courts) is wider, but not a Fundamental Right.'],
+  [/repo|rbi|inflation/i, () => 'Repo rate = the rate at which the RBI lends to banks.\n\n📈 Rate up → loans cost more → spending slows → inflation cools.'],
+  [/plan|today|schedule|day/i, () => { const b = planBlocks(TODAYI); return b.length ? `Here’s your day (${fmtH(b.reduce((a, x) => a + x.m, 0))}):\n\n` + b.map(x => `${x.e} ${x.t} · ${x.n}`).join('\n') : 'Today is your rest day 😴 Enjoy it!'; }],
+  [/kakatiya|warangal|orugallu/i, () => 'The Kakatiyas ruled from Orugallu (Warangal), roughly 1163–1323.\n\n🏰 Famous for the Thousand Pillar Temple, Ramappa Temple and big irrigation tanks.'],
+  [/stress|tired|anxious|sad|heavy|worried|scared/i, () => 'That’s okay. Long prep is tiring. 💜\n\nTry a 10-minute walk, then just one small task.\n\nIf it keeps feeling heavy, talk to someone you trust, or call Tele-MANAS on 14416 (free, 24×7).'],
+];
+function sendMsg(text) {
+  text = String(text || '').trim(); if (!text) return false;
+  U.chat.push({ me: 1, t: text }, { typing: 1 }); render(); scrollTo(0, document.body.scrollHeight);
+  setTimeout(() => {
+    const hit = REPLY.find(([re]) => re.test(text));
+    U.chat[U.chat.length - 1] = { t: hit ? hit[1]() : 'In this demo I know Polity, Economy, TS History and your plan. Try a chip below 👇' };
+    if (route()[0] === 'assistant') { render(); scrollTo(0, document.body.scrollHeight); const b = $('#chatBox'); if (b && matchMedia('(min-width:761px)').matches) b.focus(); }
+  }, 700);
+  return false;
+}
+function assistant() {
+  if (!U.chat) U.chat = [{ t: `Hi ${S.name}! 👋 What shall we study?` }];
+  const rf = U.rf || (U.rf = Object.assign({ mood: null, well: '', next: '' }, S.reflect[dayKey(TODAY)] || {}));
+  const past = Object.entries(S.reflect).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5);
+  return `<div class="back"><a class="iconbtn" href="#/home" aria-label="Back">${ic('back')}</a><h1 class="grow">Assistant</h1><button class="pill ${U.src ? 'pri' : ''}" data-act="src">ℹ️ Sources</button></div>
+  <div class="seg" style="align-self:flex-start"><button class="${U.aseg === 'chat' ? 'on' : ''}" data-act="aseg" data-v="chat">💬 Chat</button><button class="${U.aseg === 'reflect' ? 'on' : ''}" data-act="aseg" data-v="reflect">🌙 Reflect</button></div>
+  ${U.src ? `<section class="card" style="gap:12px"><h3>Where answers come from</h3>
+    <div class="chips">${['📘 NCERT', '📗 Standard books', '🏛️ PIB & RBI releases', '📜 Official syllabus'].map(x => `<span class="pill">${x}</span>`).join('')}</div>
+    <span class="muted" style="font-size:13px">Demo: replies here are pre-written. Always check facts with the source.</span></section>` : ''}
+  ${U.aseg === 'reflect' ? `<section class="card"><h2>🌙 How was today?</h2>
+    <div class="moods">${MOODS.map((m, i) => `<button class="${rf.mood === i ? 'on' : ''}" data-act="rmood" data-v="${i}" aria-label="${i + 1} of 5">${m}</button>`).join('')}</div>
+    <input class="input" id="rWell" placeholder="✅ One thing that went well" maxlength="80" value="${esc(rf.well)}">
+    <input class="input" id="rNext" placeholder="🎯 One thing for tomorrow" maxlength="80" value="${esc(rf.next)}">
+    <button class="btn pri" style="align-self:flex-start" data-act="rsave" ${rf.mood == null ? 'disabled' : ''}>Save</button></section>
+    ${past.length ? `<section class="card"><h3>Past days</h3><div>${past.map(([k, r]) => `<div class="set"><div class="emo sm">${MOODS[r.mood]}</div><div class="grow">${esc(r.well || '—')}<div class="muted" style="font-weight:500;font-size:13px">${new Date(k + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}${r.next ? ' · next: ' + esc(r.next) : ''}</div></div></div>`).join('')}</div></section>` : ''}`
+  : `<div class="chat">${U.chat.map(m => `<div class="bub ${m.me ? 'me' : ''} ${m.typing ? 'typing' : ''}">${m.typing ? '<i></i><i></i><i></i>' : esc(m.t)}</div>`).join('')}</div>
+  <div class="scroll-x">${ASK.map(q => `<button class="chip" data-act="ask" data-v="${esc(q)}">${q}</button>`).join('')}</div>
+  <div class="sendbar"><input class="input" id="chatBox" placeholder="Ask anything…" autocomplete="off"><button class="btn pri" data-act="send" aria-label="Send">${ic('arrow', 18)}</button></div>`}`;
+}
+
+/* ---------- Topic workspace ---------- */
+const MICRO = { 'Fundamental Rights': ['Art 12–13 · Meaning of State', 'Art 14–18 · Equality', 'Art 19–22 · Freedom', 'Art 23–24 · Against exploitation', 'Art 25–30 · Religion & culture', 'Art 32 · Remedies'] };
+function topic(arg) {
+  let raw = 'polity:Fundamental Rights'; try { raw = decodeURIComponent(arg || raw); } catch (e) {}
+  let sid = raw.slice(0, raw.indexOf(':')), name = raw.slice(raw.indexOf(':') + 1);
+  if (!TOPICS[sid] || !TOPICS[sid].includes(name)) { sid = 'polity'; name = 'Fundamental Rights'; }
+  const s = sub(sid), key = sid + ':' + name, ms = MICRO[name] || ['Basics', 'Key facts', 'Past questions', 'Current links', 'Quick revision'];
+  const dn = ms.filter(m => S.micro[key + '|' + m]).length, pct = dn / ms.length;
+  const w = 2 + (name.length + U.lens * 3) % 5, yrs = 3 + (name.length + U.lens) % 3, qs = Q.filter(q => q.s === sid);
+  const tabs = `<div class="seg" style="align-self:flex-start">${[['over', '📊 Overview'], ['hist', '🕘 History'], ['mat', '📚 Material']].map(([k, l]) => `<button class="${U.tseg === k ? 'on' : ''}" data-act="tseg" data-v="${k}">${l}</button>`).join('')}</div>`;
+  let body;
+  if (U.tseg === 'hist') {
+    const mine = S.history.filter(h => h.s === sid).slice(-3).reverse().map(h => ['⚡', 'Quiz', ago(h.t), `${h.r}/${h.n}`]);
+    const hist = [...mine, ['🃏', 'Flashcards', '2 days ago', '8/10'], ['⚡', 'Quiz', '5 days ago', '7/10'], ['📖', 'Read notes', '1 week ago', '']];
+    const mist = mistakes().filter(m => m.s === sid);
+    body = `<section class="card"><h3>📅 Revision schedule</h3>
+      <div class="sched">${[['Day 1', 1, 'done'], ['Day 3', 1, 'done'], ['Day 7', 0, 'in 2 days'], ['Day 21', 0, 'in 16 days']].map(([d, on, x]) => `<div class="${on ? 'on' : ''}">${on ? '✓ ' : ''}${d}<small>${x}</small></div>`).join('')}</div></section>
+    <div class="grid g2">
+      <section class="card"><h3>🕘 Revision history</h3><div>${hist.map(([e, n, t, x]) => `<div class="set"><div class="emo sm">${e}</div><div class="grow">${n}<div class="muted" style="font-weight:500;font-size:13px">${t}</div></div>${x ? `<span class="pill num">${x}</span>` : ''}</div>`).join('')}</div></section>
+      <section class="card"><h3>🎯 Mistake history</h3>${mist.length ? `<div>${mist.map(m => `<div class="set"><div class="grow">${esc(m.t)}</div><span class="pill bad">✗ ${m.n}×</span><button class="btn sm" data-act="go" data-v="${sid}">Retry</button></div>`).join('')}</div>` : `<div class="empty" style="padding:10px"><b>🌟</b>No mistakes here</div>`}</section>
+    </div>`;
+  } else if (U.tseg === 'mat') {
+    body = `<section class="card"><h3>📚 Study material</h3><div>${[['📘', 'NCERT chapter', '25 min read'], ['🎥', 'Video lesson', '12 min'], ['📄', 'Short notes (PDF)', '1.2 MB'], ['🗺️', 'Mind map', '1 page']].map(([e, n, x]) => `<div class="set"><div class="emo sm">${e}</div><div class="grow">${n}<div class="muted" style="font-weight:500;font-size:13px">${x}</div></div><button class="btn sm" data-act="openMat" data-v="${n}">Open</button></div>`).join('')}</div>
+      <div class="chips">${['NCERT', 'Standard books', 'PIB / RBI', 'Official syllabus'].map(x => `<span class="pill">✓ ${x}</span>`).join('')}</div></section>
+    <section class="card"><h3>🔗 Related topics</h3><div class="chips">${TOPICS[sid].filter(t => t !== name).map(t => `<a class="chip" href="#/topic/${encodeURIComponent(sid + ':' + t)}">${t}</a>`).join('')}</div></section>`;
+  } else {
+    body = `<div class="grid g-hero">
+    <section class="card"><div class="row" style="flex-wrap:nowrap;gap:20px">${ring(pct, 110, 10, 'var(--pri)', 'var(--soft2)', `<b class="num">${Math.round(pct * 100)}%</b><span>done</span>`)}
+      <div class="grow" style="display:flex;flex-direction:column;gap:12px"><span class="pill pri" style="align-self:flex-start">${s.n}</span>
+      <div class="row"><button class="btn pri sm" data-act="go" data-v="${sid}">${ic('play', 16)} Practice</button><a class="btn sm" href="#/revise/cards">🃏 Cards</a></div></div></div></section>
+    <section class="card"><h3>🔍 Exam lens</h3><div class="chips">${[0, 2, 4].map(i => `<button class="chip ${U.lens === i ? 'on' : ''}" data-act="lens" data-v="${i}">${EXAMS[i].s}</button>`).join('')}</div>
+      <div class="row" style="justify-content:space-around"><div class="kpi"><b class="num">~${w}</b><span>Qs a year</span></div><div class="kpi"><b class="num">${yrs}/5</b><span>years asked</span></div></div>
+      <span class="muted" style="font-size:12.5px">From the last 5 years of papers (demo data)</span></section>
+  </div>
+  <section class="card"><div class="card-h"><h3>Parts</h3><span class="pill">${dn}/${ms.length}</span></div>
+    <div class="topics" style="padding:0">${ms.map(m => `<button class="topic ${S.micro[key + '|' + m] ? 'done' : ''}" data-act="micro" data-v="${esc(key + '|' + m)}"><span class="tick">${ic('check', 14)}</span><span>${esc(m)}</span></button>`).join('')}</div></section>
+  <div class="grid g2">
+    <section class="card"><h3>❓ Linked questions</h3><div>${qs.map(q => `<div class="set"><div class="emo sm">${s.e}</div><div class="grow">${q.k}</div><button class="btn sm" data-act="go" data-v="${sid}">${ic('play', 16)}</button></div>`).join('')}</div></section>
+    <section class="card"><h3>📝 My notes</h3><textarea class="input" id="topicNotes" data-k="${esc(key)}" placeholder="Jot a quick note…" style="min-height:150px">${esc(S.notes[key] || '')}</textarea></section>
+  </div>`;
+  }
+  return back(`${s.e} ${esc(name)}`, '#/syllabus') + tabs + body;
+}
+
+/* ---------- PYQ bank ---------- */
+const PEX = ['CSE', 'Group I', 'SI'];
+const PYQ = Q.map((q, i) => Object.assign({}, q, { i, ex: PEX[i % 3], y: 2022 + (i * 7) % 4 }));
+const HEAT = [[3, 4, 2, 5], [1, 2, 4, 3], [4, 3, 5, 4], [2, 3, 3, 2], [5, 4, 4, 5], [1, 2, 3, 4]];
+const LIKELY = [['⚖️', 'Fundamental Rights', 'High'], ['🧩', 'Number series', 'High'], ['💹', 'Inflation', 'Medium'], ['🌿', 'Protected areas', 'Medium']];
+function pyq() {
+  const list = PYQ.filter(q => U.pf === 'All' || q.ex === U.pf);
+  return back('PYQ Bank') + `
+  <div class="grid g3">${[['🏛️', 'CSE mock', 15], ['📜', 'Group I mock', 15], ['👮', 'SI mock', 10]].map(([e, n, c]) => `<button class="tile" data-act="mock" data-v="${c}"><div class="emo">${e}</div>${n}<small>${c} Qs · ⏱ timed</small></button>`).join('')}</div>
+  <div class="grid g-hero">
+  <section class="card"><div class="card-h"><h3>🔥 Hot topics</h3><span class="pill">Qs asked</span></div>
+    <div class="heat"><span></span>${[2022, 2023, 2024, 2025].map(y => `<span class="muted">’${String(y).slice(2)}</span>`).join('')}
+    ${SUBJ.map((s, r) => `<span class="n">${s.e} ${s.n}</span>${HEAT[r].map(v => `<i style="background:color-mix(in srgb,var(--pri) ${v * 19}%,var(--soft2));color:${v >= 3 ? '#fff' : 'var(--ink2)'}">${v}</i>`).join('')}`).join('')}</div></section>
+  <section class="card"><div class="card-h"><h3>🔮 Likely to come again</h3><span class="pill">${U.pf === 'All' ? 'All exams' : U.pf}</span></div>
+    <div>${LIKELY.map(([e, n, p]) => `<div class="set"><div class="emo sm">${e}</div><div class="grow">${n}</div><span class="pill ${p === 'High' ? 'bad' : 'warn'}">${p}</span></div>`).join('')}</div>
+    <span class="muted" style="font-size:12.5px">Based on how often a topic came up and its trend (demo data)</span></section>
+  </div>
+  <div class="chips">${['All', ...PEX].map(x => `<button class="chip ${U.pf === x ? 'on' : ''}" data-act="pf" data-v="${x}">${x}</button>`).join('')}</div>
+  ${list.map(q => { const s = sub(q.s), o = U.pyqOpen[q.i], sim = PYQ.filter(x => x.s === q.s && x.i !== q.i).slice(0, 2); return `<section class="card" id="pq${q.i}" style="gap:12px">
+    <div class="row"><span class="pill pri">${q.ex} · ${q.y}</span><span class="pill">${s.e} ${s.n}</span></div><h3>${q.q}</h3>
+    ${o ? `<div class="opts">${q.o.map((x, k) => `<div class="opt sm ${k === q.a ? 'right' : ''}"><i>${k === q.a ? '✓' : 'ABCD'[k]}</i>${x}</div>`).join('')}</div><div class="explain"><b>💡</b><span>${q.x}</span></div>
+      <div class="row"><span class="muted" style="font-size:13px;font-weight:600">Similar:</span>${sim.map(x => `<button class="pill pri" data-act="pyqJump" data-v="${x.i}">${x.ex} · ${x.k}</button>`).join('')}</div>` : ''}
+    <button class="btn sm ${o ? 'ghost' : ''}" style="align-self:flex-start" data-act="pyqOpen" data-v="${q.i}">${o ? 'Hide' : 'Show answer'}</button></section>`; }).join('')}`;
+}
+
+/* ---------- Ethics case study ---------- */
+const CASE = {
+  t: 'Relief stock in a flooded district',
+  p: 'You are the District Collector. Floods hit 40 villages. Relief stock covers only 60% of families for 3 days. A local leader asks you to send most of it to his area first.',
+  who: ['Flood-hit families', 'Elderly & children', 'The local leader', 'Relief staff', 'Other villages'],
+  vals: ['Fairness', 'Compassion', 'Integrity', 'Accountability', 'Efficiency'],
+  acts: [['Follow the leader’s list', 'Quick, but unfair and open to misuse', 1], ['Share equally everywhere', 'Fair on paper, but the worst-hit run short', 3], ['Worst-hit first, by a public need list', 'Fair, fast and transparent', 5], ['Wait for more stock', 'Feels safe, but people suffer meanwhile', 1]],
+};
+function ethics() {
+  const e = U.eth || (U.eth = { who: {}, vals: {}, act: null, txt: '', done: false }), C = CASE;
+  const cnt = o => Object.values(o).filter(Boolean).length, words = (e.txt.trim().match(/\S+/g) || []).length;
+  const rub = [['👥 People', Math.min(5, 1 + cnt(e.who))], ['⚖️ Values', Math.min(5, 1 + cnt(e.vals))], ['🧭 Decision', e.act == null ? 1 : C.acts[e.act][2]], ['✍️ Reasoning', words >= 25 ? 5 : words >= 8 ? 4 : 2]];
+  return back('Ethics') + `
+  ${e.done ? `<section class="card" id="rubric"><div class="card-h"><h2>Your score</h2>${stars(Math.round(rub.reduce((a, r) => a + r[1], 0) / 4))}</div>
+    ${rub.map(([k, v]) => `<div class="set"><div class="grow">${k}</div>${stars(v)}</div>`).join('')}
+    <button class="btn" data-act="ereset" style="align-self:flex-start">🔁 Try again</button></section>` : ''}
+  <section class="card"><span class="pill warn" style="align-self:flex-start">🌊 Case study</span><h2>${C.t}</h2><p style="color:var(--ink2)">${C.p}</p></section>
+  <section class="card"><h3>1 · Who is affected?</h3><div class="chips">${C.who.map((w, i) => `<button class="chip ${e.who[i] ? 'on' : ''}" data-act="ew" data-v="${i}">${w}</button>`).join('')}</div></section>
+  <section class="card"><h3>2 · Values at stake</h3><div class="chips">${C.vals.map((w, i) => `<button class="chip ${e.vals[i] ? 'on' : ''}" data-act="ev" data-v="${i}">${w}</button>`).join('')}</div></section>
+  <section class="card"><h3>3 · What will you do?</h3><div class="opts">${C.acts.map(([a, why, sc], i) => {
+    const c = e.done ? (sc === 5 ? 'right' : i === e.act ? 'wrong' : '') : i === e.act ? 'sel' : '';
+    return `<button class="opt ${c}" data-act="ea" data-v="${i}" ${e.done ? 'disabled' : ''}><i>${c === 'right' ? '✓' : c === 'wrong' ? '✗' : 'ABCD'[i]}</i><span>${a}${e.done ? `<small>${why}</small>` : ''}</span></button>`; }).join('')}</div></section>
+  <section class="card"><h3>4 · Why? <span class="muted" style="font-weight:500">(optional)</span></h3>
+    <textarea class="input" id="ethBox" style="min-height:110px" placeholder="One or two lines…" ${e.done ? 'disabled' : ''}>${esc(e.txt)}</textarea>
+    ${e.done ? '' : `<button class="btn pri" data-act="esend" ${e.act == null ? 'disabled' : ''}>Check my answer</button>`}</section>`;
+}
+
+/* ---------- Cross-exam ---------- */
+const CROSS = [
+  { x: 'CSE', e: '🏛️', cov: 78, acc: 52, t: [['Fundamental Rights', 1], ['DPSP', 1], ['Parliament', 0], ['Judiciary', 0], ['Local government', 1]], b: [['Statement-type questions', 30], ['Analytical PYQs', 40], ['CSE-pattern mock', 60]] },
+  { x: 'SI', e: '👮', cov: 90, acc: 76, t: [['Fundamental Rights', 1], ['Telangana GK', 1], ['Reasoning speed', 0], ['Current affairs', 1]], b: [['Reasoning speed drills', 30], ['SI-pattern mock', 45]] },
+  { x: 'CAPF', e: '🛡️', cov: 70, acc: 61, t: [['Fundamental Rights', 1], ['Internal security', 0], ['Essay writing', 0], ['Current affairs', 1]], b: [['Internal security basics', 45], ['Essay practice', 40], ['CAPF-pattern mock', 60]] },
+];
+function cross() {
+  const c = CROSS[U.cx], tot = c.b.reduce((a, b) => a + b[1], 0), tt = [...c.b, ['Retake the diagnostic', 20]];
+  return back('Cross-exam') + `
+  <div class="chips">${CROSS.map((x, i) => `<button class="chip ${U.cx === i ? 'on' : ''}" data-act="cx" data-v="${i}">${x.e} ${x.x}</button>`).join('')}</div>
+  <section class="card"><h2>📜 Group I → ${c.e} ${c.x}</h2>
+    <div class="rings">${ring(c.cov / 100, 120, 11, 'var(--pri)', 'var(--soft2)', `<b class="num">${c.cov}%</b><span>covered</span>`)}${ring(c.acc / 100, 120, 11, 'var(--warn)', 'var(--soft2)', `<b class="num">${c.acc}%</b><span>accuracy</span>`)}</div>
+    <div class="explain" style="background:var(--warn-s)"><b>💡</b><span>You know the topics. Practise the ${c.x} question style.</span></div></section>
+  <div class="grid g2">
+    <section class="card"><h3>Topics</h3><div>${c.t.map(([n, ok]) => `<div class="set"><div class="grow">${n}</div><span class="pill ${ok ? 'ok' : 'warn'}">${ok ? '✓ Ready' : '🔀 Bridge'}</span></div>`).join('')}</div></section>
+    <section class="card"><div class="card-h"><h3>Bridge plan</h3><span class="pill pri">${tot} min</span></div>
+      <div>${c.b.map(([n, m]) => `<div class="set"><div class="emo sm">🔀</div><div class="grow">${n}</div><span class="pill">${m}m</span></div>`).join('')}</div>
+      <button class="btn ${S.bridged[c.x] ? '' : 'pri'} wide" data-act="bridge" ${S.bridged[c.x] ? 'disabled' : ''}>${S.bridged[c.x] ? '✓ In today’s plan' : 'Add to today’s plan'}</button></section>
+  </div>
+  <section class="card"><div class="card-h"><h3>📅 Bridge timetable</h3><span class="pill">${tt.length} days</span></div>
+    <div class="tl">${tt.map(([n, m], i) => { const dt = new Date(TODAY); dt.setDate(dt.getDate() + i); return `<div class="ev ${i === 0 ? 'is-main' : ''}"><div class="date"><b>${dt.getDate()}</b><small>${WD[(TODAYI + i) % 7]}</small></div>
+      <div class="grow">${n}<div class="muted" style="font-weight:500;font-size:13px">${m} min</div></div>${i === 0 ? '<span class="pill pri">Today</span>' : ''}</div>`; }).join('')}</div></section>`;
+}
+
+/* ---------- Opportunities ---------- */
+const OPP = [
+  { id: 'cse', e: '🏛️', n: 'UPSC CSE', d: '2027-05-30', m: 72, st: ['Prelims', 'Mains', 'Interview'], g: ['Analytical questions', 'World geography', 'Essay writing'] },
+  { id: 'capf', e: '🛡️', n: 'UPSC CAPF (AC)', d: '2027-06-27', m: 80, st: ['Written', 'Physical', 'Interview'], g: ['Internal security', 'Essay writing'] },
+  { id: 'g1', e: '📜', n: 'TGPSC Group I', d: '2027-08-22', m: 88, st: ['Prelims', 'Mains', 'Interview'], g: ['Telangana movement details'] },
+  { id: 'g2', e: '📗', n: 'TGPSC Group II', d: '2027-10-10', m: 91, st: ['Written'], g: ['Telangana economy'] },
+  { id: 'si', e: '👮', n: 'Telangana SI', d: '2027-11-21', m: 76, st: ['Prelims', 'Physical', 'Mains'], g: ['Reasoning speed', 'Physical prep'] },
+  { id: 'ssc', e: '🏢', n: 'SSC CGL', d: '2027-07-12', m: 64, st: ['Tier 1', 'Tier 2'], g: ['Quantitative aptitude', 'English grammar'] },
+  { id: 'bank', e: '🏦', n: 'IBPS PO', d: '2027-10-02', m: 58, st: ['Prelims', 'Mains', 'Interview'], g: ['Quantitative aptitude', 'Data interpretation', 'Banking awareness'] },
+];
+function jobs() {
+  const list = OPP.filter(o => U.of === 'all' || o.m >= 75).sort((a, b) => b.m - a.m);
+  return back('Opportunities') + `
+  <div class="seg" style="align-self:flex-start"><button class="${U.of === 'all' ? 'on' : ''}" data-act="of" data-v="all">All</button><button class="${U.of === 'good' ? 'on' : ''}" data-act="of" data-v="good">⭐ Best match</button></div>
+  <section class="card" style="flex-direction:row;align-items:center;gap:14px"><div class="emo">💡</div><div class="grow"><b>Plan B</b><div class="muted" style="font-size:14px">Group II and SI reuse most of your Group I prep.</div></div></section>
+  <div class="grid g2">${list.map(o => `<section class="card" style="gap:14px"><div class="row" style="flex-wrap:nowrap"><div class="emo">${o.e}</div>
+    <div class="grow"><h3>${o.n}</h3><span class="muted num" style="font-size:13px">${daysTo(o.d)} days</span></div>${ring(o.m / 100, 58, 6, o.m >= 75 ? 'var(--ok)' : 'var(--warn)', 'var(--soft2)', `<b class="num" style="font-size:14px">${o.m}%</b>`)}</div>
+    <div class="chain">${o.st.map(x => `<span class="pill">${x}</span>`).join(ic('right', 14))}</div>
+    ${U.jgap[o.id] ? `<div class="chips">${o.g.map(x => `<span class="pill warn">🧩 ${x}</span>`).join('')}</div>` : ''}
+    <div class="row"><button class="btn sm ${S.track[o.id] ? '' : 'pri'}" data-act="track" data-v="${o.id}">${S.track[o.id] ? '✓ Tracking' : '＋ Track'}</button><button class="btn sm ghost" data-act="jgap" data-v="${o.id}">🧩 ${U.jgap[o.id] ? 'Hide gaps' : o.g.length + ' gaps'}</button></div></section>`).join('')}</div>`;
+}
+
+/* ---------- Feedback ---------- */
+const FCAT = ['🐞 Bug', '💡 Idea', '📚 Content', '💬 Other'];
+function feedback() {
+  const f = U.fb || (U.fb = { mood: null, cat: 1, txt: '', sent: false });
+  if (f.sent) return back('Feedback') + `<section class="card"><div class="empty"><b>💜</b><h2>Thank you!</h2><p>The team will read it soon.</p><button class="btn pri" data-act="fbagain">Send another</button></div></section>`;
+  return back('Feedback') + `<section class="card"><h2>How’s TestNova?</h2>
+    <div class="moods">${['😞', '😐', '🙂', '😄', '🤩'].map((m, i) => `<button class="${f.mood === i ? 'on' : ''}" data-act="mood" data-v="${i}" aria-label="${i + 1} of 5">${m}</button>`).join('')}</div>
+    <div class="chips">${FCAT.map((c, i) => `<button class="chip ${f.cat === i ? 'on' : ''}" data-act="fcat" data-v="${i}">${c}</button>`).join('')}</div>
+    <textarea class="input" id="fbBox" style="min-height:120px" placeholder="Tell us more (optional)">${esc(f.txt)}</textarea>
+    <button class="btn pri" data-act="fbsend" ${f.mood == null ? 'disabled' : ''}>Send</button></section>`;
+}
+
+/* ---------- Quiz timer ---------- */
+function timer() {
+  clearInterval(U.timer);
+  const z = U.quiz;
+  if (!z || !z.timed || z.end || route()[0] !== 'quiz') return;
+  U.timer = setInterval(() => {
+    z.left--;
+    const el = $('#timer'); if (el) el.innerHTML = ic('clock', 16) + ' ' + fmt(Math.max(0, z.left));
+    if (z.left <= 0) { finish(); render(); }
+  }, 1000);
+}
+function finish() {
+  const z = U.quiz; z.end = true; z.endT = Date.now(); clearInterval(U.timer);
+  S.history.push({ s: z.s, n: z.items.length, r: z.right, t: Date.now() }); S.history = S.history.slice(-50);
+  z.wrong.forEach(q => { const id = 'q:' + q.k; const old = S.extra.find(m => m.id === id); if (old) old.n++; else S.extra.push({ id, s: q.s, t: q.k, n: 1 }); delete S.resolved[id]; });
+  save();
+}
+
+
+Object.assign(ACT, {
+  exam: v => { S.exam = +v; save(); toast('Main exam: ' + EXAMS[+v].n); },
+  task: v => { S.done[v] = !S.done[v]; save(); if (S.done[v] && TASKS.every(t => S.done[t.id])) toast('All done today 🎉'); },
+  sel: v => { U.sel = U.sel === v ? 'mixed' : v; },
+  count: v => { U.count = +v; },
+  timed: v => { U.timed = v === '1'; },
+  go: v => { U.quiz = makeQuiz(v); if (location.hash === '#/quiz/' + v) render(); else location.hash = '#/quiz/' + v; return false; },
+  pick: v => { const z = U.quiz, q = z.items[z.i]; if (z.pick != null) return; z.pick = +v; if (+v === q.a) z.right++; else z.wrong.push(q); },
+  next: () => { const z = U.quiz; if (z.i + 1 < z.items.length) { z.i++; z.pick = null; } else finish(); },
+  seg: v => { U.seg = v; const h = v === 'mist' ? '#/revise/mistakes' : '#/revise/cards'; if (location.hash !== h) { history.replaceState(null, '', h); } },
+  flip: () => { U.flip = !U.flip; const el = $('.flash'); if (el) { el.classList.toggle('flip', U.flip); return false; } },
+  cardNext: v => { U.flip = false; if (v === 'again') { const c = CARDS.splice(U.card, 1)[0]; CARDS.push(c); } else { U.card++; S.cardsDone++; save(); } },
+  restartCards: () => { U.card = 0; U.flip = false; },
+  resolve: v => { S.resolved[v] = true; save(); toast('Marked as fixed ✓'); },
+  open: v => { U.open = U.open === v ? null : v; },
+  topic: v => { S.topics[v] = !S.topics[v]; save(); },
+  saveNews: v => { S.saved[v] = !S.saved[v]; save(); },
+  saveRes: v => { S.saved[v] = !S.saved[v]; save(); toast(S.saved[v] ? 'Saved for offline' : 'Removed'); },
+  book: v => { S.booked[v] = !S.booked[v]; save(); toast(S.booked[v] ? 'Session booked ✓' : 'Booking cancelled'); },
+  like: v => { S.liked[v] = !S.liked[v]; save(); },
+  mainsSend: () => { U.mainsSent = true; toast('Answer submitted ✓'); },
+  signout: () => { S.onboarded = false; save(); if (ROUTES.welcome) location.hash = '#/welcome'; else location.href = FILES.welcome; return false; },
+  day: v => { U.day = +v; },
+  pdone: v => { S.planDone[v] = !S.planDone[v]; save(); },
+  addS: v => { U.addS = v; },
+  addM: v => { U.addM = +v; },
+  padd: () => { const s = sub(U.addS); (S.planAdd[U.day] = S.planAdd[U.day] || []).push({ id: 'a' + Date.now(), t: 'Extra', e: s.e, n: s.n + ' practice', sub: s.n, m: U.addM, s: U.addS }); save(); toast('Session added ✓'); },
+  send: () => sendMsg(($('#chatBox') || {}).value),
+  ask: v => sendMsg(v),
+  micro: v => { S.micro[v] = !S.micro[v]; save(); },
+  lens: v => { U.lens = +v; },
+  pf: v => { U.pf = v; },
+  pyqOpen: v => { U.pyqOpen[v] = !U.pyqOpen[v]; },
+  mock: v => { U.count = +v; U.timed = true; return ACT.go('mixed'); },
+  ew: v => { if (U.eth.done) return false; U.eth.who[v] = !U.eth.who[v]; },
+  ev: v => { if (U.eth.done) return false; U.eth.vals[v] = !U.eth.vals[v]; },
+  ea: v => { if (U.eth.done) return false; U.eth.act = +v; },
+  esend: () => { if (U.eth.act == null) return false; U.eth.done = true; render(); scrollTo({ top: 0, behavior: 'smooth' }); toast('Checked ✓'); return false; },
+  ereset: () => { U.eth = null; },
+  cx: v => { U.cx = +v; },
+  bridge: () => { const c = CROSS[U.cx]; if (S.bridged[c.x]) return false; (S.planAdd[TODAYI] = S.planAdd[TODAYI] || []).push(...c.b.map(([n, m], i) => ({ id: 'b' + c.x + i, t: 'Bridge', e: '🔀', n, sub: c.x + ' bridge', m }))); S.bridged[c.x] = true; save(); toast('Added to today’s plan ✓'); },
+  of: v => { U.of = v; },
+  track: v => { S.track[v] = !S.track[v]; save(); toast(S.track[v] ? 'Tracking ✓' : 'Stopped tracking'); },
+  mood: v => { U.fb.mood = +v; },
+  fcat: v => { U.fb.cat = +v; },
+  fbsend: () => { if (U.fb.mood == null) return false; U.fb.sent = true; },
+  fbagain: () => { U.fb = null; },
+  pmode: v => { U.pmode = v; },
+  csubj: v => { const C = U.cust; C.subs[v] = !C.subs[v]; if (!C.subs[v]) Q.filter(q => q.s === v).forEach(q => delete C.tops[q.k]); },
+  ctop: v => { U.cust.tops[v] = !U.cust.tops[v]; },
+  clev: v => { U.cust.lev = v; },
+  cmist: () => { U.cust.mist = !U.cust.mist; },
+  avail: v => { S.avail[v] = S.avail[v] === false; save(); },
+  slot: v => { S.slot = v; save(); },
+  rule: v => { S.rules[v] = !S.rules[v]; save(); },
+  aseg: v => { U.aseg = v; },
+  src: () => { U.src = !U.src; },
+  rmood: v => { U.rf.mood = +v; },
+  rsave: () => { const r = U.rf; if (r.mood == null) return false; S.reflect[dayKey(TODAY)] = { mood: r.mood, well: r.well.trim(), next: r.next.trim() }; Object.keys(S.reflect).sort().slice(0, -14).forEach(k => delete S.reflect[k]); save(); toast('Saved 🌙'); },
+  tseg: v => { U.tseg = v; },
+  openMat: v => { toast(v + ' opens in the full app'); return false; },
+  pyqJump: v => { U.pf = 'All'; U.pyqOpen[v] = true; render(); const el = $('#pq' + v); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; },
+  jgap: v => { U.jgap[v] = !U.jgap[v]; },
+});
+
+/* ---------- Student: registration ---------- */
+Object.assign(ROUTES, { home, practice, quiz, revise, progress, more, syllabus, calendar, news, mains, mentors, community, resources, settings, planner, assistant, topic, pyq, ethics, cross, jobs, feedback });
+Object.assign(NAMES, { pyq: 'PYQ Bank', jobs: 'Opportunities', cross: 'Cross-exam' });
+Object.assign(INPUT, {
+  ethBox: v => { U.eth.txt = v; },
+  fbBox: v => { U.fb.txt = v; },
+  rWell: v => { U.rf.well = v; },
+  rNext: v => { U.rf.next = v; },
+  topicNotes: (v, e) => { S.notes[e.target.dataset.k] = v; save(); },
+  nameBox: v => { S.name = v.trim() || 'Friend'; save(); },
+  mainsBox: v => {
+    S.mains = v; save();
+    const w = (S.mains.trim().match(/\S+/g) || []).length, wc = $('#wc'), b = $('[data-act=mainsSend]');
+    if (wc) { wc.textContent = w + ' / 150'; wc.classList.toggle('warn', w > 150); }
+    if (b) b.disabled = w < 20;
+  },
+});
+CHANGE.examSel = v => { S.exam = +v; save(); toast('Main exam updated'); };
+HOOK.after.push(timer);
+HOOK.hideNav.push(r => r === 'quiz' && !(U.quiz && U.quiz.end));
+HOOK.hash.push(r => { if (r === 'topic') U.tseg = 'over'; if (r !== 'quiz' && U.quiz) U.quiz = null; if (r !== 'mains') U.mainsSent = false; });
+HOOK.key.push(e => {
+  if (e.key === 'Enter' && e.target.id === 'chatBox') { e.preventDefault(); sendMsg(e.target.value); return true; }
+  if (route()[0] !== 'quiz' || !U.quiz || U.quiz.end || /input|textarea/i.test(e.target.tagName)) return;
+  const k = 'abcd'.indexOf(e.key.toLowerCase());
+  if (k >= 0 && U.quiz.pick == null) { ACT.pick(String(k)); render(); return true; }
+  if (e.key === 'Enter' && U.quiz.pick != null) { ACT.next(); render(); return true; }
+});
+
+/* ---------- Visitor: landing website, sign-in (sign up · log in · recovery · OTP), onboarding, phone splash ---------- */
+const BASE = [0, 6, 12];
+
+function welcome() {
+  const role = (e, t, r) => { const h = link(r); return h ? `<a class="tile mtile" href="${h}"><div class="emo">${e}</div>${t}<small>Open ${ic('right', 14)}</small></a>` : ''; };
+  return `<header class="site-top"><div class="logo">T</div><b class="grow">TestNova</b>
+    <button class="btn ghost sm" data-act="start" data-v="in">Log in</button><button class="btn pri sm" data-act="start" data-v="up">Get started</button></header>
+  <section class="hero"><div class="hero-in"><div class="grow">
+      <span class="pill" style="background:rgba(255,255,255,.16);color:#fff">✨ Exam prep, made calm</span>
+      <h1>Study once.<br>Clear many.</h1><p>One smart plan for UPSC, TGPSC Group I/II and Telangana SI.</p>
+      <div class="row"><button class="btn light" data-act="start" data-v="up">Get started ${ic('arrow', 18)}</button><button class="btn glass" data-act="start" data-v="in">I have an account</button></div>
+      <div class="chips">${EXAMS.map(e => `<span class="chip">${e.s}</span>`).join('')}</div></div>
+    <div class="peek"><div class="pk">${ring(.53, 96, 9, '#fff', 'rgba(255,255,255,.2)', `<b class="num" style="font-size:24px">${daysTo(EXAMS[2].d)}</b><span>days</span>`)}<div><small>Group I</small><h3 style="color:#fff">Countdown</h3></div></div>
+      <div class="pk2">${['📖 Art 32 · Remedies', '🃏 Flashcards', '🎯 Fix 3 mistakes'].map((t, i) => `<div class="${i < 2 ? 'on' : ''}"><i>${i < 2 ? '✓' : ''}</i>${t}</div>`).join('')}</div></div></div></section>
+  <section class="site-sec"><span class="lbl">How it works</span><h2>Three steps. Every day.</h2>
+    <div class="grid g3">${[['🎯', 'Pick your exams', 'One plan covers the overlap.'], ['🗓️', 'Get a daily plan', 'Sized to your free hours.'], ['📈', 'Practise and track', 'Quizzes, PYQs and honest stats.']].map(([e, t, p], i) => `<div class="card step"><span class="n">${i + 1}</span><div class="emo">${e}</div><h3>${t}</h3><p class="muted">${p}</p></div>`).join('')}</div></section>
+  <section class="site-sec"><span class="lbl">Inside the app</span><h2>Everything in one place</h2>
+    <div class="grid g3">${[['🗓️', 'Planner'], ['⚡', 'Quick quizzes'], ['📝', 'PYQ bank'], ['✍️', 'Mains practice'], ['🎓', 'Mentors'], ['🔀', 'Cross-exam']].map(([e, t]) => `<div class="tile"><div class="emo">${e}</div>${t}</div>`).join('')}</div></section>
+  <section class="site-sec"><span class="lbl">Who it’s for</span><h2>Built for everyone in prep</h2>
+    <div class="grid g4"><button class="tile mtile" data-act="start" data-v="up"><div class="emo">🎒</div>Students<small>Sign up ${ic('right', 14)}</small></button>${role('👨‍🏫', 'Mentors', 'mentor')}${role('🏫', 'Coaching centres', 'institution')}${role('🎨', 'Teachers', 'creator')}</div></section>
+  <section class="site-sec"><span class="lbl">Honest by design</span><h2>What we promise, and what we don’t</h2>
+    <div class="grid g2"><div class="card"><h3>✓ We promise</h3><div>${['Honest progress numbers', 'No fake ranks or pressure', 'Your data stays yours'].map(t => `<div class="set"><span class="pill ok">✓</span><div class="grow">${t}</div></div>`).join('')}</div></div>
+    <div class="card"><h3>✗ We don’t</h3><div>${['Guarantee a selection', 'Sell your data', 'Spam you with alerts'].map(t => `<div class="set"><span class="pill bad">✗</span><div class="grow">${t}</div></div>`).join('')}</div></div></div></section>
+  <section class="card cta"><h2>Ready when you are</h2><button class="btn pri" data-act="start" data-v="up">Create a free account ${ic('arrow', 18)}</button></section>
+  <footer class="site-foot"><span>© 2026 TestNova · demo</span><a href="#/splash">📱 Phone app</a><a href="#/join/setup">🧭 Setup</a></footer>`;
+}
+
+function join(arg) {
+  if (arg === 'setup' && U.j.step < 2) U.j = { step: 2, mode: 'up', phone: '', otp: '', mail: '', b: {} };
+  const j = U.j, up = j.mode === 'up', rec = j.mode === 'rec', N = up ? 8 : 2;
+  const cont = (label = 'Continue') => `<button class="btn pri wide" data-act="jnext">${label} ${ic('arrow', 18)}</button>`;
+  const head = `<div class="row" style="flex-wrap:nowrap">${j.step ? `<button class="iconbtn" data-act="jback" aria-label="Back">${ic('back')}</button>` : `<a class="iconbtn" href="#/welcome" aria-label="Back">${ic('back')}</a>`}
+    <div class="dots grow">${Array.from({ length: N }, (_, i) => `<i class="${i <= j.step ? 'on' : ''}"></i>`).join('')}</div><button class="btn ghost sm" data-act="skip">Skip</button></div>`;
+  const sc = BASE.filter((qi, n) => j.b[n] === Q[qi].a).length;
+  let body = '';
+  if (j.step === 0 && rec) body = `<h1>Recover account</h1><p class="muted">We’ll send a code to your email or mobile.</p>
+    <input class="input" id="jMail" placeholder="📧 Email or mobile number" value="${esc(j.mail)}" autocomplete="username">
+    <button class="btn pri wide" data-act="jnext" ${j.mail.length < 5 ? 'disabled' : ''}>Send code ${ic('arrow', 18)}</button>
+    <button class="btn ghost" data-act="jmode" data-v="in">Back to log in</button>`;
+  else if (j.step === 0) body = `<h1>${up ? 'Create account' : 'Welcome back'}</h1>
+    <div class="seg" style="align-self:flex-start"><button class="${up ? 'on' : ''}" data-act="jmode" data-v="up">Sign up</button><button class="${up ? '' : 'on'}" data-act="jmode" data-v="in">Log in</button></div>
+    ${up ? `<input class="input" id="jName" placeholder="👤 Your name" maxlength="24" autocomplete="name">` : ''}
+    <input class="input" id="jPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="📱 Mobile number" value="${esc(j.phone)}" autocomplete="tel-national">
+    <button class="btn pri wide" data-act="jnext" ${j.phone.length < 10 ? 'disabled' : ''}>Send code ${ic('arrow', 18)}</button>
+    ${up ? '' : '<button class="btn ghost" data-act="jmode" data-v="rec">Trouble signing in?</button>'}`;
+  else if (j.step === 1) body = `<h1>Enter the code</h1><p class="muted">Sent to ${rec ? esc(j.mail.slice(0, 2) + '•••' + j.mail.slice(-4)) : `+91 ${j.phone.slice(0, 2)}••••••${j.phone.slice(-2)}`}</p>
+    <input class="input otp" id="jOtp" inputmode="numeric" maxlength="4" placeholder="••••" value="${esc(j.otp)}" autocomplete="one-time-code">
+    <span class="pill pri" style="align-self:center">Demo: any 4 digits</span>
+    <button class="btn pri wide" data-act="jnext" ${j.otp.length < 4 ? 'disabled' : ''}>${rec ? 'Recover' : 'Verify'} ${ic('arrow', 18)}</button>
+    <button class="btn ghost" data-act="resend">Resend code</button>`;
+  else if (j.step === 2) body = `<h1>Your main exam?</h1>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${EXAMS.map((e, i) => `<button class="subj ${S.exam === i ? 'on' : ''}" data-act="jexam" data-v="${i}"><div class="emo">${EXE[i]}</div>${e.s}<small>${daysTo(e.d)} days</small></button>`).join('')}</div>${cont()}`;
+  else if (j.step === 3) body = `<h1>Any other exams?</h1><p class="muted">Pick all you might try. We’ll show the overlap.</p>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${EXAMS.map((e, i) => i === S.exam ? '' : `<button class="subj ${S.others[i] ? 'on' : ''}" data-act="jother" data-v="${i}"><div class="emo">${EXE[i]}</div>${e.s}<small>${S.others[i] ? '✓ Added' : 'Tap to add'}</small></button>`).join('')}</div>${cont(Object.values(S.others).some(Boolean) ? 'Continue' : 'Just my main exam')}`;
+  else if (j.step === 4) body = `<h1>Daily study time</h1>
+    <section class="card" style="align-items:center;gap:6px"><div class="stepper big"><button data-act="goal" data-v="-1" aria-label="Less">−</button><b>${S.goal}h</b><button data-act="goal" data-v="1" aria-label="More">+</button></div><span class="muted">a day</span></section>
+    <h3>Language</h3><div class="chips">${['English', 'తెలుగు', 'हिंदी'].map(l => `<button class="chip ${S.lang === l ? 'on' : ''}" data-act="lang" data-v="${l}">${l}</button>`).join('')}</div>${cont()}`;
+  else if (j.step === 5) body = `<h1>Where are you starting?</h1>
+    <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${LEVELS.map(([e, n], i) => `<button class="subj ${S.level === i ? 'on' : ''}" data-act="jlevel" data-v="${i}"><div class="emo">${e}</div>${n}</button>`).join('')}</div>${cont()}`;
+  else if (j.step === 6) body = `<h1>Quick check</h1><p class="muted">3 questions · no pressure</p>
+    ${BASE.map((qi, n) => { const q = Q[qi], p = j.b[n]; return `<section class="card" style="gap:12px;padding:18px"><b>${sub(q.s).e} ${q.q}</b><div class="opts">${q.o.map((o, k) => {
+      const c = p == null ? '' : k === q.a ? 'right' : k === p ? 'wrong' : '';
+      return `<button class="opt sm2 ${c}" data-act="jb" data-v="${n}|${k}" ${p != null ? 'disabled' : ''}><i>${c === 'right' ? '✓' : c === 'wrong' ? '✗' : 'ABCD'[k]}</i>${o}</button>`; }).join('')}</div></section>`; }).join('')}
+    ${cont(Object.keys(j.b).length === BASE.length ? 'See my profile' : 'Skip the check')}`;
+  else {
+    const oth = EXAMS.filter((e, i) => S.others[i] && i !== S.exam).map(e => e.s).join(', ');
+    const res = BASE.map((qi, n) => [sub(Q[qi].s), j.b[n] === Q[qi].a]), good = res.filter(r => r[1]).map(r => r[0].e + ' ' + r[0].n), weak = res.filter(r => !r[1]).map(r => r[0].e + ' ' + r[0].n);
+    body = `<div class="empty" style="color:var(--ink);padding:6px"><b>🎉</b><h1>Your profile, ${esc(S.name)}</h1></div>
+    <section class="card">${[[EXE[S.exam], EXAMS[S.exam].n, daysTo(EXAMS[S.exam].d) + ' days'], ['➕', oth || 'No other exams', ''], ['⏱️', S.goal + 'h a day · ' + S.lang, ''], [LEVELS[S.level][0], LEVELS[S.level][1], ''], ['🧪', 'Quick check', Object.keys(j.b).length ? sc + '/3' : 'skipped']]
+      .map(([e, n, x]) => `<div class="set"><div class="emo">${e}</div><div class="grow">${n}</div>${x ? `<span class="pill pri">${x}</span>` : ''}</div>`).join('')}</section>
+    ${Object.keys(j.b).length ? `<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><section class="card kpi"><div class="emo">💪</div><b style="font-size:16px">${good.join(', ') || '—'}</b><span>Strong</span></section><section class="card kpi"><div class="emo">🌱</div><b style="font-size:16px">${weak.join(', ') || 'Nothing yet'}</b><span>Work on</span></section></div>` : ''}
+    <button class="btn pri wide" data-act="jdone">Start studying ${ic('arrow', 18)}</button>`;
+  }
+  return head + body;
+}
+
+function splash() {
+  return `<a class="splash-in" href="#/welcome"><div class="logo big">T</div><h1>TestNova</h1><p>Study once. Clear many.</p><span class="tap">Tap to enter</span></a>`;
+}
+
+function ready() {
+  return `<div class="empty" style="color:var(--ink)"><b>🎉</b><h1>You’re in, ${esc(S.name)}!</h1><p class="muted">Your plan is waiting in the student app.</p></div>
+  <a class="btn pri wide" href="${FILES.home}">Open the student app ${ic('arrow', 18)}</a><a class="btn ghost wide" href="#/welcome">Back to the website</a>`;
+}
+
+Object.assign(ROUTES, { welcome, join, splash, ready });
+Object.assign(NAMES, { welcome: 'Welcome', join: 'Sign in', splash: 'Phone app', ready: 'All set' });
+Object.assign(ACT, {
+  start: v => { U.j = { step: 0, mode: v, phone: '', otp: '', mail: '', b: {} }; location.hash = '#/join'; return false; },
+  jmode: v => { Object.assign(U.j, { mode: v, step: 0, otp: '', mail: U.j.mail || '' }); },
+  jnext: () => {
+    const j = U.j;
+    if ((j.step === 0 && (j.mode === 'rec' ? j.mail.length < 5 : j.phone.length < 10)) || (j.step === 1 && j.otp.length < 4)) return false;
+    if (j.mode !== 'up' && j.step === 1) { if (j.mode === 'rec') toast('Account recovered ✓'); return ACT.jdone(); }
+    j.step++; U.anim = true; scrollTo(0, 0);
+  },
+  jback: () => { if (U.j.step === 2 && route()[1] === 'setup') { location.hash = '#/welcome'; return false; } U.anim = true; U.j.step = Math.max(0, U.j.step - 1); },
+  jexam: v => { S.exam = +v; delete S.others[v]; save(); },
+  jother: v => { S.others[v] = !S.others[v]; save(); },
+  lang: v => { S.lang = v; save(); },
+  jlevel: v => { S.level = +v; save(); },
+  jb: v => { const [n, k] = v.split('|'); if (U.j.b[n] == null) U.j.b[n] = +k; },
+  jdone: () => { S.onboarded = true; save(); if (ROUTES.home) { location.hash = '#/home'; toast(`Welcome, ${S.name}! 🎉`); } else location.hash = '#/ready'; return false; },
+  skip: () => ACT.jdone(),
+  resend: () => { toast('Code sent again'); return false; },
+});
+const jInput = (key, n, digits) => (v, e) => {
+  const d = digits ? v.replace(/\D/g, '').slice(0, n) : v.trim(); if (digits) e.target.value = d;
+  U.j[key] = d; const b = $('[data-act=jnext]'); if (b) b.disabled = digits ? d.length < n : d.length < n;
+};
+Object.assign(INPUT, {
+  jName: v => { S.name = v.trim() || 'Friend'; save(); },
+  jPhone: jInput('phone', 10, true), jOtp: jInput('otp', 4, true), jMail: jInput('mail', 5, false),
+});
+HOOK.key.push(e => { if (e.key === 'Enter' && /^j(Phone|Otp|Name|Mail)$/.test(e.target.id)) { e.preventDefault(); if (ACT.jnext() !== false) render(); return true; } });
+
+/* ---------- Mentor: workspace (sessions, grouped doubts), Mains evaluation console, verification profile ---------- */
+def({ evalDone: {}, mAvail: {}, mVer: {}, mSubs: { polity: true, history: true }, mRate: 499, mGroup: {} });
+Object.assign(U, { ev: null, evSeg: 'todo' });
+const MNAV = [['mentor', '🏠 Workspace'], ['evaluate', '✍️ Evaluate'], ['verify', '🪪 Profile']];
+const MNAME = 'Ravi K.';
+const MSESS = [{ t: '18:00', k: 'Group', n: 'Polity doubts · Art 32 vs 226', p: 8 }, { t: '19:30', k: '1:1', n: 'Asha · Mains answer review', p: 1 }, { t: '21:00', k: 'Group', n: 'Economy · Inflation basics', p: 12 }];
+const DOUBTS = [{ id: 'd1', e: '⚖️', n: 'Art 32 vs Art 226', c: 7 }, { id: 'd2', e: '💹', n: 'Repo vs reverse repo', c: 5 }, { id: 'd3', e: '🌏', n: 'Tropic of Cancer states', c: 3 }];
+const EVALS = [
+  { id: 'e1', n: 'Asha', ex: 'Group I', w: 152, due: 'Today', q: 'Why is Article 32 called the “heart and soul” of the Constitution?',
+    a: ['Article 32 lets a citizen go straight to the Supreme Court when a Fundamental Right is violated.', 'Dr Ambedkar called it the heart and soul of the Constitution, because rights without a remedy mean little.', 'The Court can issue writs such as habeas corpus, mandamus and certiorari.', 'Its use can be suspended only during a national emergency.', 'So Article 32 turns rights on paper into rights in practice.'] },
+  { id: 'e2', n: 'Mahesh', ex: 'UPSC CSE', w: 148, due: 'Today', q: 'How does the RBI try to control inflation?',
+    a: ['The RBI’s Monetary Policy Committee sets the repo rate.', 'When inflation is high, it raises the rate so loans cost more.', 'People and firms then borrow and spend less, which cools prices.', 'It also uses tools like the cash reserve ratio.', 'But food price shocks are hard to fix with interest rates alone.'] },
+  { id: 'e3', n: 'Divya', ex: 'Group II', w: 160, due: 'Tomorrow', q: 'What was the importance of the 1969 Telangana movement?',
+    a: ['The 1969 movement was led mainly by students and employees.', 'It demanded a separate Telangana state and fair jobs for local people.', 'Many young people lost their lives in the protests.', 'It did not create a new state then, but it kept the demand alive.', 'This memory shaped the later movement that led to statehood in 2014.'] },
+];
+const RUB = ['Structure', 'Content', 'Examples', 'Conclusion'];
+const VSTEPS = [['🪪', 'ID proof', 'Upload'], ['🎓', 'Degree or rank proof', 'Upload'], ['🎥', 'Demo session', 'Book slot'], ['🗣️', 'Short call with our team', 'Schedule']];
+
+function mentor() {
+  const pend = EVALS.filter(x => !S.evalDone[x.id]).length;
+  return back(`${greet()}, ${MNAME.split(' ')[0]} 👋`) + subnav(MNAV) + kpis([['📅', 9, 'Sessions this week'], ['👥', 46, 'Students'], ['⭐', '4.9', 'Rating'], ['✍️', pend, 'To evaluate']]) + `
+  <div class="grid g2">
+    <section class="card"><div class="card-h"><h3>Today</h3><span class="pill pri">${MSESS.length} sessions</span></div>
+      <div>${MSESS.map(s => `<div class="task"><div class="emo">${s.k === 'Group' ? '👥' : '🙋'}</div><div class="t">${s.n}<small>${s.t} · ${s.k} · ${s.p} ${s.p > 1 ? 'students' : 'student'}</small></div><button class="btn sm pri" data-act="msStart" data-v="${s.t}" aria-label="Start ${s.t} session">${ic('play', 16)}</button></div>`).join('')}</div></section>
+    <section class="card"><div class="card-h"><h3>Grouped doubts</h3><span class="pill warn">${DOUBTS.reduce((a, d) => a + d.c, 0)} asks</span></div>
+      <div>${DOUBTS.map(d => `<div class="set"><div class="emo sm">${d.e}</div><div class="grow">${d.n}<div class="muted" style="font-weight:500;font-size:13px">${d.c} students asked</div></div>${S.mGroup[d.id] ? '<span class="pill ok">✓ 18:00 session</span>' : `<button class="btn sm" data-act="mGroup" data-v="${d.id}">Add to session</button>`}</div>`).join('')}</div></section>
+  </div>
+  <div class="grid g2">
+    <section class="card"><h3>🗓️ Availability</h3><div class="chips">${WD.map((w, i) => `<button class="chip ${S.mAvail[i] === false ? '' : 'on'}" data-act="mAvail" data-v="${i}">${w}</button>`).join('')}</div><span class="muted" style="font-size:13px">Evenings, 6 to 10 PM, on the days you pick</span></section>
+    <section class="card"><div class="card-h"><h3>💰 Earnings</h3><span class="pill ok">Paid on the 5th</span></div>
+      <div class="row" style="justify-content:space-around"><div class="kpi"><b class="num">₹18,400</b><span>This month</span></div><div class="kpi"><b class="num">₹4,200</b><span>Pending</span></div></div></section>
+  </div>`;
+}
+
+function evaluate() {
+  const e = U.ev && EVALS.find(x => x.id === U.ev.id);
+  if (!e) {
+    const todo = EVALS.filter(x => !S.evalDone[x.id]), list = U.evSeg === 'done' ? EVALS.filter(x => S.evalDone[x.id]) : todo;
+    return back('Evaluate', '#/mentor') + subnav(MNAV) + `
+    <div class="seg" style="align-self:flex-start"><button class="${U.evSeg === 'todo' ? 'on' : ''}" data-act="evSeg" data-v="todo">⏳ To do ${todo.length ? `<span class="badge">${todo.length}</span>` : ''}</button><button class="${U.evSeg === 'done' ? 'on' : ''}" data-act="evSeg" data-v="done">✓ Done</button></div>
+    ${list.length ? `<div class="grid g2">${list.map(x => { const d = S.evalDone[x.id]; return `<section class="card" style="gap:12px">
+      <div class="row"><span class="pill pri">${x.ex}</span><span class="pill">${x.w} words</span>${d ? `<span class="pill ok num">${d.s}/20</span>` : `<span class="pill ${x.due === 'Today' ? 'warn' : ''}">Due ${x.due.toLowerCase()}</span>`}</div>
+      <h3>${x.q}</h3><div class="row"><span class="muted">🙋 ${x.n}</span><div class="grow"></div><button class="btn sm ${d ? '' : 'pri'}" data-act="evOpen" data-v="${x.id}">${d ? 'View' : 'Evaluate'}</button></div></section>`; }).join('')}</div>`
+      : `<section class="card"><div class="empty"><b>${U.evSeg === 'done' ? '📭' : '🎉'}</b><h2>${U.evSeg === 'done' ? 'Nothing done yet' : 'All answers checked'}</h2></div></section>`}`;
+  }
+  const ev = U.ev, tot = RUB.reduce((a, r) => a + (ev.sc[r] || 0), 0), all = RUB.every(r => ev.sc[r]), done = S.evalDone[e.id];
+  return `<div class="back"><button class="iconbtn" data-act="evClose" aria-label="Back to the list">${ic('back')}</button><h1 class="grow">Evaluate</h1><span class="pill">🙋 ${e.n} · ${e.ex}</span></div>
+  <div class="grid g-hero" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)">
+    <section class="card"><h3>${e.q}</h3>
+      <div class="chips"><span class="pill ok">👍 Good</span><span class="pill warn">✏️ Fix</span><span class="muted" style="font-size:13px">${done ? 'Marked lines' : 'Tap a line to mark it'}</span></div>
+      <div class="answer">${e.a.map((s, i) => `<button class="sent ${ev.m[i] || ''}" data-act="evMark" data-v="${i}" ${done ? 'disabled' : ''}>${esc(s)}</button>`).join(' ')}</div></section>
+    <section class="card"><div class="card-h"><h3>Rubric</h3><span class="pill pri num">${tot}/20</span></div>
+      <div>${RUB.map(r => `<div class="set"><div class="grow">${r}</div><div class="dots5">${[1, 2, 3, 4, 5].map(n => `<button class="${(ev.sc[r] || 0) >= n ? 'on' : ''}" data-act="evScore" data-v="${r}|${n}" aria-label="${r} ${n} of 5" ${done ? 'disabled' : ''}></button>`).join('')}</div></div>`).join('')}</div>
+      <textarea class="input" id="evNote" style="min-height:100px" placeholder="One line of feedback for ${e.n}…" ${done ? 'disabled' : ''}>${esc(ev.note)}</textarea>
+      ${done ? '<span class="pill ok" style="align-self:flex-start">✓ Sent to the student</span>' : `<button class="btn pri" data-act="evSubmit" ${all ? '' : 'disabled'}>Send feedback</button>`}</section>
+  </div>`;
+}
+
+function verify() {
+  const dn = VSTEPS.filter((s, i) => S.mVer[i]).length, ok = dn === VSTEPS.length;
+  return back('Profile', '#/mentor') + subnav(MNAV) + `
+  <section class="card" style="flex-direction:row;align-items:center;gap:16px;${ok ? 'background:var(--ok-s)' : ''}">${ring(dn / VSTEPS.length, 72, 8, ok ? 'var(--ok)' : 'var(--pri)', 'var(--soft2)', `<b class="num" style="font-size:16px">${dn}/${VSTEPS.length}</b>`)}
+    <div class="grow"><h2>${ok ? '✓ Verified mentor' : 'Verification in progress'}</h2><span class="muted">${ok ? 'Students can now book you.' : 'Finish the steps to go live.'}</span></div></section>
+  <section class="card"><h3>Steps</h3><div>${VSTEPS.map(([e, n, b], i) => `<div class="set"><div class="emo sm">${e}</div><div class="grow">${n}</div>${S.mVer[i] ? '<span class="pill ok">✓ Done</span>' : `<button class="btn sm pri" data-act="mVer" data-v="${i}">${b}</button>`}</div>`).join('')}</div></section>
+  <div class="grid g2">
+    <section class="card"><h3>📚 I teach</h3><div class="chips">${SUBJ.map(s => `<button class="chip ${S.mSubs[s.id] ? 'on' : ''}" data-act="mSub" data-v="${s.id}">${s.e} ${s.n}</button>`).join('')}</div></section>
+    <section class="card"><h3>💳 Session price</h3><div class="stepper"><button data-act="mRate" data-v="-50" aria-label="Lower price">−</button><b class="num" style="min-width:70px">${inr(S.mRate)}</b><button data-act="mRate" data-v="50" aria-label="Higher price">+</button></div>
+      <span class="muted" style="font-size:13px">Per 1:1 session. Group sessions split the cost.</span></section>
+  </div>
+  <section class="card"><h3>🛡️ Quality checks</h3><div>${[['⭐', 'Average rating', '4.9'], ['⏱️', 'Replies within', '6 h'], ['🔍', 'Answers spot-checked', '2 a week']].map(([e, n, v]) => `<div class="set"><div class="emo sm">${e}</div><div class="grow">${n}</div><b class="num">${v}</b></div>`).join('')}</div></section>`;
+}
+
+Object.assign(ROUTES, { mentor, evaluate, verify });
+Object.assign(NAMES, { mentor: 'Mentor workspace', verify: 'Mentor profile' });
+Object.assign(ACT, {
+  msStart: v => { toast(`Opening the ${v} session (demo)`); return false; },
+  mGroup: v => { S.mGroup[v] = true; save(); toast('Added to the 18:00 session ✓'); },
+  mAvail: v => { S.mAvail[v] = S.mAvail[v] === false; save(); },
+  evSeg: v => { U.evSeg = v; },
+  evOpen: v => { const d = S.evalDone[v]; U.ev = d ? { id: v, m: d.m, sc: d.sc, note: d.note } : { id: v, m: {}, sc: {}, note: '' }; U.anim = true; scrollTo(0, 0); },
+  evClose: () => { U.ev = null; U.anim = true; },
+  evMark: v => { const m = U.ev.m; m[v] = m[v] === 'good' ? 'fix' : m[v] === 'fix' ? '' : 'good'; },
+  evScore: v => { const [r, n] = v.split('|'); U.ev.sc[r] = +n; },
+  evSubmit: () => { const ev = U.ev; if (!RUB.every(r => ev.sc[r])) return false; S.evalDone[ev.id] = { s: RUB.reduce((a, r) => a + ev.sc[r], 0), m: ev.m, sc: ev.sc, note: ev.note }; save(); U.ev = null; U.anim = true; toast('Feedback sent ✓'); },
+  mVer: v => { S.mVer[v] = true; save(); if (VSTEPS.every((s, i) => S.mVer[i])) toast('Verified ✓ You’re live'); },
+  mSub: v => { S.mSubs[v] = !S.mSubs[v]; save(); },
+  mRate: v => { S.mRate = Math.max(99, Math.min(2999, S.mRate + +v)); save(); },
+});
+INPUT.evNote = v => { U.ev.note = v; };
+HOOK.hash.push(r => { if (r !== 'evaluate') U.ev = null; });
+
+/* ---------- Interview (personality test stage): DAF-based prep and the mock board ---------- */
+def({ daf: { home: 'Warangal', grad: 'B.Tech (Civil)', hobby: 'Cricket, Telugu poetry', opt: 'Geography' }, iqDone: {}, mockBk: null });
+Object.assign(U, { iq: null, iqLeft: 120, iqRun: false, iqInt: null, iqR: 0, rec: false, dafEdit: false, bk: { d: 0, t: '10:00', m: 'Online' } });
+const IVNAV = [['interview', '🎤 Prep'], ['board', '👥 Mock board']];
+const DAFF = [['home', '🏙️', 'Hometown'], ['grad', '🎓', 'Education'], ['hobby', '🎯', 'Hobbies'], ['opt', '📘', 'Optional subject']];
+const IQS = d => [
+  ['🙋', 'About you', 'Tell us about yourself in two minutes.'],
+  ['🏙️', 'Hometown', `What is ${d.home} known for, and what is one problem you would fix there?`],
+  ['🎓', 'Education', `Why move from ${d.grad} to the civil services?`],
+  ['🎯', 'Hobbies', `You enjoy ${d.hobby.split(',')[0].trim()}. What has it taught you?`],
+  ['📘', 'Optional subject', `How can ${d.opt} help an administrator?`],
+  ['📰', 'Current affairs', 'Which recent government scheme would you improve, and how?'],
+  ['🧭', 'Situation', 'A senior asks you to bend a rule for a VIP. What do you do?'],
+];
+const PANEL = [['👨‍💼', 'Chair', 'Retired civil servant'], ['👩‍🏫', 'Member', 'University professor'], ['👨‍⚕️', 'Member', 'Psychologist']];
+const TRAITS = [['Clarity', 78], ['Confidence', 70], ['Balance', 82], ['Knowledge', 66], ['Honesty', 90]];
+const mockDays = () => [1, 2, 3, 4, 5].map(i => { const d = new Date(TODAY); d.setDate(d.getDate() + i); return d; });
+
+function interview() {
+  const d = S.daf, qs = IQS(d), dn = Object.keys(S.iqDone).length, q = U.iq != null ? qs[U.iq] : null;
+  return back('Interview prep') + subnav(IVNAV) + `
+  <div class="grid g-hero">
+    <section class="card"><div class="card-h"><h3>📋 My DAF</h3><button class="btn sm ghost" data-act="dafEdit">${U.dafEdit ? '✓ Done' : '✏️ Edit'}</button></div>
+      <div>${DAFF.map(([k, e, l]) => `<div class="set"><div class="emo sm">${e}</div><div class="grow">${l}${U.dafEdit ? `<input class="input" id="daf-${k}" value="${esc(d[k])}" maxlength="40" style="height:40px;margin-top:6px">` : `<div class="muted" style="font-weight:500;font-size:14px">${esc(d[k])}</div>`}</div></div>`).join('')}</div>
+      <span class="muted" style="font-size:12.5px">DAF = your Detailed Application Form. The questions below are built from it.</span></section>
+    <section class="card" style="align-items:center;justify-content:center;text-align:center">${ring(dn / qs.length, 120, 11, 'var(--pri)', 'var(--soft2)', `<b class="num">${dn}/${qs.length}</b><span>practised</span>`)}
+      <a class="btn pri" href="#/board">👥 Book a mock board</a></section>
+  </div>
+  ${q ? `<section class="card" id="iqp"><div class="card-h"><span class="pill pri">${q[0]} ${q[1]}</span><button class="iconbtn" style="width:38px;height:38px" data-act="iqOpen" data-v="${U.iq}" aria-label="Close">${ic('x', 18)}</button></div>
+    <h2>${esc(q[2])}</h2>
+    <div class="row"><b class="num iqt ${U.iqLeft <= 20 ? 'low' : ''}" id="iqTimer">${fmt(U.iqLeft)}</b>
+      <button class="btn ${U.iqRun ? '' : 'pri'}" data-act="iqTimer">${U.iqRun ? '⏸ Pause' : '▶ Start answer'}</button>
+      <button class="btn ${U.rec ? 'rec' : ''}" data-act="iqRec">${U.rec ? '<i class="dot"></i> Recording' : '🎙️ Record'}</button></div>
+    <div class="set"><div class="grow">How did it go?</div><div class="stars tap">${[1, 2, 3, 4, 5].map(n => `<button class="${U.iqR >= n ? 'on' : ''}" data-act="iqRate" data-v="${n}" aria-label="${n} of 5">★</button>`).join('')}</div></div></section>` : ''}
+  <section class="card"><h3>Likely questions</h3><div>${qs.map(([e, c, t], i) => `<button class="set iq ${U.iq === i ? 'on' : ''}" data-act="iqOpen" data-v="${i}"><div class="emo sm">${e}</div><div class="grow">${esc(t)}<div class="muted" style="font-weight:500;font-size:13px">${c}</div></div>${S.iqDone[i] ? `<span class="pill ok">✓ ${S.iqDone[i]}★</span>` : ic('right', 18)}</button>`).join('')}</div></section>
+  <section class="card"><h3>💡 Tips</h3><div class="grid g3">${[['🙂', 'Be honest', '“I don’t know” beats a guess.'], ['⚖️', 'Stay balanced', 'Give both sides, then your view.'], ['⏱️', 'Keep it short', 'About two minutes an answer.']].map(([e, t, p]) => `<div class="card" style="box-shadow:none;background:var(--soft2);padding:16px;gap:6px"><div class="emo sm">${e}</div><b>${t}</b><span class="muted" style="font-size:14px">${p}</span></div>`).join('')}</div></section>`;
+}
+
+function board() {
+  const bk = S.mockBk, days = mockDays();
+  return back('Mock board', '#/interview') + subnav(IVNAV) + `
+  <section class="card"><h3>👥 Your panel</h3><div class="grid g3">${PANEL.map(([e, r, n]) => `<div class="card person" style="box-shadow:none;background:var(--soft2);gap:6px"><div class="avatar" style="font-size:32px;background:var(--card)">${e}</div><b>${r}</b><span class="muted" style="font-size:13px">${n}</span></div>`).join('')}</div></section>
+  ${bk ? `<section class="card" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ok-s)"><div class="emo">✅</div><div class="grow"><b>Mock booked</b><div class="muted" style="font-size:14px">${bk.day} · ${bk.t} · ${bk.m}</div></div><button class="btn sm" data-act="bkCancel">Cancel</button></section>`
+    : `<section class="card"><h3>📅 Book a mock</h3>
+    <div class="chips">${days.map((d, i) => `<button class="chip ${U.bk.d === i ? 'on' : ''}" data-act="bkD" data-v="${i}">${WD[(d.getDay() + 6) % 7]} ${d.getDate()}</button>`).join('')}</div>
+    <div class="row"><div class="seg">${['10:00', '14:00', '17:00'].map(t => `<button class="${U.bk.t === t ? 'on' : ''}" data-act="bkT" data-v="${t}">${t}</button>`).join('')}</div>
+      <div class="seg">${['Online', 'In person'].map(m => `<button class="${U.bk.m === m ? 'on' : ''}" data-act="bkM" data-v="${m}">${m}</button>`).join('')}</div></div>
+    <button class="btn pri" style="align-self:flex-start" data-act="bkGo">Book · ₹999 (demo)</button></section>`}
+  <section class="card"><div class="card-h"><h3>📊 Last mock report</h3><span class="pill pri num">168 / 275</span></div>
+    ${TRAITS.map(([n, v]) => `<div class="sbar"><span class="n">${n}</span><div class="bar"><span style="width:${v}%"></span></div><b class="num">${v}%</b></div>`).join('')}
+    <div class="explain" style="background:var(--soft)"><b>💬</b><span>Calm and honest. Add one local example to each answer.</span></div>
+    <div class="chips">${['Local examples', 'Shorter openings', 'Recent data'].map(x => `<span class="pill warn">🌱 ${x}</span>`).join('')}</div></section>`;
+}
+
+const stopIq = () => { clearInterval(U.iqInt); U.iqRun = false; };
+Object.assign(ROUTES, { interview, board });
+Object.assign(NAMES, { interview: 'Interview prep', board: 'Mock board' });
+Object.assign(ACT, {
+  dafEdit: () => { U.dafEdit = !U.dafEdit; },
+  iqOpen: v => {
+    stopIq(); U.rec = false; U.iq = U.iq === +v ? null : +v; U.iqLeft = 120; U.iqR = S.iqDone[v] || 0;
+    render(); const el = $('#iqp'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false;
+  },
+  iqTimer: () => {
+    if (U.iqRun) { stopIq(); return; }
+    if (U.iqLeft <= 0) U.iqLeft = 120;
+    U.iqRun = true;
+    U.iqInt = setInterval(() => {
+      U.iqLeft--; const el = $('#iqTimer'); if (el) { el.textContent = fmt(Math.max(0, U.iqLeft)); el.classList.toggle('low', U.iqLeft <= 20); }
+      if (U.iqLeft <= 0) { stopIq(); toast('Time’s up ⏱'); render(); }
+    }, 1000);
+  },
+  iqRec: () => { U.rec = !U.rec; toast(U.rec ? 'Recording (demo: nothing is saved)' : 'Stopped'); },
+  iqRate: v => { U.iqR = +v; S.iqDone[U.iq] = +v; save(); toast('Saved ✓'); },
+  bkD: v => { U.bk.d = +v; },
+  bkT: v => { U.bk.t = v; },
+  bkM: v => { U.bk.m = v; },
+  bkGo: () => { const d = mockDays()[U.bk.d]; S.mockBk = { day: d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }), t: U.bk.t, m: U.bk.m }; save(); toast('Mock booked ✓'); },
+  bkCancel: () => { S.mockBk = null; save(); toast('Booking cancelled'); },
+});
+DAFF.forEach(([k]) => { INPUT['daf-' + k] = v => { S.daf[k] = v.trim() || DEF.daf[k]; save(); }; });
+HOOK.hash.push(() => { stopIq(); U.iq = null; U.rec = false; });
+
+/* ---------- Institute (coaching centres): dashboard and licences & billing ---------- */
+Object.assign(U, { ib: 0, isub: 'polity', assigned: [], seats: 300 });
+const INNAV = [['institution', '📊 Dashboard'], ['billing', '🎫 Billing']];
+const BATCH = [{ n: 'Morning', e: '🌅', s: 68, a: 74 }, { n: 'Evening', e: '🌇', s: 72, a: 69 }, { n: 'Weekend', e: '📅', s: 54, a: 63 }, { n: 'Online', e: '💻', s: 46, a: 71 }];
+const WEAK = [['💹', 'Inflation', 48], ['🌏', 'Tropic of Cancer', 52], ['⚖️', 'Art 32 vs 226', 55], ['🌿', 'Conventions', 58]];
+const INV = ['Dec 2026', 'Nov 2026', 'Oct 2026'];
+const PLANS = [['Starter', 49, 'Up to 100 seats'], ['Pro', 99, 'Batches, tests and reports'], ['Enterprise', 0, 'Custom setup and support']];
+
+function institution() {
+  return back('Vision Academy') + subnav(INNAV) + kpis([['👥', 240, 'Students'], ['🎓', BATCH.length, 'Batches'], ['🎯', '70%', 'Avg accuracy'], ['🎫', `240/${U.seats}`, 'Licences']]) + `
+  <div class="grid g2">
+    <section class="card"><div class="card-h"><h3>Batches</h3><span class="pill">Accuracy</span></div>
+      ${BATCH.map(b => `<div class="sbar"><span class="n">${b.e} ${b.n}</span><div class="bar"><span style="width:${b.a}%"></span></div><b class="num">${b.a}%</b></div>`).join('')}</section>
+    <section class="card"><div class="card-h"><h3>Weak topics</h3><span class="pill bad">Below 60%</span></div>
+      <div>${WEAK.map(([e, n, p]) => `<div class="set"><div class="emo sm">${e}</div><div class="grow">${n}</div><span class="pill bad num">${p}%</span></div>`).join('')}</div></section>
+  </div>
+  <section class="card"><h3>📤 Assign a test</h3>
+    <div class="chips">${BATCH.map((b, i) => `<button class="chip ${U.ib === i ? 'on' : ''}" data-act="ib" data-v="${i}">${b.e} ${b.n}</button>`).join('')}</div>
+    <div class="chips">${SUBJ.map(s => `<button class="chip ${U.isub === s.id ? 'on' : ''}" data-act="isub" data-v="${s.id}">${s.e} ${s.n}</button>`).join('')}</div>
+    <button class="btn pri" style="align-self:flex-start" data-act="assign">Assign</button>
+    ${U.assigned.length ? `<div>${U.assigned.map(a => `<div class="set"><span class="pill ok">✓ Sent</span><div class="grow">${a}</div></div>`).join('')}</div>` : ''}</section>`;
+}
+
+function billing() {
+  return back('Licences & billing', '#/institution') + subnav(INNAV) + `
+  <div class="grid g2">
+    <section class="card"><div class="card-h"><h3>🎫 Institute Pro</h3><span class="pill ok">✓ Active</span></div>
+      <div class="row" style="flex-wrap:nowrap"><div class="grow muted" style="font-size:14px">Renews 1 Jan 2027 · demo prices</div><b class="num" style="font:800 24px Manrope">${inr(U.seats * 99)}<span class="muted" style="font:500 13px Inter">/mo</span></b></div>
+      <div class="sbar"><span class="n">Seats used</span><div class="bar"><span style="width:${240 / U.seats * 100}%"></span></div><b class="num" style="width:auto">240/${U.seats}</b></div>
+      <button class="btn" style="align-self:flex-start" data-act="seats">＋ Add 50 seats</button></section>
+    <section class="card"><h3>🧾 Invoices</h3><div>${INV.map(m => `<div class="set"><div class="emo sm">🧾</div><div class="grow">${m}<div class="muted" style="font-weight:500;font-size:13px">${inr(U.seats * 99)}</div></div><span class="pill ok">Paid</span><button class="btn sm" data-act="inv" aria-label="Download the ${m} invoice">${ic('down', 18)}</button></div>`).join('')}</div></section>
+  </div>
+  <section class="card"><h3>Plans</h3><div class="grid g3">${PLANS.map(([n, p, d]) => `<div class="card plan ${n === 'Pro' ? 'on' : ''}" style="box-shadow:none;gap:8px"><b>${n}</b><b class="num" style="font:800 26px Manrope">${p ? inr(p) : 'Let’s talk'}${p ? '<span class="muted" style="font:500 13px Inter"> /seat/mo</span>' : ''}</b><span class="muted" style="font-size:14px">${d}</span>${n === 'Pro' ? '<span class="pill pri" style="align-self:flex-start">Current plan</span>' : `<button class="btn sm" style="align-self:flex-start" data-act="plan" data-v="${n}">Choose</button>`}</div>`).join('')}</div></section>`;
+}
+
+Object.assign(ROUTES, { institution, billing });
+Object.assign(NAMES, { institution: 'Institute dashboard', billing: 'Licences & billing' });
+Object.assign(ACT, {
+  ib: v => { U.ib = +v; },
+  isub: v => { U.isub = v; },
+  assign: () => { const s = sub(U.isub), b = BATCH[U.ib]; U.assigned.unshift(`${s.e} ${s.n} → ${b.e} ${b.n}`); U.assigned = U.assigned.slice(0, 4); toast('Test assigned ✓'); },
+  seats: () => { U.seats += 50; toast('50 seats added (demo)'); },
+  inv: () => { toast('Invoice downloaded (demo)'); return false; },
+  plan: v => { toast(`Our team will call you about ${v} (demo)`); return false; },
+});
+
+/* ---------- Educator (creators and teachers): content studio and earnings ---------- */
+def({ mySets: [], eReward: true });
+Object.assign(U, { cs: 'polity', ctitle: '' });
+const ENAV = [['creator', '🎨 Studio'], ['earnings', '💰 Earnings']];
+const SETS = [{ n: 'Polity: Rights in 20 Qs', s: 'polity', q: 20, st: 'Live', u: 1240 }, { n: 'TS History quick 15', s: 'history', q: 15, st: 'Live', u: 860 }, { n: 'Inflation basics', s: 'economy', q: 12, st: 'In review', u: 0 }, { n: 'Rivers of Telangana', s: 'geo', q: 10, st: 'Draft', u: 0 }];
+const EARN = [['Polity: Rights in 20 Qs', 'polity', 1240, 8680], ['TS History quick 15', 'history', 860, 3770]];
+const PAYOUTS = [['Nov 2026', 10980], ['Oct 2026', 9420], ['Sep 2026', 7150]];
+
+function creator() {
+  const sets = [...SETS, ...S.mySets], stc = { Live: 'ok', 'In review': 'warn', Draft: '' };
+  return back('Educator studio') + subnav(ENAV) + kpis([['📦', sets.length, 'Sets'], ['❓', sets.reduce((a, x) => a + x.q, 0), 'Questions'], ['👥', '2.1k', 'Learners'], ['⭐', '4.7', 'Rating']]) + `
+  <div class="grid g2">
+    <section class="card"><h3>Your sets</h3><div>${sets.map(x => `<div class="set"><div class="emo sm">${sub(x.s).e}</div><div class="grow">${esc(x.n)}<div class="muted" style="font-weight:500;font-size:13px">${x.q} Qs${x.u ? ` · ${x.u} learners` : ''}</div></div><span class="pill ${stc[x.st]}">${x.st}</span></div>`).join('')}</div></section>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <section class="card"><h3>➕ New set</h3><input class="input" id="setTitle" placeholder="Set title" maxlength="40" value="${esc(U.ctitle)}">
+        <div class="chips">${SUBJ.map(s => `<button class="chip ${U.cs === s.id ? 'on' : ''}" data-act="csub" data-v="${s.id}" aria-label="${s.n}">${s.e}</button>`).join('')}</div>
+        <button class="btn pri" style="align-self:flex-start" data-act="cnew">Create draft</button></section>
+      <section class="card"><h3>✅ Review standards</h3><div>${['A source for every answer', 'Short, clear options', 'Explanation under 40 words'].map(t => `<div class="set"><span class="pill ok">✓</span><div class="grow">${t}</div></div>`).join('')}</div></section>
+    </div>
+  </div>`;
+}
+
+function earnings() {
+  const max = Math.max(...EARN.map(e => e[3]));
+  return back('Earnings', '#/creator') + subnav(ENAV) + kpis([['💰', '₹12,450', 'This month'], ['📈', '70%', 'Your share'], ['👥', '2.1k', 'Learners'], ['📅', '5 Jan', 'Next payout']]) + `
+  <div class="grid g2">
+    <section class="card"><div class="card-h"><h3>By set</h3><span class="pill">This month</span></div>
+      ${EARN.map(([n, s, l, r]) => `<div class="set" style="flex-wrap:wrap"><div class="emo sm">${sub(s).e}</div><div class="grow">${n}<div class="muted" style="font-weight:500;font-size:13px">${l} learners</div></div><b class="num">${inr(r)}</b><div class="bar" style="flex-basis:100%"><span style="width:${r / max * 100}%"></span></div></div>`).join('')}</section>
+    <section class="card"><div class="card-h"><h3>💸 Payouts</h3><span class="pill ok">UPI linked ✓</span></div>
+      <div>${PAYOUTS.map(([m, a]) => `<div class="set"><div class="grow">${m}</div><b class="num">${inr(a)}</b><span class="pill ok">Paid</span></div>`).join('')}</div></section>
+  </div>
+  <section class="card"><h3>🎁 Student rewards</h3>
+    <div class="set"><div class="grow">Give a free set to the top 10 learners each month<div class="muted" style="font-weight:500;font-size:13px">Paid from your share · about ₹300 a month</div></div><button class="switch ${S.eReward ? 'on' : ''}" data-act="eReward" aria-label="Student rewards"></button></div></section>`;
+}
+
+Object.assign(ROUTES, { creator, earnings });
+Object.assign(NAMES, { creator: 'Educator studio' });
+Object.assign(ACT, {
+  csub: v => { U.cs = v; },
+  cnew: () => { const el = $('#setTitle'), t = el ? el.value.trim() : ''; if (!t) { toast('Add a title first'); if (el) el.focus(); return false; } S.mySets.push({ n: t, s: U.cs, q: 0, st: 'Draft', u: 0 }); U.ctitle = ''; save(); toast('Draft created ✓'); },
+  eReward: () => { S.eReward = !S.eReward; save(); },
+});
+INPUT.setTitle = v => { U.ctitle = v; };
+
+/* ---------- Admin (staff and editors): 15 screens ---------- */
+def({ flags: {}, dupes: {}, rev: {}, sylPub: false, exNotify: { 0: true, 2: true, 4: true }, blocked: {}, mq: {}, refund: null, trial: {}, payout: {}, sent: [],
+  ff: { ai_tutor: true, cross_exam: true, telugu_ui: false, group_sessions: true }, audit: [] });
+Object.assign(U, { adm: 'open', uq: '', ur: 'All', ingested: [], af: 'All', nt: { ch: { Push: true }, au: 'All students', title: '', msg: '' } });
+const AMENU = [
+  ['People', [['users', '👥', 'Users'], ['mquality', '🎓', 'Mentors'], ['ainst', '🏫', 'Institutes'], ['apayouts', '🎨', 'Creators']]],
+  ['Content', [['inbox', '🚩', 'Feedback'], ['ingest', '📥', 'Ingestion'], ['review', '✅', 'Review queue'], ['sylv', '📚', 'Syllabus'], ['aexams', '📅', 'Exams']]],
+  ['Money', [['payments', '💳', 'Payments']]],
+  ['Growth', [['notify', '📣', 'Notify'], ['aflags', '🧪', 'Flags & A/B'], ['reports', '📈', 'Reports']]],
+  ['System', [['audit', '🧾', 'Audit log']]],
+];
+const aback = title => back(title, '#/amenu');
+const alog = (t, c) => { S.audit.unshift({ who: 'You', t, c, at: Date.now() }); S.audit = S.audit.slice(0, 30); save(); };
+const row = (main, subline, right = '') => `<div class="set"><div class="grow">${main}<div class="muted" style="font-weight:500;font-size:13px">${subline}</div></div>${right}</div>`;
+const decide = (cur, act, id, yes, no, yesLbl, noLbl) => cur ? `<span class="pill ${cur === 'ok' ? 'ok' : 'warn'}">${cur === 'ok' ? '✓ ' + yesLbl : noLbl}</span>` : `<button class="btn sm pri" data-act="${act}" data-v="${id}|ok">${yes}</button><button class="btn sm" data-act="${act}" data-v="${id}|no">${no}</button>`;
+const chart = (list, unit = '') => { const max = Math.max(...list.map(x => x[1])); return `<div class="chart">${list.map(([d, v]) => `<div><i style="height:${v / max * 100}%"><em>${v}${unit}</em></i>${d}</div>`).join('')}</div>`; };
+
+/* 1 · Overview */
+const SIGN = [['W', 120], ['T', 138], ['F', 96], ['S', 84], ['S', 110], ['M', 162], ['T', 149]];
+function admin() {
+  const open = FLAGS.filter(f => !S.flags[f.id]).length;
+  const alerts = [['🔁', `${DUPES.filter(d => !S.dupes[d.id]).length} possible duplicate questions`, 'ingest'], ['⏳', `${MQ.filter(m => !S.mq[m.id]).length} mentors waiting for checks`, 'mquality'],
+    ['↩️', S.refund ? 'No refund requests' : '1 refund request', 'payments'], ['🚩', `${open} open feedback flags`, 'inbox']];
+  return back('Admin console') + kpis([['👥', '12,480', 'Users'], ['🟢', '3,210', 'Active today'], ['🚩', open, 'Open flags'], ['💳', '₹42.3k', 'Revenue today']]) + `
+  <div class="grid g2">
+    <section class="card"><h3>⚠️ Needs attention</h3><div>${alerts.map(([e, t, r]) => `<a class="set" href="#/${r}"><div class="emo sm">${e}</div><div class="grow">${t}</div>${ic('right', 18)}</a>`).join('')}</div></section>
+    <section class="card"><div class="card-h"><h3>Sign-ups</h3><span class="pill">7 days</span></div>${chart(SIGN)}</section>
+  </div>
+  <a class="btn" style="align-self:flex-start" href="#/amenu">${ic('grid', 18)} All admin screens</a>`;
+}
+function amenu() {
+  return back('All screens', '#/admin') + AMENU.map(([h, l]) => `<h3 class="sec-t">${h}</h3><div class="grid g4">${l.map(([r, e, n]) => `<a class="tile mtile" href="#/${r}"><div class="emo">${e}</div>${n}</a>`).join('')}</div>`).join('');
+}
+
+/* 2 · Feedback inbox */
+const FLAGS = [
+  { id: 'f1', e: '⚠️', c: 'Wrong answer', t: 'Tropic of Cancer question: option wording unclear', by: 'Sravya' },
+  { id: 'f2', e: '🔁', c: 'Possible duplicate', t: 'Article 32 question appears twice in Polity set 3', by: 'System' },
+  { id: 'f3', e: '✏️', c: 'Typo', t: '“Kakatiya” misspelt in flashcard 6', by: 'Mahesh' },
+  { id: 'f4', e: '📅', c: 'Outdated', t: 'Repo rate figure needs the latest value', by: 'Divya' },
+  { id: 'f5', e: '💡', c: 'Idea', t: 'Add Telugu explanations to every question', by: 'Ravi' },
+];
+function inbox() {
+  const open = FLAGS.filter(f => !S.flags[f.id]), closed = FLAGS.filter(f => S.flags[f.id]), list = U.adm === 'open' ? open : closed;
+  return aback('Feedback') + `
+  <div class="seg" style="align-self:flex-start"><button class="${U.adm === 'open' ? 'on' : ''}" data-act="adm" data-v="open">Open ${open.length ? `<span class="badge">${open.length}</span>` : ''}</button><button class="${U.adm === 'closed' ? 'on' : ''}" data-act="adm" data-v="closed">Closed</button></div>
+  ${list.length ? list.map(f => `<section class="card mist"><div class="emo">${f.e}</div><div class="grow">${f.t}<small>${f.c} · ${f.by}</small></div>
+    ${S.flags[f.id] ? `<span class="pill ${S.flags[f.id] === 'done' ? 'ok' : ''}">${S.flags[f.id] === 'done' ? '✓ Resolved' : 'Dismissed'}</span><button class="btn sm ghost" data-act="flag" data-v="${f.id}|">Undo</button>`
+      : `<button class="btn sm pri" data-act="flag" data-v="${f.id}|done">Resolve</button><button class="btn sm" data-act="flag" data-v="${f.id}|no">Dismiss</button>`}</section>`).join('')
+    : `<section class="card"><div class="empty"><b>${U.adm === 'open' ? '🎉' : '📭'}</b><h2>${U.adm === 'open' ? 'Inbox zero' : 'Nothing closed yet'}</h2></div></section>`}`;
+}
+
+/* 3 · Content ingestion */
+const BATCHES = [['📘', 'Polity PYQs 2024', 120, 'Parsed', 'ok'], ['💹', 'Group II Economy', 85, '3 duplicates', 'warn'], ['🧩', 'SI Reasoning set', 60, 'Processing', '']];
+const DUPES = [
+  { id: 'u1', a: 'Which Article lets you go straight to the Supreme Court to enforce Fundamental Rights?', b: 'Under which Article can a citizen directly approach the Supreme Court for Fundamental Rights?', m: 94 },
+  { id: 'u2', a: 'Who sets the repo rate?', b: 'The repo rate in India is decided by…', m: 88 },
+  { id: 'u3', a: 'GST came into force in…', b: 'In which year was GST launched in India?', m: 91 },
+];
+function ingest() {
+  const left = DUPES.filter(d => !S.dupes[d.id]).length;
+  return aback('Content ingestion') + `
+  <section class="card" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div class="emo">📥</div><div class="grow"><b>Add questions</b><div class="muted" style="font-size:14px">CSV, PDF or a past paper. Duplicates are found for you.</div></div><button class="btn pri" data-act="upload">Upload a file</button></section>
+  <section class="card"><h3>Batches</h3><div>${[...U.ingested, ...BATCHES].map(([e, n, q, st, c]) => `<div class="set"><div class="emo sm">${e}</div><div class="grow">${n}<div class="muted" style="font-weight:500;font-size:13px">${q} questions</div></div><span class="pill ${c}">${st}</span></div>`).join('')}</div></section>
+  <section class="card"><div class="card-h"><h3>🔁 Possible duplicates</h3><span class="pill ${left ? 'warn' : 'ok'}">${left} left</span></div>
+    <div>${DUPES.map(d => `<div class="dupe"><div class="pair"><p>${d.a}</p><p>${d.b}</p></div><div class="row"><span class="pill">${d.m}% alike</span><div class="grow"></div>
+      ${S.dupes[d.id] ? `<span class="pill ok">${S.dupes[d.id] === 'ok' ? '✓ Merged' : 'Kept both'}</span>` : `<button class="btn sm pri" data-act="dupe" data-v="${d.id}|ok">Merge</button><button class="btn sm" data-act="dupe" data-v="${d.id}|no">Keep both</button>`}</div></div>`).join('')}</div></section>`;
+}
+
+/* 4 · Review queue */
+const REVQ = [{ id: 'r1', n: 'Inflation basics', by: 'Ananya S.', s: 'economy', q: 12 }, { id: 'r2', n: 'Kakatiya quick 10', by: 'Farhan M.', s: 'history', q: 10 }, { id: 'r3', n: 'Rivers of Telangana', by: 'Sravya', s: 'geo', q: 10 }];
+function review() {
+  return aback('Review queue') + `<div class="chips">${['A source for every answer', 'Short, clear options', 'Explanation under 40 words'].map(t => `<span class="pill ok">✓ ${t}</span>`).join('')}</div>
+  ${REVQ.map(r => `<section class="card mist"><div class="emo">${sub(r.s).e}</div><div class="grow">${r.n}<small>${r.q} Qs · by ${r.by}</small></div>${decide(S.rev[r.id], 'rev', r.id, 'Approve', 'Send back', 'Approved', '↩ Sent back')}</section>`).join('')}`;
+}
+
+/* 5 · Syllabus versions */
+function sylv() {
+  const p = S.sylPub, V = [['v3.3', 'TGPSC Group I', p ? 'Live' : 'Draft', p ? 'Today' : 'Not published'], ['v3.2', 'TGPSC Group I', p ? 'Archived' : 'Live', '12 Nov 2026'], ['v2.0', 'UPSC CSE', 'Live', '1 Sep 2026'], ['v1.4', 'Telangana SI', 'Live', '20 Aug 2026']];
+  return aback('Syllabus versions') + `<div class="grid g2">
+    <section class="card"><h3>Versions</h3><div>${V.map(([v, n, st, d]) => `<div class="set"><span class="pill pri num">${v}</span><div class="grow">${n}<div class="muted" style="font-weight:500;font-size:13px">${d}</div></div><span class="pill ${st === 'Live' ? 'ok' : st === 'Draft' ? 'warn' : ''}">${st}</span></div>`).join('')}</div></section>
+    <section class="card"><h3>What changes in v3.3</h3><div>${[['➕', '4 topics added', 'ok'], ['➖', '1 topic removed', 'bad'], ['✏️', '2 topics renamed', 'warn']].map(([e, t, c]) => `<div class="set"><span class="pill ${c}">${e}</span><div class="grow">${t}</div></div>`).join('')}</div>
+      <div class="row"><button class="btn" data-act="csvImport">📄 Import CSV</button>${p ? '<span class="pill ok">✓ Published</span>' : '<button class="btn pri" data-act="sylPub">Publish v3.3</button>'}</div></section>
+  </div>`;
+}
+
+/* 6 · Exams & dates */
+function aexams() {
+  return aback('Exams & dates') + `<section class="card tl">${EXAMS.map((e, i) => { const dt = new Date(e.d); return `<div class="ev"><div class="date"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-IN', { month: 'short' })}</small></div>
+    <div class="grow">${e.n}<div class="muted" style="font-weight:500;font-size:13px">${daysTo(e.d)} days · ${dt.getFullYear()}</div></div><span aria-hidden="true">🔔</span><button class="switch ${S.exNotify[i] ? 'on' : ''}" data-act="exNotify" data-v="${i}" aria-label="Reminders for ${e.s}"></button></div>`; }).join('')}</section>
+  <span class="muted" style="font-size:13px">Dates are placeholders until the official notification. 🔔 sends reminders to students of that exam.</span>`;
+}
+
+/* 7 · Users */
+const USERS = [['Asha R.', 'Student', 'Group I'], ['Ravi K.', 'Mentor', 'Polity'], ['Ananya S.', 'Mentor', 'Economy'], ['Sravya', 'Student', 'UPSC CSE'], ['Mahesh', 'Student', 'Telangana SI'], ['Farhan M.', 'Creator', 'TS History'], ['Divya', 'Student', 'Group II'], ['Kiran', 'Staff', 'Editor']];
+function users() {
+  const q = U.uq.trim().toLowerCase(), list = USERS.filter(u => U.ur === 'All' || u[1] === U.ur);
+  return aback('Users') + `<input class="input" id="uq" placeholder="🔍 Search by name" value="${esc(U.uq)}" autocomplete="off">
+  <div class="chips">${['All', 'Student', 'Mentor', 'Creator', 'Staff'].map(r => `<button class="chip ${U.ur === r ? 'on' : ''}" data-act="ur" data-v="${r}">${r}</button>`).join('')}</div>
+  <section class="card"><div>${list.map(([n, r, x]) => { const b = S.blocked[n]; return `<div class="set urow" data-n="${esc(n.toLowerCase())}" ${q && !n.toLowerCase().includes(q) ? 'hidden' : ''}><div class="avatar sm">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</div>
+    <div class="grow">${n}<div class="muted" style="font-weight:500;font-size:13px">${r} · ${x}</div></div>${b ? '<span class="pill bad">Blocked</span>' : ''}<button class="btn sm ${b ? '' : 'ghost'}" data-act="block" data-v="${esc(n)}">${b ? 'Unblock' : 'Block'}</button></div>`; }).join('')}</div></section>`;
+}
+
+/* 8 · Mentors & quality */
+const MQ = [{ id: 'q1', n: 'Lakshmi P.', s: '🌏 Geography', st: 'ID and degree uploaded' }, { id: 'q2', n: 'Arjun T.', s: '🧩 Reasoning', st: 'Demo session done' }];
+const MROWS = [['Ravi K.', '⚖️ Polity', 4.9, 42, 0], ['Ananya S.', '💹 Economy', 4.8, 35, 0], ['Farhan M.', '🏰 TS History', 4.4, 18, 2]];
+function mquality() {
+  return aback('Mentors & quality') + `
+  <section class="card"><div class="card-h"><h3>⏳ Waiting for checks</h3><span class="pill warn">${MQ.filter(m => !S.mq[m.id]).length}</span></div>
+    <div>${MQ.map(m => row(m.n, `${m.s} · ${m.st}`, decide(S.mq[m.id], 'mq', m.id, 'Approve', 'Reject', 'Approved', 'Rejected'))).join('')}</div></section>
+  <section class="card"><h3>Mentor quality</h3><div>${MROWS.map(([n, s, r, ss, f]) => row(n, `${s} · ${ss} sessions`, `<span class="pill warn">★ ${r}</span>${f ? `<span class="pill bad">🚩 ${f}</span>` : '<span class="pill ok">✓ Clean</span>'}`)).join('')}</div>
+    <span class="muted" style="font-size:13px">Each week, 2 random answers per mentor are checked again.</span></section>`;
+}
+
+/* 9 · Payments & refunds */
+const TX = [['#T-2291', 'Asha R.', 'Mentor session', 499, 'Paid'], ['#T-2290', 'Vision Academy', '300 seats', 29700, 'Paid'], ['#T-2289', 'Mahesh', 'Mock board', 999, 'Failed'], ['#T-2288', 'Divya', 'Group session', 149, 'Paid']];
+function payments() {
+  return aback('Payments') + kpis([['💳', '₹42.3k', 'Today'], ['✅', '96%', 'Success rate'], ['↩️', S.refund ? 0 : 1, 'Refunds pending'], ['⚠️', 3, 'Failed today']]) + `
+  ${S.refund ? '' : `<section class="card" style="flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap"><div class="emo">↩️</div><div class="grow"><b>Refund request · ₹499</b><div class="muted" style="font-size:14px">Sravya · the mentor didn’t join the session</div></div><button class="btn sm pri" data-act="refund" data-v="ok">Approve refund</button><button class="btn sm" data-act="refund" data-v="no">Decline</button></section>`}
+  <section class="card"><h3>Recent payments</h3><div>${TX.map(([id, w, x, a, st]) => row(w, `${id} · ${x}`, `<b class="num">${inr(a)}</b><span class="pill ${st === 'Paid' ? 'ok' : 'bad'}">${st}</span>`)).join('')}</div></section>`;
+}
+
+/* 10 · Institutes */
+const INSTS = [{ id: 'i1', n: 'Vision Academy', c: 'Hyderabad', u: 240, s: 300, st: 'Active' }, { id: 'i2', n: 'Sigma IAS', c: 'Warangal', u: 120, s: 150, st: 'Active' }, { id: 'i3', n: 'Bright Path', c: 'Karimnagar', u: 60, s: 100, st: 'Trial' }];
+function ainst() {
+  return aback('Institutes') + `<div class="grid g3">${INSTS.map(x => `<section class="card" style="gap:12px"><div class="card-h"><h3>${x.n}</h3><span class="pill ${x.st === 'Active' ? 'ok' : 'warn'}">${x.st}</span></div>
+    <span class="muted" style="font-size:14px">📍 ${x.c}</span><div class="bar"><span style="width:${x.u / x.s * 100}%"></span></div><span class="num" style="font-weight:600;font-size:14px">${x.u} / ${x.s} seats</span>
+    ${x.st === 'Trial' ? (S.trial[x.id] ? '<span class="pill ok" style="align-self:flex-start">✓ Trial +14 days</span>' : `<button class="btn sm" style="align-self:flex-start" data-act="trial" data-v="${x.id}">Extend trial</button>`) : ''}</section>`).join('')}</div>`;
+}
+
+/* 11 · Creators & payouts */
+const CREAT = [{ id: 'c1', n: 'Farhan M.', sets: 3, l: 1240, due: 8680 }, { id: 'c2', n: 'Ananya S.', sets: 2, l: 860, due: 3770 }, { id: 'c3', n: 'Sravya', sets: 1, l: 120, due: 540 }];
+function apayouts() {
+  return aback('Creators & payouts') + `<section class="card"><div class="card-h"><h3>This month</h3><span class="pill pri">Creators keep 70%</span></div>
+    <div>${CREAT.map(c => row(c.n, `${c.sets} sets · ${c.l} learners`, `<b class="num">${inr(c.due)}</b>${S.payout[c.id] ? '<span class="pill ok">✓ Paid</span>' : `<button class="btn sm pri" data-act="pay" data-v="${c.id}">Pay</button>`}`)).join('')}</div></section>`;
+}
+
+/* 12 · Notifications */
+const SENT0 = [['Group I mock this Sunday', 'Group I', 'Push + WhatsApp'], ['New PYQs added', 'All students', 'Push']];
+function notify() {
+  const n = U.nt;
+  return aback('Notifications') + `<div class="grid g2">
+    <section class="card"><h3>📣 New message</h3>
+      <div class="chips">${['Push', 'SMS', 'WhatsApp', 'Email'].map(c => `<button class="chip ${n.ch[c] ? 'on' : ''}" data-act="ntCh" data-v="${c}">${c}</button>`).join('')}</div>
+      <div class="chips">${['All students', 'Group I', 'UPSC CSE', 'Inactive 7 days'].map(a => `<button class="chip ${n.au === a ? 'on' : ''}" data-act="ntAu" data-v="${a}">${a}</button>`).join('')}</div>
+      <input class="input" id="ntTitle" placeholder="Title" maxlength="40" value="${esc(n.title)}">
+      <textarea class="input" id="ntMsg" style="min-height:100px" placeholder="Message" maxlength="160">${esc(n.msg)}</textarea>
+      <button class="btn pri" style="align-self:flex-start" data-act="ntSend">Send</button></section>
+    <section class="card" style="align-items:center"><h3 style="align-self:flex-start">Preview</h3>
+      <div class="phone"><div class="notif"><b>TestNova · now</b><strong id="ntPT">${esc(n.title) || 'Title'}</strong><span id="ntPM">${esc(n.msg) || 'Your message shows here.'}</span></div></div></section>
+  </div>
+  <section class="card"><h3>Sent</h3><div>${[...S.sent, ...SENT0].map(([t, a, c]) => row(esc(t), `${esc(a)} · ${esc(c)}`, '<span class="pill ok">✓ Sent</span>')).join('')}</div></section>`;
+}
+
+/* 13 · Feature flags & A/B tests */
+const FF = [['ai_tutor', '✨ AI tutor answers'], ['cross_exam', '🔀 Cross-exam diagnostic'], ['telugu_ui', '🗣️ Telugu interface'], ['group_sessions', '👥 Group mentor sessions']];
+const AB = [['Onboarding: 6 vs 8 steps', 61, 67, 'B wins · +6% finish'], ['Quiz: hint button', 48, 51, 'Running · day 4']];
+function aflags() {
+  return aback('Flags & A/B tests') + `<div class="grid g2">
+    <section class="card"><h3>Feature flags</h3><div>${FF.map(([k, n]) => `<div class="set"><div class="grow">${n}<div class="muted" style="font-weight:500;font-size:13px">${k}</div></div><button class="switch ${S.ff[k] ? 'on' : ''}" data-act="ff" data-v="${k}" aria-label="${n}"></button></div>`).join('')}</div></section>
+    <section class="card"><h3>A/B tests</h3>${AB.map(([n, a, b, st]) => `<div style="display:flex;flex-direction:column;gap:8px"><div class="card-h"><b>${n}</b><span class="pill ${st.startsWith('B wins') ? 'ok' : 'pri'}">${st}</span></div>
+      <div class="sbar"><span class="n">A</span><div class="bar"><span style="width:${a}%;background:var(--ink3)"></span></div><b class="num">${a}%</b></div>
+      <div class="sbar"><span class="n">B</span><div class="bar"><span style="width:${b}%"></span></div><b class="num">${b}%</b></div></div>`).join('')}</section>
+  </div>`;
+}
+
+/* 14 · Reports */
+const DAU = [['W', 2.9], ['T', 3.1], ['F', 2.6], ['S', 2.2], ['S', 2.4], ['M', 3.3], ['T', 3.2]];
+function reports() {
+  return aback('Reports') + `<section class="card"><div class="card-h"><h3>Coming back</h3><button class="btn sm" data-act="exportR">${ic('down', 16)} Export CSV</button></div>
+    <div class="rings">${[['Next day', .62], ['After 7 days', .41], ['After 30 days', .28]].map(([l, v]) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px">${ring(v, 96, 9, 'var(--pri)', 'var(--soft2)', `<b class="num" style="font-size:22px">${Math.round(v * 100)}%</b>`)}<span class="muted" style="font-size:13px;font-weight:600">${l}</span></div>`).join('')}</div></section>
+  <div class="grid g2">
+    <section class="card"><div class="card-h"><h3>Daily active users</h3><span class="pill">thousands</span></div>${chart(DAU, 'k')}</section>
+    <section class="card"><div class="card-h"><h3>Accuracy by subject</h3><span class="pill">All students</span></div>
+      ${SUBJ.map(s => `<div class="sbar"><span class="n">${s.e} ${s.n}</span><div class="bar"><span style="width:${s.acc}%"></span></div><b class="num">${s.acc}%</b></div>`).join('')}</section>
+  </div>`;
+}
+
+/* 15 · Audit log */
+const AUD0 = [['Kiran', 'Approved the set “TS History quick 15”', 'Content', '2h ago'], ['Admin', 'Refunded ₹149 to Divya', 'Payments', 'Yesterday'], ['Kiran', 'Merged 2 duplicate questions', 'Content', 'Yesterday'], ['Admin', 'Blocked a spam account', 'Users', '2 days ago']];
+const ACAT = { Content: '📚', Users: '👥', Payments: '💳', Growth: '📣' };
+function audit() {
+  const rows = [...S.audit.map(a => [a.who, a.t, a.c, ago(a.at)]), ...AUD0].filter(r => U.af === 'All' || r[2] === U.af);
+  return aback('Audit log') + `<div class="chips">${['All', ...Object.keys(ACAT)].map(c => `<button class="chip ${U.af === c ? 'on' : ''}" data-act="af" data-v="${c}">${c}</button>`).join('')}</div>
+  <section class="card"><div>${rows.length ? rows.map(([w, t, c, when]) => `<div class="set"><div class="emo sm">${ACAT[c]}</div><div class="grow">${esc(t)}<div class="muted" style="font-weight:500;font-size:13px">${esc(w)} · ${when}</div></div><span class="pill">${c}</span></div>`).join('') : '<div class="empty"><b>📭</b>Nothing here yet</div>'}</div></section>`;
+}
+
+Object.assign(ROUTES, { admin, amenu, inbox, ingest, review, sylv, aexams, users, mquality, payments, ainst, apayouts, notify, aflags, reports, audit });
+Object.assign(NAMES, { admin: 'Admin console', amenu: 'Admin screens', inbox: 'Feedback inbox', ingest: 'Content ingestion', review: 'Review queue', sylv: 'Syllabus versions', aexams: 'Exams & dates', mquality: 'Mentors & quality', ainst: 'Institutes', apayouts: 'Creators & payouts', aflags: 'Flags & A/B tests', audit: 'Audit log' });
+Object.assign(ACT, {
+  adm: v => { U.adm = v; },
+  flag: v => { const [id, st] = v.split('|'); if (st) { S.flags[id] = st; alog(`${st === 'done' ? 'Resolved' : 'Dismissed'} a feedback flag`, 'Content'); } else delete S.flags[id]; save(); if (st) toast(st === 'done' ? 'Resolved ✓' : 'Dismissed'); },
+  upload: () => { U.ingested.unshift(['📄', 'New upload ' + (U.ingested.length + 1), 40, 'Processing', '']); alog('Uploaded a question file', 'Content'); toast('File added (demo)'); },
+  dupe: v => { const [id, st] = v.split('|'); S.dupes[id] = st; alog(st === 'ok' ? 'Merged 2 duplicate questions' : 'Kept 2 similar questions', 'Content'); toast(st === 'ok' ? 'Merged ✓' : 'Kept both'); },
+  rev: v => { const [id, st] = v.split('|'); S.rev[id] = st; const r = REVQ.find(x => x.id === id); alog(`${st === 'ok' ? 'Approved' : 'Sent back'} the set “${r.n}”`, 'Content'); toast(st === 'ok' ? 'Approved ✓' : 'Sent back to the creator'); },
+  csvImport: () => { toast('Pick a CSV file (demo)'); return false; },
+  sylPub: () => { S.sylPub = true; alog('Published syllabus v3.3', 'Content'); toast('v3.3 is live ✓'); },
+  exNotify: v => { S.exNotify[v] = !S.exNotify[v]; save(); },
+  ur: v => { U.ur = v; },
+  block: v => { S.blocked[v] = !S.blocked[v]; alog(`${S.blocked[v] ? 'Blocked' : 'Unblocked'} ${v}`, 'Users'); toast(S.blocked[v] ? 'Blocked' : 'Unblocked'); },
+  mq: v => { const [id, st] = v.split('|'); S.mq[id] = st; const m = MQ.find(x => x.id === id); alog(`${st === 'ok' ? 'Approved' : 'Rejected'} mentor ${m.n}`, 'Users'); toast(st === 'ok' ? 'Mentor approved ✓' : 'Rejected'); },
+  refund: v => { S.refund = v; alog(v === 'ok' ? 'Refunded ₹499 to Sravya' : 'Declined a refund request', 'Payments'); toast(v === 'ok' ? 'Refund sent ✓' : 'Declined'); },
+  trial: v => { S.trial[v] = true; alog('Extended a trial by 14 days', 'Users'); toast('Trial extended ✓'); },
+  pay: v => { S.payout[v] = true; const c = CREAT.find(x => x.id === v); alog(`Paid ${inr(c.due)} to ${c.n}`, 'Payments'); toast('Payout sent ✓'); },
+  ntCh: v => { U.nt.ch[v] = !U.nt.ch[v]; },
+  ntAu: v => { U.nt.au = v; },
+  ntSend: () => {
+    const n = U.nt, ch = Object.keys(n.ch).filter(k => n.ch[k]);
+    if (!n.title.trim()) { toast('Add a title first'); $('#ntTitle').focus(); return false; }
+    if (!ch.length) { toast('Pick at least one channel'); return false; }
+    S.sent.unshift([n.title.trim(), n.au, ch.join(' + ')]); S.sent = S.sent.slice(0, 10); alog(`Sent “${n.title.trim()}” to ${n.au}`, 'Growth'); n.title = ''; n.msg = ''; save(); toast('Sent ✓');
+  },
+  ff: v => { S.ff[v] = !S.ff[v]; alog(`Turned ${S.ff[v] ? 'on' : 'off'} ${v}`, 'Growth'); },
+  af: v => { U.af = v; },
+  exportR: () => { toast('Report downloaded (demo)'); return false; },
+});
+Object.assign(INPUT, {
+  uq: v => { U.uq = v; const q = v.trim().toLowerCase(); document.querySelectorAll('.urow').forEach(r => { r.hidden = !!q && !r.dataset.n.includes(q); }); },
+  ntTitle: v => { U.nt.title = v; const el = $('#ntPT'); if (el) el.textContent = v || 'Title'; },
+  ntMsg: v => { U.nt.msg = v; const el = $('#ntPM'); if (el) el.textContent = v || 'Your message shows here.'; },
+});
+
+const CFG = {"title": "TestNova", "role": "", "home": "home", "nav": [["home", "home", "Home"], ["practice", "target", "Practice"], ["revise", "revise", "Revise"], ["progress", "chart", "Progress"], ["more", "grid", "More"]], "tab": {"home": "home", "practice": "practice", "quiz": "practice", "revise": "revise", "progress": "progress"}, "other": "more", "back": "#/more", "solo": {"welcome": "site", "join": "box", "splash": "splash", "ready": "box"}, "guard": true, "themeNav": false, "tour": null};
+/* ---------- Router and events (shared by every build; CFG decides the role) ---------- */
+const route = () => { const [r, a] = (location.hash.replace(/^#\/?/, '') || CFG.home).split('/'); return ROUTES[r] ? [r, a] : [CFG.home]; };
+
+function render() {
+  const [r, a] = route();
+  document.documentElement.dataset.theme = S.theme;
+  const an = U.anim ? 'anim' : ''; U.anim = false;
+  if (CFG.guard && !S.onboarded && !CFG.solo[r]) { location.replace('#/welcome'); return; }
+  document.title = CFG.title + ' · ' + (NAMES[r] || r[0].toUpperCase() + r.slice(1));
+  const solo = CFG.solo[r];
+  if (solo) {
+    $('#app').innerHTML = solo === 'box' ? `<div class="solo"><div class="box ${an}">${ROUTES[r](a)}</div></div>` : `<div class="${solo} ${an}">${ROUTES[r](a)}</div>`;
+  } else {
+    const tab = CFG.tab[r] || CFG.other, hide = HOOK.hideNav.some(f => f(r));
+    const nav = `<nav class="nav" aria-label="Main"><div class="logo">T</div>${CFG.role ? `<span class="rl">${CFG.role}</span>` : ''}
+      ${CFG.nav.map(([id, i, l]) => `<a href="#/${id}" class="${tab === id ? 'on' : ''}" ${tab === id ? 'aria-current="page"' : ''}>${ic(i)}${l}</a>`).join('')}
+      ${CFG.themeNav ? `<button class="navbtn" data-act="theme" aria-label="Switch theme">${ic(dark() ? 'sun' : 'moon')}Theme</button>` : ''}</nav>`;
+    $('#app').innerHTML = `<div class="shell">${hide ? '' : nav}<main class="main ${an}">${ROUTES[r](a)}</main></div>`;
+  }
+  if (CFG.tour) { const here = '#/' + r + (a ? '/' + a : ''); $('#app').insertAdjacentHTML('beforeend', `<nav class="tour" aria-label="Screens">${CFG.tour.map(([h, l]) => `<a href="${h}" class="${h === here ? 'on' : ''}">${l}</a>`).join('')}</nav>`); }
+  HOOK.after.forEach(f => f(r));
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const f = ACT[el.dataset.act]; if (!f) return;
+  e.preventDefault();
+  if (f(el.dataset.v) !== false) { const y = scrollY; render(); scrollTo(0, y); }
+});
+document.addEventListener('input', e => { const f = INPUT[e.target.id]; if (f) f(e.target.value, e); });
+document.addEventListener('change', e => { const f = CHANGE[e.target.id]; if (f) f(e.target.value, e); });
+document.addEventListener('keydown', e => { for (const f of HOOK.key) if (f(e) === true) return; });
+addEventListener('hashchange', () => { U.anim = true; HOOK.hash.forEach(f => f(route()[0])); render(); scrollTo(0, 0); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (!S.theme) render(); });
+U.anim = true; render();
+
+})();
+
+});
+</script>
+</body>
+</html>

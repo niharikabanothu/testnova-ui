@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova feedback</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.fb-fab{position:fixed;right:max(20px,env(safe-area-inset-right));z-index:55;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-md);font:600 13px var(--font-ui);cursor:pointer}
+.fb-fab:hover{background:var(--surface-2)}
+.fb-panel{position:fixed;right:max(20px,env(safe-area-inset-right));z-index:65;width:min(392px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 40px));overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;font-family:var(--font-ui)}
+.fb-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
+.fb-b{padding:16px;display:flex;flex-direction:column;gap:14px}
+.fb-rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.fb-rate button{min-height:44px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--ink-3);line-height:1.2}
+.fb-rate button b{font-size:15px;color:var(--ink)}
+.fb-rate button.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-strong)}
+.fb-rate button.on b{color:var(--primary-strong)}
+.fb-ctx{font-size:12px;background:var(--surface-2);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.fb-ctx span:nth-child(odd){color:var(--ink-3)}
+@media (max-width:720px){.fb-panel{right:8px;left:8px;width:auto}}
+</style>
+</helmet>
+<div>
+<sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}">
+<button class="fb-fab" style="bottom: {{ fabBottom }}" onClick="{{ open }}" aria-label="Give feedback about this screen" aria-haspopup="dialog">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"></path></svg>
+<span>Feedback</span>
+<sc-if value="{{ hasDraft }}"><span class="dot" style="background: var(--amber)" title="Unsent draft"></span></sc-if>
+</button>
+</sc-if>
+<sc-if value="{{ isOpen }}">
+<section class="fb-panel" style="bottom: {{ fabBottom }}" role="dialog" aria-modal="false" aria-labelledby="fb-title" onKeyDown="{{ onKey }}">
+<div class="fb-h">
+<div style="flex: 1 1 auto"><h2 id="fb-title" style="font-size: 15px">Share feedback</h2><div class="hint">About: {{ screenName }}</div></div>
+<button class="btn btn-ghost btn-icon" aria-label="Close feedback (your draft is kept)" onClick="{{ close }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{ inTest }}"><div class="callout amber" style="margin: 12px 16px 0; font-size: 12px">Your test timer keeps running. Nothing here submits or changes your answers.</div></sc-if>
+<sc-if value="{{ isForm }}">
+<form class="fb-b" onSubmit="{{ submit }}" novalidate="novalidate">
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+<legend class="lbl" style="margin-bottom: 8px">How is this screen working for you?</legend>
+<div class="fb-rate">
+<sc-for list="{{ rates }}" as="r" hint-placeholder-count="5">
+<button type="button" class="{{ r.cls }}" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}"><b>{{ r.n }}</b>{{ r.l }}</button>
+</sc-for>
+</div>
+</fieldset>
+<div class="field">
+<span class="lbl" id="fb-cat">Category</span>
+<div class="row" role="group" aria-labelledby="fb-cat" style="gap: 6px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+<button type="button" class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.l }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ catErr }}"><span class="errtxt">Choose a category.</span></sc-if>
+</div>
+<div class="field">
+<label for="fb-desc">Describe it</label>
+<textarea id="fb-desc" class="textarea" placeholder="{{ descPh }}" value="{{ desc }}" onChange="{{ onDesc }}" aria-invalid="{{ descErr }}" aria-describedby="fb-desc-h"></textarea>
+<span id="fb-desc-h" class="{{ descHintCls }}">{{ descHint }}</span>
+</div>
+<div class="field">
+<span class="lbl">Attachment · optional</span>
+<label class="btn btn-sm" style="align-self: flex-start"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"></path></svg>{{ fileLabel }}<input type="file" accept="image/*,.pdf" class="sr-only" onChange="{{ onFile }}"></label>
+<span class="hint">We never capture your screen automatically. Attach only what you choose.</span>
+</div>
+<div class="field">
+<span class="lbl" id="fb-contact">May we follow up?</span>
+<div class="seg" role="group" aria-labelledby="fb-contact">
+<sc-for list="{{ contacts }}" as="c" hint-placeholder-count="3"><button type="button" class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for>
+</div>
+</div>
+<details>
+<summary style="cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ink-2)">Context attached automatically</summary>
+<div class="fb-ctx" style="margin-top: 8px">
+<span>Screen</span><span class="mono">{{ screenId }}</span>
+<span>Page</span><span>{{ screenName }}</span>
+<span>Context</span><span>{{ context }}</span>
+<span>App</span><span class="mono">web 0.9.0-demo</span>
+<span>Time</span><span>Added when you send</span>
+</div>
+</details>
+<label class="check" style="font-size: 12px; color: var(--ink-3)"><input type="checkbox" checked="{{ simFail }}" onChange="{{ toggleFail }}">Demo only: simulate a network failure</label>
+<div class="row" style="justify-content: flex-end">
+<button type="button" class="btn" onClick="{{ close }}">Close</button>
+<button type="submit" class="btn btn-primary">Send feedback</button>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{ isSending }}">
+<div class="fb-b" style="align-items: center; padding: 48px 16px" role="status" aria-live="polite"><span class="spin" style="color: var(--primary); width: 24px; height: 24px"></span><b>Sending…</b><span class="hint">Please don’t close this panel.</span></div>
+</sc-if>
+<sc-if value="{{ isDone }}">
+<div class="fb-b" style="align-items: flex-start" role="status" aria-live="polite">
+<span class="tag ok">Received</span>
+<h3 style="font-size: 16px">Thank you — the team will review it.</h3>
+<p class="sub" style="font-size: 13px">Reference <b class="mono">{{ refId }}</b>. {{ doneNote }}</p>
+<div class="row"><button class="btn" onClick="{{ again }}">Send another</button><button class="btn btn-primary" onClick="{{ closeReset }}">Done</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ isError }}">
+<div class="fb-b" role="alert">
+<span class="tag bad">Not sent</span>
+<h3 style="font-size: 16px">We couldn’t reach the server.</h3>
+<p class="sub" style="font-size: 13px">Your text is safe. Check your connection and try again.</p>
+<div class="row"><button class="btn" onClick="{{ backToForm }}">Edit</button><button class="btn btn-primary" onClick="{{ retry }}">Retry</button></div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screenId":{"editor":"text","default":"SCR-STU-01"},"screenName":{"editor":"text","default":"Overview"},"context":{"editor":"text","default":"Primary exam: TGPSC Group I"},"inTest":{"editor":"boolean","default":false},"bottom":{"editor":"int","default":20},"startOpen":{"editor":"boolean","default":false},"$preview":{"width":460,"height":760}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { mode: p.startOpen ? 'form' : 'closed', rating: 0, cat: '', desc: '', file: '', contact: 'none', simFail: false, tried: false, refId: '', lastSig: '', dupe: false };
+  }
+  send(){
+    const sig = this.state.cat + '|' + this.state.desc.trim();
+    if (sig === this.state.lastSig) { this.setState({ mode:'done', dupe:true }); return; }
+    this.setState({ mode:'sending' });
+    setTimeout(() => {
+      if (this.state.simFail) { this.setState({ mode:'error' }); return; }
+      const refId = 'TN-FB-' + String(Date.now()).slice(-6);
+      this.setState({ mode:'done', refId, lastSig: sig, dupe:false });
+    }, 1100);
+  }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const RL = ['Poor','Weak','Okay','Good','Great'];
+    const CATS = ['Bug','UI / UX','Feature idea','Incorrect content','Wrong question or answer','Wrong syllabus mapping','Performance','Other'];
+    const PH = { 'Wrong question or answer':'Which option is wrong, and what should it be? A source helps us verify.', 'Wrong syllabus mapping':'Which topic should this belong to?', 'Bug':'What did you do, what happened, and what did you expect?' };
+    const descLen = s.desc.trim().length;
+    const descErr = s.tried && descLen < 10;
+    const bottom = (this.props.bottom ?? 20) + 'px';
+    return {
+      closed: s.mode === 'closed', isOpen: s.mode !== 'closed', isForm: s.mode === 'form', isSending: s.mode === 'sending', isDone: s.mode === 'done', isError: s.mode === 'error',
+      fabBottom: bottom, inTest: this.props.inTest ?? false,
+      screenId: this.props.screenId ?? 'SCR-STU-01', screenName: this.props.screenName ?? 'Overview', context: this.props.context ?? 'Primary exam: TGPSC Group I',
+      hasDraft: descLen > 0 && s.mode === 'closed',
+      open: () => set({ mode:'form' }), close: () => set({ mode:'closed' }),
+      onKey: (e) => { if (e.key === 'Escape' && s.mode !== 'sending') set({ mode:'closed' }); },
+      rates: RL.map((l, i) => ({ n: i + 1, l, on: s.rating === i + 1, cls: s.rating === i + 1 ? 'on' : '', pick: () => set({ rating: i + 1 }) })),
+      cats: CATS.map(l => ({ l, on: s.cat === l, cls: 'chip' + (s.cat === l ? ' on' : ''), pick: () => set({ cat: l }) })),
+      catErr: s.tried && !s.cat,
+      desc: s.desc, onDesc: (e) => set({ desc: e.target.value }), descErr,
+      descPh: PH[s.cat] || 'What worked, what didn’t, what would help?',
+      descHint: descErr ? 'Add at least 10 characters so we can act on it.' : descLen + ' / 1000',
+      descHintCls: descErr ? 'errtxt' : 'hint',
+      fileLabel: s.file ? s.file : 'Add screenshot or file',
+      onFile: (e) => set({ file: e.target.files && e.target.files[0] ? e.target.files[0].name : '' }),
+      contacts: [['none','No follow-up'],['app','In-app'],['email','Email']].map(([k, l]) => ({ l, on: s.contact === k, cls: s.contact === k ? 'on' : '', pick: () => set({ contact: k }) })),
+      simFail: s.simFail, toggleFail: () => set({ simFail: !s.simFail }),
+      submit: (e) => { e.preventDefault(); if (!s.cat || descLen < 10) { set({ tried:true }); return; } this.send(); },
+      retry: () => this.send(), backToForm: () => set({ mode:'form' }),
+      refId: s.refId,
+      doneNote: s.dupe ? 'This matches feedback you already sent, so we didn’t create a duplicate.' : 'You can quote it if you contact support.',
+      again: () => set({ mode:'form', rating:0, cat:'', desc:'', file:'', tried:false }),
+      closeReset: () => set({ mode:'closed', rating:0, cat:'', desc:'', file:'', tried:false })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Mentorship</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.seats{display:flex;gap:4px}
+.seats span{width:18px;height:18px;border-radius:4px;border:1px solid var(--violet);background:var(--violet-soft)}
+.seats span.free{background:var(--surface);border-style:dashed}
+.step{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.step.on{color:var(--ink)}
+.step b{width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:11px}
+.pay{appearance:none;width:100%;text-align:left;display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);cursor:pointer}
+.pay.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="mentors" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px"><h1>Mentorship</h1><p class="sub" style="margin-top: 4px">Submit doubts first. Similar doubts are grouped, and a verified mentor answers them together, so the cost is shared.</p></div>
+<div class="seg" role="group" aria-label="Role view"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="2"><button class="{{ r.cls }}" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.l }}</button></sc-for></div>
+</div>
+
+<sc-if value="{{ student }}">
+<div class="tabs" role="tablist" aria-label="Mentorship sections"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+
+<sc-if value="{{ tSessions }}">
+<div class="grid g-main">
+<div class="col" style="gap: 12px">
+<sc-for list="{{ sessions }}" as="x" hint-placeholder-count="3">
+<section class="card">
+<div class="card-h"><div class="row" style="gap: 6px"><span class="tag violet">{{ x.kind }}</span><span class="tag">{{ x.subj }}</span><sc-if value="{{ x.mine }}"><span class="tag ok">Includes 2 of your doubts</span></sc-if></div><b class="num" style="font-size: 18px">₹{{ x.price }}<span class="muted" style="font-size: 12px; font-weight: 500"> / seat</span></b></div>
+<h2>{{ x.t }}</h2>
+<p class="sub" style="font-size: 13px">{{ x.when }} · 60 min · {{ x.mentor }}</p>
+<div class="row" style="gap: 12px"><div class="seats" role="img" aria-label="{{ x.seatsLabel }}"><sc-for list="{{ x.seats }}" as="s" hint-placeholder-count="6"><span class="{{ s }}"></span></sc-for></div><span class="hint">{{ x.seatsLabel }}</span><span class="spacer"></span><button class="btn btn-primary" onClick="{{ x.book }}" disabled="{{ x.full }}">{{ x.cta }}</button></div>
+</section>
+</sc-for>
+</div>
+<section class="card" aria-labelledby="hw-h">
+<h2 id="hw-h">How the price works</h2>
+<div class="tbl-wrap"><table class="tbl"><tbody>
+<tr><td>Mentor fee per session</td><td class="num">₹100</td></tr>
+<tr><td>Platform share</td><td class="num">₹20</td></tr>
+<tr><td>Split across</td><td class="num">6 seats</td></tr>
+<tr><td><b>You pay</b></td><td class="num"><b>₹20</b></td></tr>
+</tbody></table></div>
+<p class="hint">Experienced mentors (e.g. cleared Mains) set higher fees; group seats keep each share small. Taxes and payment fees shown at checkout.</p>
+<h3>Cancellation &amp; refunds</h3>
+<p class="sub" style="font-size: 13px">Full refund up to 24 h before. 50% within 24 h. Full refund if the mentor cancels or fewer than 3 seats fill.</p>
+<h3>Safety</h3>
+<p class="sub" style="font-size: 13px">Sessions and chat stay in-app and are moderated. No phone numbers are shared. Report any session from its page.</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ tFind }}">
+<div class="card tight" style="flex-direction: row; flex-wrap: wrap; gap: 10px; align-items: center">
+<span class="lbl">Subject</span><div class="seg" role="group" aria-label="Subject"><sc-for list="{{ subs }}" as="s" hint-placeholder-count="4"><button class="{{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.l }}</button></sc-for></div>
+<span class="lbl" style="margin-left: 8px">Language</span><div class="seg" role="group" aria-label="Language"><sc-for list="{{ langs }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.l }}</button></sc-for></div>
+</div>
+<div class="grid g3">
+<sc-for list="{{ mentors }}" as="m" hint-placeholder-count="3">
+<section class="card">
+<div class="row" style="gap: 12px; flex-wrap: nowrap"><span class="av" aria-hidden="true">{{ m.ini }}</span><div><b>{{ m.n }}</b><div class="hint">{{ m.subj }} · {{ m.lang }}</div></div></div>
+<div class="row" style="gap: 6px"><span class="tag ok">Verified</span><span class="tag">{{ m.q }}</span></div>
+<p class="sub" style="font-size: 13px">{{ m.bio }}</p>
+<div class="row" style="justify-content: space-between; font-size: 12.5px"><span>Rating {{ m.r }} ({{ m.c }} sessions)</span><span>Group ₹{{ m.g }} · 1:1 ₹{{ m.i }}</span></div>
+<div class="row"><button class="btn btn-sm" onClick="{{ m.book }}">Book 1:1</button><span class="hint">{{ m.next }}</span></div>
+</section>
+</sc-for>
+<sc-if value="{{ noMentors }}"><div class="empty"><b style="color: var(--ink)">No mentors match</b><span>Try another language or subject.</span></div></sc-if>
+</div>
+<p class="demo-note">Demo mentor profiles; names and records are illustrative.</p>
+</sc-if>
+
+<sc-if value="{{ tDoubts }}">
+<div class="grid g-main">
+<section class="card" aria-labelledby="dq-h">
+<h2 id="dq-h">My doubts</h2>
+<sc-for list="{{ doubts }}" as="d" hint-placeholder-count="3"><div class="li" style="align-items: flex-start"><div style="flex: 1 1 auto"><div style="font-weight: 600; font-size: 13.5px">{{ d.q }}</div><div class="hint">{{ d.topic }} · {{ d.when }} · {{ d.sim }}</div></div><span class="tag {{ d.tone }}">{{ d.st }}</span></div></sc-for>
+</section>
+<form class="card" onSubmit="{{ submitDoubt }}" novalidate="novalidate" aria-labelledby="nd-h">
+<h2 id="nd-h">Submit a doubt</h2>
+<div class="field"><label for="dt">Topic</label><select id="dt" class="select" value="{{ dTopic }}" onChange="{{ onDTopic }}"><option>Fundamental Rights</option><option>President of India</option><option>Parliament</option><option>Inflation</option><option>Telangana Movement</option></select></div>
+<div class="field"><label for="dd">Your doubt</label><textarea id="dd" class="textarea" value="{{ dText }}" onChange="{{ onDText }}" placeholder="Ask one clear question. Mention the PYQ or page if relevant."></textarea><sc-if value="{{ dErr }}"><span class="errtxt">Write at least 15 characters.</span></sc-if></div>
+<p class="hint">AI only sorts doubts by topic so similar ones can be grouped. A human mentor answers.</p>
+<button type="submit" class="btn btn-primary">Submit doubt</button>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{ tMine }}">
+<section class="card" aria-labelledby="ms-h">
+<h2 id="ms-h">Upcoming</h2>
+<sc-for list="{{ myUp }}" as="b" hint-placeholder-count="1"><div class="li"><div style="flex: 1 1 auto"><b>{{ b.t }}</b><div class="hint">{{ b.when }} · Booking {{ b.id }} · reminder 1 h before</div></div><button class="btn btn-sm btn-danger" onClick="{{ b.cancel }}">Cancel · {{ b.refund }}</button></div></sc-for>
+<sc-if value="{{ noUp }}"><div class="empty">No upcoming sessions. Book a seat from Group sessions.</div></sc-if>
+<h2 style="margin-top: 8px">History</h2>
+<div class="li" style="align-items: flex-start"><div style="flex: 1 1 auto"><b>Economy: inflation basics</b><div class="hint">28 Nov · Group · notes and 5 follow-up questions</div></div><a class="btn btn-sm" href="Practice.dc.html">Follow-up questions</a><div class="seg" role="group" aria-label="Rate session"><sc-for list="{{ stars }}" as="s" hint-placeholder-count="5"><button class="{{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}" aria-label="{{ s.label }}">{{ s.n }}</button></sc-for></div></div>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ mentorView }}">
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>14</b><span>new doubts</span></div></div>
+<div class="card tight"><div class="kpi"><b>3</b><span>groups formed</span></div></div>
+<div class="card tight"><div class="kpi"><b>₹1,400</b><span>earned this month</span></div></div>
+<div class="card tight"><div class="kpi"><b>4.8</b><span>average rating</span></div></div>
+</div>
+<div class="grid g-main">
+<section class="card" aria-labelledby="gq-h">
+<h2 id="gq-h">Grouped doubts · Polity session, Fri 11 Dec</h2>
+<sc-for list="{{ clusters }}" as="c" hint-placeholder-count="3"><div class="li" style="align-items: flex-start"><span class="tag violet">{{ c.n }} students</span><div style="flex: 1 1 auto"><b style="font-size: 13.5px">{{ c.t }}</b><div class="hint">{{ c.ex }}</div></div><button class="btn btn-sm" onClick="{{ c.toggle }}">{{ c.label }}</button></div></sc-for>
+<p class="hint">Student learning context (accuracy on these concepts) is shown only for students who consented.</p>
+</section>
+<section class="card" aria-labelledby="av-h">
+<h2 id="av-h">Availability</h2>
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="4"><label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ s.on }}" onChange="{{ s.toggle }}">{{ s.l }}</label></sc-for>
+<div class="divider"></div>
+<h3>Onboarding status</h3>
+<div class="li"><span class="tag ok">Done</span><span style="font-size: 13px">Identity and qualification documents verified</span></div>
+<div class="li"><span class="tag amber">Pending</span><span style="font-size: 13px">Calibration test: grade 3 sample answers</span></div>
+</section>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+
+<sc-if value="{{ bookOpen }}">
+<div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="bk-h">
+<div class="modal" style="width: min(520px, 100%)">
+<div class="row" style="gap: 16px"><span class="{{ st1 }}"><b>1</b>Review</span><span class="{{ st2 }}"><b>2</b>Pay</span><span class="{{ st3 }}"><b>3</b>Confirmed</span></div>
+<sc-if value="{{ bs1 }}">
+<h2 id="bk-h">{{ bk.t }}</h2>
+<p class="sub" style="font-size: 13px">{{ bk.when }} · {{ bk.mentor }}</p>
+<div class="tbl-wrap"><table class="tbl"><tbody><tr><td>Seat</td><td class="num">₹{{ bk.price }}</td></tr><tr><td>GST (18%, demo)</td><td class="num">₹{{ bk.tax }}</td></tr><tr><td><b>Total</b></td><td class="num"><b>₹{{ bk.total }}</b></td></tr></tbody></table></div>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}">I accept the cancellation and session conduct policy</label>
+<div class="row" style="justify-content: flex-end"><button class="btn" onClick="{{ closeBook }}">Cancel</button><button class="btn btn-primary" onClick="{{ toPay }}" disabled="{{ noAgree }}">Continue to payment</button></div>
+</sc-if>
+<sc-if value="{{ bs2 }}">
+<h2 id="bk-h">Pay ₹{{ bk.total }}</h2>
+<div class="callout amber" style="font-size: 12.5px">Demo payment. No money moves; a real gateway plugs in here.</div>
+<sc-for list="{{ pays }}" as="p" hint-placeholder-count="3"><button class="{{ p.cls }}" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}"><span class="dot" style="background: {{ p.dot }}"></span>{{ p.l }}</button></sc-for>
+<div class="row" style="justify-content: flex-end"><button class="btn" onClick="{{ back }}">Back</button><button class="btn btn-primary" onClick="{{ pay }}" disabled="{{ paying }}">{{ payLabel }}</button></div>
+</sc-if>
+<sc-if value="{{ bs3 }}">
+<span class="tag ok" style="align-self: flex-start">Booked</span>
+<h2 id="bk-h">You’re in: {{ bk.t }}</h2>
+<p class="sub" style="font-size: 13px">Booking <b class="mono">TN-BK-24811</b>. Reminder 1 hour before. It’s now in your calendar and My sessions.</p>
+<div class="row" style="justify-content: flex-end"><button class="btn btn-primary" onClick="{{ doneBook }}">Done</button></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ toast }}"><div class="toast" role="status" aria-live="polite">{{ toast }}</div></sc-if>
+<dc-import name="Feedback" screen-id="SCR-STU-21" screen-name="Mentorship" context="Tab: {{ tab }} · role: {{ role }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { role:'student', tab:'sessions', subj:'all', lang:'all', booked:{ s1:false }, cancelled:false, bk:null, step:1, agree:false, payM:'upi', paying:false, dTopic:'Fundamental Rights', dText:'', dErr:false, myD:[], rate:0, open:{}, slots:[true,true,false,true], toast:'' }; }
+  flash(t){ this.setState({ toast:t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast:'' }), 2800); }
+  renderVals() {
+    const s = this.state;
+    const S = [
+      { id:'s1', kind:'Group · 6 seats', subj:'Indian Polity', t:'Polity doubt-clearing: FR, writs, statement PYQs', when:'Fri 11 Dec, 6:00 PM', mentor:'Ravi K. · appeared UPSC Mains twice', price:20, filled:4, cap:6, mine:true },
+      { id:'s2', kind:'Group · 6 seats', subj:'Economy', t:'Inflation & monetary policy: confusing concepts', when:'Sun 13 Dec, 11:00 AM', mentor:'Ananya S. · economics postgraduate', price:25, filled:6, cap:6 },
+      { id:'s3', kind:'Group · 8 seats', subj:'Telangana History', t:'1948–2014: timeline doubts', when:'Tue 15 Dec, 7:00 PM', mentor:'Srinivas R. · cleared Group II', price:15, filled:3, cap:8 }
+    ];
+    const sessions = S.map(x => { const mine = !!s.booked[x.id]; const filled = x.filled + (mine ? 1 : 0); const full = filled >= x.cap;
+      return { ...x, mine: x.mine, seats: Array.from({ length:x.cap }, (_, i) => i < filled ? '' : 'free'), seatsLabel: filled + ' of ' + x.cap + ' seats filled', full: mine, cta: mine ? 'Booked' : full ? 'Full · join waitlist' : 'Book a seat',
+        book: full ? () => this.flash('Added to the waitlist. You’ll be told if a seat opens.') : () => this.setState({ bk:x.id, step:1, agree:false }) }; });
+    const bk0 = S.find(x => x.id === s.bk) || S[0];
+    const tax = Math.round(bk0.price * 0.18 * 100) / 100;
+    const M = [
+      ['RK','Ravi K.','Indian Polity','English, Telugu','Appeared UPSC Mains ×2','Focuses on statement-based PYQs and constitutional interpretation.','4.8','42',20,300,'Next: Fri 6 PM','pol'],
+      ['AS','Ananya S.','Economy','English, Hindi','MA Economics','Explains monetary policy with current data, not just definitions.','4.7','31',25,250,'Next: Sun 11 AM','eco'],
+      ['SR','Srinivas R.','Telangana History','Telugu, English','Cleared TGPSC Group II','Telangana movement and state economy for Group exams.','4.9','58',15,200,'Next: Tue 7 PM','tg']
+    ];
+    const mentors = M.filter(m => (s.subj === 'all' || m[11] === s.subj) && (s.lang === 'all' || m[3].toLowerCase().includes(s.lang))).map(m => ({ ini:m[0], n:m[1], subj:m[2], lang:m[3], q:m[4], bio:m[5], r:m[6], c:m[7], g:m[8], i:m[9], next:m[10], book: () => this.flash('1:1 booking opens the same review → pay → confirm flow') }));
+    const baseD = [{ q:'Can a High Court issue writs for rights other than fundamental rights?', topic:'Fundamental Rights', when:'6 Dec', sim:'5 others asked similar', st:'Grouped · Fri session', tone:'violet' }, { q:'Why is Article 32 itself a fundamental right?', topic:'Fundamental Rights', when:'6 Dec', sim:'3 others asked similar', st:'Grouped · Fri session', tone:'violet' }, { q:'Difference between repo and reverse repo effect on inflation?', topic:'Inflation', when:'26 Nov', sim:'Answered on 28 Nov', st:'Answered', tone:'ok' }];
+    const doubts = s.myD.concat(baseD);
+    const CL = [['Article 32 vs 226 scope','6',' “Can HC issue writs beyond FRs?” · “Why both exist?”'],['Reasonable restrictions under 19(2)','4','“Is economic emergency a ground?”'],['Statement-based PYQ strategy','5','“How to eliminate with ‘only’ and ‘all’?”']];
+    const myUp = S.filter(x => s.booked[x.id]).map(x => ({ t:x.t, when:x.when, id:'TN-BK-24811', refund:'full refund', cancel: () => { this.setState({ booked: { ...s.booked, [x.id]: false } }); this.flash('Cancelled. ₹' + (x.price * 1.18).toFixed(2) + ' refund to your UPI in 3–5 days (demo).'); } }));
+    const st = (n) => 'step' + (s.step === n ? ' on' : '');
+    return {
+      crumbs: [{ label:'Mentorship', href:'Mentors.dc.html' }, { label: s.role === 'mentor' ? 'Mentor workspace' : 'Mentors & sessions' }],
+      role: s.role, tab: s.tab,
+      roles: [['student','Aspirant'],['mentor','Mentor']].map(([k, l]) => ({ l, on: s.role === k, cls: s.role === k ? 'on' : '', pick: () => this.setState({ role:k }) })),
+      student: s.role === 'student', mentorView: s.role === 'mentor',
+      tabs: [['sessions','Group sessions'],['find','Find mentors'],['doubts','My doubts'],['mine','My sessions']].map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => this.setState({ tab:k }) })),
+      tSessions: s.tab === 'sessions', tFind: s.tab === 'find', tDoubts: s.tab === 'doubts', tMine: s.tab === 'mine',
+      sessions, mentors, noMentors: mentors.length === 0,
+      subs: [['all','All'],['pol','Polity'],['eco','Economy'],['tg','Telangana']].map(([k, l]) => ({ l, on: s.subj === k, cls: s.subj === k ? 'on' : '', pick: () => this.setState({ subj:k }) })),
+      langs: [['all','Any'],['telugu','Telugu'],['hindi','Hindi']].map(([k, l]) => ({ l, on: s.lang === k, cls: s.lang === k ? 'on' : '', pick: () => this.setState({ lang:k }) })),
+      doubts, dTopic: s.dTopic, onDTopic: (e) => this.setState({ dTopic: e.target.value }), dText: s.dText, onDText: (e) => this.setState({ dText: e.target.value }), dErr: s.dErr,
+      submitDoubt: (e) => { e.preventDefault(); if (s.dText.trim().length < 15) { this.setState({ dErr:true }); return; } this.setState({ myD: [{ q:s.dText.trim(), topic:s.dTopic, when:'Just now', sim:'Looking for similar doubts…', st:'Submitted', tone:'primary' }].concat(s.myD), dText:'', dErr:false }); this.flash('Doubt submitted. You’ll be told when it joins a session.'); },
+      myUp, noUp: myUp.length === 0,
+      stars: [1,2,3,4,5].map(n => ({ n, on: s.rate === n, cls: s.rate >= n ? 'on' : '', label: 'Rate ' + n + ' of 5', pick: () => { this.setState({ rate:n }); this.flash('Thanks. Ratings are moderated before they appear on profiles.'); } })),
+      clusters: CL.map(([t, n, ex], i) => ({ t, n, ex, label: s.open[i] ? 'Prepared' : 'Mark prepared', toggle: () => this.setState({ open: { ...s.open, [i]: !s.open[i] } }) })),
+      slots: ['Weekdays 6–9 PM','Saturday mornings','Sunday mornings','Sunday evenings'].map((l, i) => ({ l, on: s.slots[i], toggle: () => { const n = s.slots.slice(); n[i] = !n[i]; this.setState({ slots:n }); } })),
+      bookOpen: !!s.bk, bs1: s.step === 1, bs2: s.step === 2, bs3: s.step === 3, st1: st(1), st2: st(2), st3: st(3),
+      bk: { t:bk0.t, when:bk0.when, mentor:bk0.mentor, price:bk0.price, tax, total:(bk0.price + tax).toFixed(2) },
+      agree: s.agree, noAgree: !s.agree, toggleAgree: () => this.setState({ agree: !s.agree }),
+      toPay: () => this.setState({ step:2 }), back: () => this.setState({ step:1 }), closeBook: () => this.setState({ bk:null }),
+      pays: [['upi','UPI','var(--primary)'],['card','Debit / credit card','var(--lens)'],['nb','Net banking','var(--amber)']].map(([k, l, dot]) => ({ l, dot, on: s.payM === k, cls: 'pay' + (s.payM === k ? ' on' : ''), pick: () => this.setState({ payM:k }) })),
+      paying: s.paying, payLabel: s.paying ? 'Processing…' : 'Pay (demo)',
+      pay: () => { this.setState({ paying:true }); setTimeout(() => this.setState({ paying:false, step:3, booked: { ...s.booked, [s.bk]: true }, cancelled:false }), 1000); },
+      doneBook: () => this.setState({ bk:null }),
+      toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

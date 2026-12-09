@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Cross-exam intelligence</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.ind{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}
+.ind b{font-family:var(--font-head);font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.cmp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 16px;align-items:center}
+.pair{display:flex;flex-direction:column;gap:4px}
+.pb{height:14px;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:10.5px;font-weight:700;color:#fff;min-width:28px}
+.stack{display:flex;height:28px;border-radius:8px;overflow:hidden}
+.stack span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.bi{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bi:last-child{border-bottom:0}
+@media (max-width:720px){.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="cross" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px"><h1>Cross-exam intelligence</h1><p class="sub" style="margin-top: 4px">How your preparation for one exam transfers to another, measured six separate ways.</p></div>
+<div class="row">
+<div class="field"><label for="from">From</label><select id="from" class="select" style="min-width: 200px" disabled="disabled"><option>TGPSC Group I (primary)</option></select></div>
+<svg class="ico" style="margin-top: 22px; color: var(--ink-3)" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<div class="field"><label for="to">To</label><select id="to" class="select" style="min-width: 200px" value="{{ to }}" onChange="{{ onTo }}"><sc-for list="{{ targets }}" as="t" hint-placeholder-count="4"><option value="{{ t.k }}">{{ t.name }}</option></sc-for></select></div>
+</div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Views">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for>
+</div>
+
+<sc-if value="{{ tabDiag }}">
+<section class="card" aria-labelledby="ind-h">
+<div class="card-h"><div><h2 id="ind-h">Fundamental Rights · Group I → {{ T.short }}</h2><p class="muted" style="font-size: 12.5px">Six indicators, never combined into one score</p></div><button class="btn btn-sm" onClick="{{ toggleHow }}" aria-expanded="{{ how }}">How this is calculated</button></div>
+<div class="grid g3">
+<sc-for list="{{ inds }}" as="i" hint-placeholder-count="6">
+<div class="ind">
+<div class="row" style="justify-content: space-between"><span class="eyebrow">{{ i.l }}</span><span class="tag {{ i.tone }}">{{ i.kind }}</span></div>
+<b>{{ i.v }}</b>
+<sc-if value="{{ i.has }}"><div class="{{ i.bar }}"><span style="width: {{ i.w }}"></span></div></sc-if>
+<span class="hint">{{ i.d }}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ how }}">
+<div class="well" style="font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<span><b>Content</b> (overlap, coverage, alignment) comes from the syllabus map and the PYQ database. <b>Evidence</b> (mastery, retention, difficulty readiness) comes only from questions you answered: mastery = accuracy on {{ T.short }}-pattern questions across all difficulty levels; retention = accuracy on questions answered 7+ days after studying; difficulty readiness = accuracy on questions rated at {{ T.short }}’s typical difficulty.</span>
+<span>Indicators with fewer than 20 attempts are labelled “small sample”. None predicts selection.</span>
+</div>
+</sc-if>
+<div class="callout lens" style="font-size: 13px"><span><b>Recommended next action.</b> {{ T.next }}</span></div>
+</section>
+
+<sc-if value="{{ T.hasEvidence }}">
+<div class="grid g-main">
+<section class="card" aria-labelledby="cmp-h">
+<div class="card-h"><div><h2 id="cmp-h">Estimated coverage vs actual accuracy</h2><p class="muted" style="font-size: 12.5px">By question type · {{ T.attempts }}</p></div>
+<div class="row" style="gap: 12px; font-size: 12px"><span class="row" style="gap: 6px"><span class="dot" style="background: var(--lens); border-radius: 2px"></span>Estimated coverage</span><span class="row" style="gap: 6px"><span class="dot" style="background: var(--primary); border-radius: 2px"></span>Actual accuracy</span></div></div>
+<div class="cmp" role="img" aria-label="{{ cmpDesc }}">
+<sc-for list="{{ cmp }}" as="c" hint-placeholder-count="4">
+<span style="font-size: 13px; font-weight: 600">{{ c.l }}</span>
+<div class="pair">
+<div class="pb" style="width: {{ c.ew }}; background: var(--lens)">{{ c.e }}%</div>
+<div class="pb" style="width: {{ c.aw }}; background: var(--primary)">{{ c.a }}%</div>
+</div>
+</sc-for>
+</div>
+<details><summary style="cursor: pointer; font-size: 12.5px; font-weight: 600">Show as table</summary>
+<div class="tbl-wrap" style="margin-top: 8px"><table class="tbl"><thead><tr><th>Question type</th><th>Estimated coverage</th><th>Actual accuracy</th><th>Gap</th></tr></thead><tbody><sc-for list="{{ cmp }}" as="c" hint-placeholder-count="4"><tr><td>{{ c.l }}</td><td class="num">{{ c.e }}%</td><td class="num">{{ c.a }}%</td><td class="num">{{ c.g }} pts</td></tr></sc-for></tbody></table></div>
+</details>
+</section>
+<section class="card" aria-labelledby="why-h">
+<h2 id="why-h">Why there is a difference</h2>
+<div class="col" style="gap: 10px; font-size: 13px">
+<div><span class="eyebrow">Concepts behind wrong answers</span>
+<sc-for list="{{ T.causes }}" as="c" hint-placeholder-count="3"><div class="li" style="padding: 8px 0"><span style="flex: 1 1 auto">{{ c.l }}</span><span class="tag bad">{{ c.n }} wrong</span></div></sc-for></div>
+<div><span class="eyebrow">Harder patterns</span><p style="margin-top: 4px">{{ T.patterns }}</p></div>
+<div><span class="eyebrow">Knowledge to add</span><p style="margin-top: 4px">{{ T.add }}</p></div>
+</div>
+<div class="row"><a class="btn btn-primary" href="Practice.dc.html">Targeted retest · 15 Qs</a><a class="btn" href="Revision.dc.html">Revise weak concepts</a></div>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{ T.noEvidence }}">
+<section class="card" style="align-items: flex-start">
+<span class="tag amber">No evidence yet</span>
+<h2>You have coverage for {{ T.short }}, but no {{ T.short }}-pattern attempts</h2>
+<p class="sub" style="font-size: 13px">Mastery, retention and difficulty readiness appear once you answer at least 10 questions in this exam’s pattern. We don’t estimate them from coverage.</p>
+<a class="btn btn-lens" href="Practice.dc.html">Take a 15-question {{ T.short }} challenge</a>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ tabBridge }}">
+<section class="card" aria-labelledby="br-h">
+<div class="card-h"><div><h2 id="br-h">Minimum additional preparation · Group I → {{ T.short }}</h2><p class="muted" style="font-size: 12.5px">Whole written syllabus, by concept weight</p></div><span class="tag outline">{{ T.scopeNote }}</span></div>
+<div class="stack" role="img" aria-label="{{ stackDesc }}">
+<span style="width: {{ B.aw }}; background: var(--success)">{{ B.a }}%</span>
+<span style="width: {{ B.rw }}; background: var(--amber)">{{ B.r }}%</span>
+<span style="width: {{ B.nw }}; background: var(--danger)">{{ B.n }}%</span>
+</div>
+<div class="row" style="gap: 16px; font-size: 12.5px"><span class="row" style="gap: 6px"><span class="dot" style="background: var(--success)"></span>Already studied</span><span class="row" style="gap: 6px"><span class="dot" style="background: var(--amber)"></span>Needs revision</span><span class="row" style="gap: 6px"><span class="dot" style="background: var(--danger)"></span>Not yet studied</span></div>
+<div class="grid g4">
+<div class="kpi"><b>{{ B.topics }}</b><span>additional topics</span></div>
+<div class="kpi"><b>{{ B.hours }} h</b><span>estimated extra study</span></div>
+<div class="kpi"><b>{{ B.qs }}</b><span>recommended questions</span></div>
+<div class="kpi"><b>{{ B.weeks }} wk</b><span>at {{ B.pace }} h/week alongside your plan</span></div>
+</div>
+</section>
+<div class="grid g-main">
+<section class="card" aria-labelledby="bi-h">
+<div class="card-h"><h2 id="bi-h">Fundamental Rights · concept by concept</h2><div class="seg" role="group" aria-label="Filter"><sc-for list="{{ bfil }}" as="f" hint-placeholder-count="3"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div></div>
+<div>
+<sc-for list="{{ bitems }}" as="b" hint-placeholder-count="7">
+<div class="bi"><div><div style="font-weight: 600; font-size: 13.5px">{{ b.l }}</div><div class="muted" style="font-size: 12px">{{ b.why }}</div></div><span class="tag {{ b.tone }}">{{ b.s }}</span><span class="muted num" style="font-size: 12px; min-width: 52px; text-align: right">{{ b.h }}</span></div>
+</sc-for>
+</div>
+</section>
+<section class="card" aria-labelledby="bp-h">
+<h2 id="bp-h">Bridge timetable</h2>
+<p class="hint">Fits around your primary plan; Group I tasks keep priority.</p>
+<sc-for list="{{ B.plan }}" as="w" hint-placeholder-count="4"><div class="li" style="align-items: flex-start"><span class="tag primary">{{ w.w }}</span><span style="flex: 1 1 auto; font-size: 13px">{{ w.t }}</span></div></sc-for>
+<sc-if value="{{ added }}"><div class="callout ok" style="font-size: 13px">Added to your study plan as {{ B.weeks }} weekly blocks. You can move or remove them in Study plan.</div></sc-if>
+<div class="row"><button class="btn btn-primary" onClick="{{ openAdd }}" disabled="{{ added }}">{{ addLabel }}</button><a class="btn" href="Planner.dc.html">View plan</a></div>
+</section>
+</div>
+</sc-if>
+<p class="demo-note">Illustrative demonstration data. In the live product every figure is computed from reviewed syllabus mappings, the verified PYQ set and your own attempts.</p>
+</div>
+</main>
+</div>
+<sc-if value="{{ addOpen }}">
+<div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="add-h">
+<div class="modal">
+<h2 id="add-h">Add the {{ T.short }} bridge to your plan?</h2>
+<p class="sub" style="font-size: 13px">{{ B.topics }} topics · ~{{ B.hours }} h · {{ B.qs }} questions. They go into your existing plan; nothing replaces your Group I tasks.</p>
+<div class="field"><span class="lbl">Pace</span><div class="seg" role="group" aria-label="Pace"><sc-for list="{{ paces }}" as="p" hint-placeholder-count="3"><button class="{{ p.cls }}" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.l }}</button></sc-for></div></div>
+<div class="row" style="justify-content: flex-end"><button class="btn" onClick="{{ closeAdd }}">Cancel</button><button class="btn btn-primary" onClick="{{ confirmAdd }}">Add to plan</button></div>
+</div>
+</div>
+</sc-if>
+<dc-import name="Feedback" screen-id="SCR-STU-12" screen-name="Cross-exam intelligence" context="{{ fbCtx }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { to:'upsc', tab:'diag', how:false, bf:'all', addOpen:false, added:{}, pace:'6' }; }
+  renderVals() {
+    const s = this.state;
+    const D = {
+      upsc:{ name:'UPSC CSE Prelims', short:'UPSC', ind:[90,85,80,72,76,60], hasEvidence:true, attempts:'25 UPSC-pattern attempts',
+        cmp:[['Basic concepts',100,90],['Application',80,60],['Statement MCQs',75,50],['Judicial concepts',65,40]],
+        causes:[{ l:'Reasonable restrictions under Art 19(2)', n:3 },{ l:'Art 32 vs Art 226 scope', n:2 },{ l:'Doctrine of eclipse / severability', n:2 }],
+        patterns:'Multi-statement questions where one qualifier (“only”, “all”) flips the answer; questions citing judgments rather than articles.',
+        add:'Landmark judgments (Maneka Gandhi, Kesavananda Bharati, Puttaswamy), writ jurisdiction, and the doctrines microtopic you haven’t started.',
+        next:'Finish Article 32 and Judicial doctrines, then take a 15-question UPSC statement-based retest. Your basics already transfer.',
+        bridge:{ a:58, r:14, n:28, topics:46, hours:160, qs:1150, scope:'Prelims GS I · CSAT separate' } },
+      si:{ name:'Telangana SI', short:'TG SI', ind:[96,92,92,null,76,null], hasEvidence:false,
+        next:'Coverage is high and SI questions are mostly factual recall. One short challenge will confirm it.',
+        bridge:{ a:70, r:18, n:12, topics:14, hours:22, qs:180, scope:'Written test only · physical tests separate' } },
+      g2:{ name:'TGPSC Group II', short:'Group II', ind:[95,88,82,80,76,78], hasEvidence:true, attempts:'17 Group II-pattern attempts · small sample',
+        cmp:[['Basic concepts',100,94],['Application',82,80],['Statement MCQs',78,72],['Judicial concepts',60,55]],
+        causes:[{ l:'Art 29–30 minority rights', n:1 },{ l:'Art 23–24 exceptions', n:1 },{ l:'Preventive detention timelines', n:1 }],
+        patterns:'Mostly direct and factual; little gap between coverage and accuracy.',
+        add:'Telangana-specific governance topics in Paper III are the real Group II gap, not Fundamental Rights.',
+        next:'No extra Fundamental Rights work needed for Group II. Spend bridge time on Paper III state topics.',
+        bridge:{ a:74, r:14, n:12, topics:11, hours:30, qs:240, scope:'Papers I–IV, written only' } },
+      capf:{ name:'UPSC CAPF (AC)', short:'CAPF', ind:[85,82,78,60,76,55], hasEvidence:true, attempts:'5 CAPF-pattern attempts · small sample',
+        cmp:[['Basic concepts',95,80],['Application',78,60],['Statement MCQs',70,40],['Judicial concepts',60,50]],
+        causes:[{ l:'Art 33 (armed forces)', n:1 },{ l:'Writs', n:1 }],
+        patterns:'Too few attempts to tell. Five questions is not a reliable estimate.',
+        add:'Article 33–35 provisions on armed forces are tested more in CAPF.',
+        next:'Attempt 15 more CAPF-pattern questions before reading anything into these numbers.',
+        bridge:{ a:52, r:12, n:36, topics:38, hours:120, qs:900, scope:'Paper I only · Paper II essay & physical separate' } }
+    };
+    const T = D[s.to];
+    const L = [['Syllabus overlap','Content','How much of this exam’s Fundamental Rights scope matches Group I’s'],['Study coverage','Content','Share of the overlapping concepts you’ve marked studied'],['PYQ alignment','Content','Share of mapped PYQs your studied concepts can answer'],['Demonstrated mastery','Evidence','Accuracy on this exam’s pattern'],['Retention','Evidence','Accuracy 7+ days after studying'],['Difficulty readiness','Evidence','Accuracy at this exam’s typical difficulty']];
+    const inds = L.map(([l, kind, d], i) => { const v = T.ind[i]; const has = v !== null; return { l, kind, d, has, v: has ? v + '%' : 'No data', w: has ? v + '%' : '0%', tone: kind === 'Content' ? 'lens' : 'primary', bar: 'bar thin ' + (kind === 'Content' ? 'lens' : '') }; });
+    const cmp = (T.cmp || []).map(([l, e, a]) => ({ l, e, a, g: e - a, ew: e + '%', aw: a + '%' }));
+    const bd = T.bridge;
+    const weeks = Math.ceil(bd.hours / Number(s.pace));
+    const PL = { upsc:['Article 32 + Judicial doctrines, 40 UPSC Qs','Science & Technology foundations','World geography: physical','Economy: external sector + statement practice'], si:['Reasoning & mental ability refresh','Telangana police & local governance','Indian Polity quick revision · 60 SI Qs','Mixed SI mock (100 Qs)'], g2:['Paper III: Telangana economy','Paper III: welfare schemes','Paper IV: Telangana movement deep dive','Mixed Group II mock'], capf:['Articles 33–35 + defence-related polity','Modern history: wars & treaties','Science basics','CAPF Paper I mock'] };
+    const plan = PL[s.to].map((t, i) => ({ w: 'Week ' + (i + 1), t }));
+    const BI = [
+      ['Articles 14–18 · Equality','Studied; 88% UPSC accuracy','Mastered','ok','0 h','m'],
+      ['Articles 19–22 · Freedom','Wrong on Art 19(2) restrictions 3 times','Needs revision','amber','2 h','r'],
+      ['Articles 25–30 · Religion & minorities','Studied; retention 76%','Needs revision','amber','1 h','r'],
+      ['Landmark judgments','Group I tests articles; UPSC tests judgments','Needs deeper study','amber','4 h','r'],
+      ['Article 32 · Writs','Not studied yet (in today’s plan)','Not covered','bad','2 h','n'],
+      ['Judicial doctrines','Not studied; 5 UPSC PYQs depend on it','Not covered','bad','3 h','n'],
+      ['Articles 33–35','Not studied; 1 mapped UPSC PYQ','Not covered','bad','0.5 h','n']
+    ];
+    const bf = s.bf;
+    const bitems = BI.filter(b => bf === 'all' || (bf === 'gap' && b[5] !== 'm') || (bf === 'new' && b[5] === 'n')).map(b => ({ l:b[0], why:b[1], s:b[2], tone:b[3], h:b[4] }));
+    const added = !!s.added[s.to];
+    return {
+      crumbs: [{ label:'Intelligence', href:'CrossExam.dc.html' }, { label:'Cross-exam intelligence' }],
+      to: s.to, onTo: (e) => this.setState({ to: e.target.value }),
+      targets: Object.keys(D).map(k => ({ k, name: D[k].name })),
+      tabs: [['diag','Diagnostic'],['bridge','Bridge preparation']].map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => this.setState({ tab:k }) })),
+      tabDiag: s.tab === 'diag', tabBridge: s.tab === 'bridge',
+      T: { ...T, noEvidence: !T.hasEvidence, scopeNote: bd.scope },
+      inds, how: s.how, toggleHow: () => this.setState({ how: !s.how }),
+      cmp, cmpDesc: cmp.map(c => c.l + ': coverage ' + c.e + '%, accuracy ' + c.a + '%').join('; '),
+      B: { ...bd, aw: bd.a + '%', rw: bd.r + '%', nw: bd.n + '%', weeks, plan, pace: s.pace },
+      stackDesc: 'Already studied ' + bd.a + '%, needs revision ' + bd.r + '%, not yet studied ' + bd.n + '%',
+      bfil: [['all','All'],['gap','Gaps'],['new','Not covered']].map(([k, l]) => ({ l, on: bf === k, cls: bf === k ? 'on' : '', pick: () => this.setState({ bf:k }) })),
+      bitems, added, addLabel: added ? 'Added to plan' : 'Add missing topics to my plan',
+      addOpen: s.addOpen, openAdd: () => this.setState({ addOpen:true }), closeAdd: () => this.setState({ addOpen:false }),
+      confirmAdd: () => this.setState({ addOpen:false, added: { ...s.added, [s.to]: true } }),
+      paces: [['4','4 h/week'],['6','6 h/week'],['10','10 h/week']].map(([k, l]) => ({ l, on: s.pace === k, cls: s.pace === k ? 'on' : '', pick: () => this.setState({ pace:k }) })),
+      fbCtx: 'Group I → ' + T.name + ' · ' + (s.tab === 'diag' ? 'diagnostic' : 'bridge')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Classic screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#F4F5FB;--card:#fff;--ink:#141826;--ink2:#4A5163;--ink3:#6B7385;--line:#E4E7F0;--pri:#3443C9;--pri2:#5B4FE0;--shadow:0 1px 2px rgba(20,24,38,.05),0 8px 24px rgba(20,24,38,.06);--shadow2:0 2px 4px rgba(20,24,38,.06),0 16px 40px rgba(52,67,201,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0D1018;--card:#161A25;--ink:#ECEEF5;--ink2:#B6BCCB;--ink3:#8D95A7;--line:#262C3A;--pri:#8C99FF;--pri2:#A78BFA;--shadow:0 1px 2px rgba(0,0,0,.3);--shadow2:0 16px 40px rgba(0,0,0,.45)}}
+:root[data-theme=dark]{--bg:#0D1018;--card:#161A25;--ink:#ECEEF5;--ink2:#B6BCCB;--ink3:#8D95A7;--line:#262C3A;--pri:#8C99FF;--pri2:#A78BFA;--shadow:0 1px 2px rgba(0,0,0,.3);--shadow2:0 16px 40px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;margin:0;letter-spacing:-.02em}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 400px at 85% -10%,#7C6CF6 0,transparent 60%),radial-gradient(700px 380px at 0% 120%,#0FA3A3 0,transparent 55%),linear-gradient(135deg,#1E2A8A,#3443C9 55%,#4B3FC4)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:center;gap:12px;padding:22px 0;position:relative;z-index:1}
+.logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.16);display:grid;place-items:center;font:800 20px Manrope;border:1px solid rgba(255,255,255,.25)}
+.brand b{display:block;font:800 18px Manrope}.brand span{font-size:12px;opacity:.75}
+.sp{flex:1}
+.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px Inter;cursor:pointer}
+.ghost:hover{background:rgba(255,255,255,.22)}
+.hero-in{position:relative;z-index:1;padding:36px 0 96px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:46px;line-height:1.08;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#FFE08A,#9FF0E0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17px;opacity:.85;margin:16px 0 26px;max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 20px;font:700 15px Inter;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-w{background:#fff;color:#24309A;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn-o{border:1px solid rgba(255,255,255,.4);color:#fff}.btn-o:hover{background:rgba(255,255,255,.1)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:18px;backdrop-filter:blur(6px)}
+.stat b{font:800 30px Manrope;display:block}.stat span{font-size:13px;opacity:.8}
+.bar{position:relative;z-index:2;margin-top:-34px}
+.search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 8px 8px 20px;box-shadow:var(--shadow2)}
+.search svg{flex:none;color:var(--ink3)}
+.search input{flex:1;border:0;background:transparent;outline:0;font:500 16px Inter;color:var(--ink);padding:12px 0;min-width:0}
+.kbd{font:600 12px Inter;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 15px;font:600 13px Inter;cursor:pointer;transition:.15s}
+.tab:hover{border-color:var(--pri);color:var(--pri)}
+.tab[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+section.grp{margin:34px 0}
+.gh{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.gh h2{font-size:21px}.gh span{color:var(--ink3);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.card .main{position:absolute;inset:0;border-radius:18px}
+.card:focus-within{outline:2px solid var(--pri);outline-offset:2px}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.card h3{font-size:16.5px}
+.card p{margin:0;color:var(--ink2);font-size:13.5px;flex:1}
+.foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:relative;z-index:1}
+.open{font:700 13px Inter;color:var(--c);margin-right:auto;pointer-events:none}
+.dev{font:600 12px Inter;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink2);background:var(--card)}
+.dev:hover{border-color:var(--c);color:var(--c)}
+.feat{grid-column:span 2;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,var(--card)),var(--card) 70%)}
+.empty{display:none;text-align:center;color:var(--ink3);padding:60px 0}
+footer{color:var(--ink3);font-size:13px;text-align:center;padding:40px 0 60px}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr;padding:20px 0 84px}.hero h1{font-size:34px}.feat{grid-column:auto}}
+@media (max-width:520px){.wrap{padding:0 16px}.kbd{display:none}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">T</div>
+      <div class="brand"><b>TestNova</b><span>Study once. Prepare for many.</span></div>
+      <div class="sp"></div>
+      <button class="ghost" id="theme" type="button">Dark mode</button>
+    </div>
+    <div class="hero-in">
+      <div>
+        <h1>Your whole exam prep,<br><em>one tap away.</em></h1>
+        <p>Every TestNova screen in one place: plan your day, study topics, take tests, revise mistakes and track progress across UPSC, TGPSC and more.</p>
+        <div class="cta">
+          <a class="btn btn-w" href="index.html">← Back to the new app</a> <a class="btn btn-o" href="Main.dc.html">Open classic dashboard</a>
+          <a class="btn btn-o" href="Practice.dc.html">Start a practice test</a>
+          <a class="btn btn-o" href="Onboarding.dc.html">New here? Sign up</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>257</b><span>days to TGPSC Group I Prelims</span></div>
+        <div class="stat"><b>5</b><span>exams tracked together</span></div>
+        <div class="stat"><b>24</b><span>open mistakes to fix</span></div>
+        <div class="stat"><b>73%</b><span>average accuracy this week</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search screens: tests, revision, calendar, mentors…" aria-label="Search screens" autocomplete="off">
+      <span class="kbd">/</span>
+    </label>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter by section"></div>
+  <div id="groups"></div>
+  <div class="empty" id="empty">No screens match your search.</div>
+</main>
+<footer>TestNova UI prototype · demonstration data only · every page has an “All screens” button to come back here</footer>
+
+<script>
+const G = [
+  { id:'start', t:'Get started', d:'First visit and account setup', c:'#3443C9', items:[
+    ['Landing.dc.html','🚀','Welcome page','What TestNova is, plans and pricing.',1],
+    ['Onboarding.dc.html','👋','Sign up & onboarding','Create an account, verify OTP and set up your exams in 8 steps.'],
+    ['Settings.dc.html','⚙️','Profile & settings','Account, exams, subscription, payments and preferences.'] ]},
+  { id:'today', t:'My day', d:'What to do today', c:'#0B6F6B', items:[
+    ['Main.dc.html','🏠','Dashboard','Today’s plan, next best action, countdowns and weekly progress.',1,[['Phone','PhoneOverview.dc.html'],['Laptop','LaptopOverview.dc.html']]],
+    ['Planner.dc.html','🗓️','Study plan','Weekly and monthly blocks that fit your study hours.',0,[['Laptop','LaptopPlanner.dc.html']]],
+    ['Calendar.dc.html','📅','Exam calendar','Exam dates, deadlines and revision events.'],
+    ['Assistant.dc.html','🤖','AI assistant','Ask doubts and write a daily reflection.'],
+    ['Mobile.dc.html','📱','Mobile app','The phone app’s “Today” screen.'] ]},
+  { id:'learn', t:'Learn', d:'Syllabus and study material', c:'#6A3FB5', items:[
+    ['Syllabus.dc.html','🧭','Unified syllabus','One syllabus tree shared across all your exams.'],
+    ['Tracker.dc.html','📈','Syllabus tracker','Coverage and mastery by subject and exam.'],
+    ['Topic.dc.html','📘','Topic workspace','Fundamental Rights: microtopics, notes and PYQs.',0,[['Phone','PhoneTopic.dc.html'],['Laptop','LaptopTopic.dc.html']]],
+    ['CurrentAffairs.dc.html','📰','Current affairs','Daily news linked to syllabus topics.'],
+    ['Resources.dc.html','📚','Resources & offline','Books, notes, downloads and scanning.'] ]},
+  { id:'practice', t:'Practice', d:'Tests and answer writing', c:'#B0322A', items:[
+    ['Practice.dc.html','📝','Create a test','Build a custom test, take it and see results.',1,[['Phone','PhonePractice.dc.html'],['Laptop','LaptopPractice.dc.html']]],
+    ['PYQBank.dc.html','🗂️','PYQ bank & mocks','Previous-year questions, trends and full mocks.'],
+    ['Mains.dc.html','✍️','Mains answer writing','Write answers and get rubric-based feedback.'],
+    ['Ethics.dc.html','⚖️','Ethics case simulator','Work through case studies step by step.'] ]},
+  { id:'revise', t:'Revise & improve', d:'Fix weak spots', c:'#8F5500', items:[
+    ['Revision.dc.html','🔁','Daily revision','Spaced revision of topics you studied.',0,[['Phone','PhoneRevision.dc.html']]],
+    ['WrongBook.dc.html','❌','Wrong answer book','Every mistake, its cause and when to retry it.',0,[['Phone','PhoneWrongBook.dc.html']]],
+    ['CrossExam.dc.html','🔀','Cross-exam intelligence','How your prep transfers to other exams.'],
+    ['Analytics.dc.html','📊','Performance report','Accuracy, time and weekly reports.'] ]},
+  { id:'explore', t:'Explore & connect', d:'Exams, people and community', c:'#1B7347', items:[
+    ['ExamHub.dc.html','🏛️','Exam explorer','Patterns, eligibility and dates for each exam.'],
+    ['Opportunities.dc.html','🎯','Exam opportunities','Upcoming notifications that fit your profile.'],
+    ['Mentors.dc.html','🧑‍🏫','Mentorship','Book 1:1 or group sessions with mentors.'],
+    ['Community.dc.html','💬','Study circles','Study with peers preparing for the same exams.'] ]},
+  { id:'portals', t:'Other portals', d:'For teams and partners', c:'#24309A', items:[
+    ['Admin.dc.html','🛡️','Admin console','Feedback inbox and content review.'],
+    ['Institution.dc.html','🏫','For institutes','Seats, batches and assigned tests.'],
+    ['Creator.dc.html','🎨','Creator studio','Create and publish question sets.'] ]},
+  { id:'docs', t:'Design & docs', d:'For the product team', c:'#5B6474', items:[
+    ['System.dc.html','🧩','Design system','Colours, type and shared components.'],
+    ['Inventory.dc.html','📋','Audit & inventory','Every screen and requirement, with status.'],
+    ['Shell.dc.html','📑','Navigation sidebar','The shared side menu component.'],
+    ['Topbar.dc.html','🔎','Top bar','Search, notifications and theme switch.'],
+    ['Feedback.dc.html','💡','Feedback widget','The global “Feedback” button and form.'] ]}
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tab = 'all', q = '';
+function render(){
+  const tabs = [['all','All screens'], ...G.map(g => [g.id, g.t])];
+  document.getElementById('tabs').innerHTML = tabs.map(([k,l]) => `<button class="tab" type="button" data-k="${k}" aria-pressed="${tab===k}">${esc(l)}</button>`).join('');
+  let shown = 0;
+  document.getElementById('groups').innerHTML = G.filter(g => tab==='all' || g.id===tab).map(g => {
+    const its = g.items.filter(([h,i,t,d]) => !q || (t+' '+d+' '+g.t+' '+h).toLowerCase().includes(q));
+    shown += its.length; if (!its.length) return '';
+    return `<section class="grp"><div class="gh"><h2>${esc(g.t)}</h2><span>${esc(g.d)}</span></div><div class="grid">${its.map(([h,i,t,d,f,dev]) =>
+      `<div class="card${f && !q ? ' feat':''}" style="--c:${g.c}"><a class="main" href="${h}" aria-label="Open ${esc(t)}"></a><div class="ic">${i}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="foot"><span class="open">Open →</span>${(dev||[]).map(([l,u]) => `<a class="dev" href="${u}">${l} view</a>`).join('')}</div></div>`).join('')}</div></section>`;
+  }).join('');
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+}
+document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { tab = b.dataset.k; render(); } });
+const qi = document.getElementById('q');
+qi.addEventListener('input', () => { q = qi.value.trim().toLowerCase(); render(); });
+document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== qi) { e.preventDefault(); qi.focus(); } });
+const root = document.documentElement, tb = document.getElementById('theme');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const syncTheme = () => tb.textContent = isDark() ? 'Light mode' : 'Dark mode';
+try { const t = localStorage.getItem('tn-home-theme'); if (t) root.dataset.theme = t; } catch(e) {}
+tb.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('tn-home-theme', root.dataset.theme); } catch(e) {} syncTheme(); });
+syncTheme(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Mains answer writing</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.rb{display:grid;grid-template-columns:170px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13px;padding:6px 0}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cmp div.p{background:var(--surface-2);border-radius:8px;padding:12px;font-size:13.5px;line-height:1.6;white-space:pre-line}
+#mapq .btn{justify-content:flex-start;width:100%}.btn.ok{border-color:var(--success);background:var(--success-soft)}.btn.bad{border-color:var(--danger);background:var(--danger-soft)}
+mark{background:var(--success-soft);color:inherit;border-radius:3px;padding:0 2px}
+@media (max-width:720px){.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="mains" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Mains answer writing</h1><p class="sub" style="margin-top: 4px">Write, get feedback, and improve your own answer. Human mentors evaluate; AI feedback is an estimate.</p></div><a class="btn" href="Ethics.dc.html">Ethics case studies</a></div>
+<div class="tabs" role="tablist" aria-label="Sections"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+
+<sc-if value="{{ tW }}">
+<div class="grid g-main">
+<section class="card" aria-labelledby="wq">
+<div class="row" style="gap: 6px"><span class="tag primary">GS II · 15 marks · 250 words</span><span class="tag">Fundamental Rights · Art 32</span></div>
+<h2 id="wq" style="font-family: var(--font-ui); font-size: 16px; font-weight: 600; line-height: 1.5">“Article 32 is the heart and soul of the Constitution, yet the Supreme Court increasingly asks petitioners to approach High Courts first.” Critically examine.</h2>
+<details class="well"><summary style="cursor: pointer; font-weight: 600; font-size: 13px">Decode the question</summary><div style="font-size: 13px; margin-top: 8px; display: flex; flex-direction: column; gap: 4px"><span><b>Directive:</b> “Critically examine” = weigh both sides and reach a reasoned judgement, not just describe.</span><span><b>Demand 1:</b> why Article 32 is central (remedy as a right).</span><span><b>Demand 2:</b> why the Court redirects to Article 226 (docket, wider HC jurisdiction).</span><span><b>Demand 3:</b> your balanced conclusion on access to justice.</span></div></details>
+<div class="seg" role="group" aria-label="Input"><sc-for list="{{ inputs }}" as="i" hint-placeholder-count="2"><button class="{{ i.cls }}" aria-pressed="{{ i.on }}" onClick="{{ i.pick }}">{{ i.l }}</button></sc-for></div>
+<sc-if value="{{ typed }}">
+<label for="ans" class="sr-only">Your answer</label>
+<textarea id="ans" class="textarea" style="min-height: 260px; font-size: 14px; line-height: 1.6" value="{{ ans }}" onChange="{{ onAns }}"></textarea>
+<div class="row"><span class="{{ wcCls }}">{{ wc }} / 250 words</span><span class="spacer"></span><button class="btn btn-sm btn-ghost" onClick="{{ mic }}" aria-label="Dictate with microphone">{{ micL }}</button></div>
+</sc-if>
+<sc-if value="{{ upload }}">
+<label class="btn" style="align-self: flex-start">Choose page photos<input type="file" accept="image/*,.pdf" class="sr-only" multiple="multiple" onChange="{{ onFile }}"></label>
+<span class="hint">{{ fileL }}</span>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ consent }}" onChange="{{ toggleConsent }}">I consent to OCR processing of these pages. They are stored privately and deleted after 90 days.</label>
+</sc-if>
+<div class="field"><span class="lbl">Evaluation</span>
+<div class="grid g2" style="gap: 8px">
+<label class="well check" style="align-items: flex-start"><input type="radio" name="ev" checked="{{ evAi }}" onChange="{{ pickAi }}"><span><b>AI feedback · instant · free</b><br><span class="hint">An estimate against a rubric. Valid arguments outside the model answer are flagged, not penalised.</span></span></label>
+<label class="well check" style="align-items: flex-start"><input type="radio" name="ev" checked="{{ evHu }}" onChange="{{ pickHu }}"><span><b>Mentor evaluation · ₹60 · 48 h</b><br><span class="hint">By a mentor who has written Mains. Scores are calibrated against senior reviewers.</span></span></label>
+</div></div>
+<div class="row"><button class="btn btn-primary" onClick="{{ evaluate }}" disabled="{{ cantEval }}">{{ evalL }}</button><sc-if value="{{ evalErr }}"><span class="errtxt">{{ evalErr }}</span></sc-if></div>
+</section>
+<section class="card" aria-labelledby="fb-h">
+<h2 id="fb-h">Feedback</h2>
+<sc-if value="{{ hasAi }}">
+<div class="row" style="gap: 6px"><span class="tag violet">AI estimate</span><span class="tag ok">Originality check: no matches</span></div>
+<div class="kpi"><b>7–9 / 15</b><span>estimated range, not a UPSC score</span></div>
+<sc-for list="{{ rubric }}" as="r" hint-placeholder-count="6"><div class="rb"><span>{{ r.l }}</span><div class="bar thin"><span style="width: {{ r.w }}"></span></div><span class="num" style="text-align: right">{{ r.v }}</span></div></sc-for>
+<div class="well" style="font-size: 13px"><b>Biggest gain available:</b> you describe Article 32 well but never weigh the Court’s reasons. Add one paragraph on docket pressure and Article 226’s wider scope, then judge.</div>
+<p class="hint">Disagree with this feedback? Send it to a mentor; you won’t be charged twice for the same answer.</p>
+<button class="btn btn-sm" onClick="{{ goRewrite }}">See my answer rewritten</button>
+</sc-if>
+<sc-if value="{{ hasHu }}"><div class="callout ok" style="font-size: 13px">Sent to the mentor queue. Expected by Thu 10 Dec, 8 PM. You’ll get rubric marks, margin comments and a voice note.</div></sc-if>
+<sc-if value="{{ noFb }}"><div class="empty">Write or upload an answer, then choose how it should be evaluated.</div></sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ tR }}">
+<section class="card"><div class="card-h"><h2>Rewrite my answer</h2><span class="tag violet">AI · your ideas kept</span></div>
+<p class="hint">Your points stay; structure and directive coverage are fixed. Highlighted text is new.</p>
+<div class="cmp"><div><span class="eyebrow">Your answer</span><div class="p">{{ orig }}</div></div><div><span class="eyebrow">Improved version</span><div class="p">Article 32 makes the remedy itself a fundamental right, which is why Dr Ambedkar called it the Constitution’s heart and soul.
+
+Its importance: direct access to the Supreme Court; writs including habeas corpus; protection against State excess.
+
+<mark>Why the Court redirects petitioners: a heavy docket; Article 226 is wider, covering legal rights “for any other purpose”; High Courts are closer to the facts.</mark>
+
+<mark>Assessment: redirection is justified for routine matters, but it must not become a filter that delays urgent liberty claims.</mark>
+
+Way forward: clear criteria for direct listing, faster High Court benches<mark>, and tracking of redirected cases.</mark></div></div></div>
+<div class="row"><button class="btn" onClick="{{ accept }}">{{ acceptL }}</button><span class="hint">Model note: trained with consented, anonymised high-scoring copies; see Topper copies.</span></div></section>
+</sc-if>
+
+<sc-if value="{{ tH }}">
+<section class="card"><h2>Handwriting &amp; presentation</h2><span class="tag outline" style="align-self: flex-start">From your uploaded page · OCR</span>
+<sc-for list="{{ hw }}" as="h" hint-placeholder-count="5"><div class="rb"><span>{{ h.l }}</span><div class="bar thin amber"><span style="width: {{ h.w }}"></span></div><span class="num" style="text-align: right">{{ h.v }}</span></div></sc-for>
+<p class="sub" style="font-size: 13px">Margins are consistent; underline only 1–2 key phrases per answer; your flowchart arrows were hard to follow. Try the flowchart templates in Maps &amp; diagrams.</p></section>
+</sc-if>
+
+<sc-if value="{{ tT }}">
+<section class="card"><h2>Topper copy library</h2><p class="hint">Uploaded by verified rank-holders with written consent. View-only; no downloads to protect copyright.</p>
+<sc-for list="{{ copies }}" as="c" hint-placeholder-count="3"><div class="li"><span style="flex: 1 1 auto"><b style="font-size: 13.5px">{{ c.t }}</b><br><span class="hint">{{ c.d }}</span></span><span class="tag ok">Consent verified</span><button class="btn btn-sm" onClick="{{ c.open }}">{{ c.l }}</button></div></sc-for>
+<a class="btn btn-sm" href="Mentors.dc.html" style="align-self: flex-start">Contribute your copy (verified rankers)</a></section>
+</sc-if>
+
+<sc-if value="{{ tO }}">
+<section class="card"><div class="card-h"><h2>Optional subject hub</h2><select class="select" style="width: 220px" value="{{ opt }}" onChange="{{ onOpt }}" aria-label="Optional subject"><option>Anthropology</option><option>PSIR</option><option>Sociology</option><option>Geography</option><option>History</option></select></div>
+<div class="grid g3"><div class="well"><span class="eyebrow">PYQs mapped</span><div style="font-weight: 700">{{ optD.pyq }}</div></div><div class="well"><span class="eyebrow">Mentors for this optional</span><div style="font-weight: 700">{{ optD.m }}</div></div><div class="well"><span class="eyebrow">Your paper strategy</span><div style="font-weight: 700">{{ optD.done }} of 12 units</div></div></div>
+<p class="sub" style="font-size: 13px">Most aspirants combine several books and coaching notes for an optional, so TestNova tracks units and PYQs, not a fixed booklist.</p>
+<a class="btn btn-sm" href="Mentors.dc.html" style="align-self: flex-start">Match me with a mentor</a></section>
+</sc-if>
+
+<sc-if value="{{ tD }}">
+<div class="grid g2">
+<section class="card" id="mapq"><h2>Map practice</h2><p style="font-size: 14px; font-weight: 600">Which river flows through the rift valley between the Vindhya and Satpura ranges?</p>
+<sc-for list="{{ mapOpts }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}">{{ o.t }}</button></sc-for>
+<sc-if value="{{ mapDone }}"><p class="hint">Narmada: it flows west through a rift valley into the Arabian Sea.</p></sc-if></section>
+<section class="card"><h2>Diagram templates</h2><sc-for list="{{ tpls }}" as="t" hint-placeholder-count="4"><div class="li"><span style="flex: 1 1 auto; font-size: 13px">{{ t }}</span><button class="btn btn-sm">Use</button></div></sc-for></section>
+</div>
+</sc-if>
+<p class="demo-note">Not included by your NOVA 7 markup: the answer-writing practice ladder (red).</p>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-30" screen-name="Mains answer writing" context="Q: GS II Art 32 · tab {{ tab }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab:'w', input:'type', ans:'Article 32 gives the right to move the Supreme Court for enforcement of fundamental rights. Dr Ambedkar called it the heart and soul of the Constitution. It allows writs like habeas corpus, mandamus, prohibition, certiorari and quo warranto. It protects citizens against the State. The Court should hear such petitions directly. The way forward is to strengthen the Supreme Court so it can hear more cases.', file:'', consent:false, ev:'ai', res:null, evalErr:'', listen:false, accepted:false, opt:'Anthropology', mp:null, opened:{} }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const wc = s.ans.trim() ? s.ans.trim().split(/\s+/).length : 0;
+    const R = [['Demand coverage',45,'2/5'],['Structure',70,'2.5/3'],['Content & accuracy',75,'2/3'],['Examples & cases',40,'0.5/1.5'],['Conclusion',50,'1/1.5'],['Presentation',80,'1/1']];
+    const OPT = { Anthropology:['312','4','5'], PSIR:['286','3','2'], Sociology:['240','2','0'], Geography:['330','3','0'], History:['298','2','0'] };
+    const o = OPT[s.opt];
+    const canEval = s.input === 'type' ? wc >= 40 : (!!s.file && s.consent);
+    return {
+      crumbs: [{ label:'Preparation', href:'Syllabus.dc.html' }, { label:'Mains answer writing' }], tab: s.tab,
+      tabs: [['w','Write & evaluate'],['r','Rewrite my answer'],['h','Handwriting'],['t','Topper copies'],['o','Optional subject'],['d','Maps & diagrams']].map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => set({ tab:k }) })),
+      tW: s.tab === 'w', tR: s.tab === 'r', tH: s.tab === 'h', tT: s.tab === 't', tO: s.tab === 'o', tD: s.tab === 'd',
+      inputs: [['type','Type'],['upload','Upload handwritten']].map(([k, l]) => ({ l, on: s.input === k, cls: s.input === k ? 'on' : '', pick: () => set({ input:k }) })),
+      typed: s.input === 'type', upload: s.input === 'upload', ans: s.ans, onAns: (e) => set({ ans: e.target.value }), wc, wcCls: wc > 280 ? 'errtxt' : 'hint',
+      micL: s.listen ? 'Listening… tap to stop' : 'Dictate', mic: () => { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { set({ evalErr:'Voice input isn’t available in this browser.' }); return; } set({ listen: !s.listen }); },
+      onFile: (e) => set({ file: e.target.files && e.target.files.length ? e.target.files.length + ' page(s) selected' : '' }), fileL: s.file || 'JPG, PNG or PDF, one page per photo', consent: s.consent, toggleConsent: () => set({ consent: !s.consent }),
+      evAi: s.ev === 'ai', evHu: s.ev === 'hu', pickAi: () => set({ ev:'ai' }), pickHu: () => set({ ev:'hu' }),
+      cantEval: !canEval, evalL: s.ev === 'ai' ? 'Get AI feedback' : 'Send to mentor', evalErr: s.evalErr,
+      evaluate: () => set({ res: s.ev, evalErr:'' }),
+      hasAi: s.res === 'ai', hasHu: s.res === 'hu', noFb: !s.res,
+      rubric: R.map(([l, w, v]) => ({ l, w: Math.round(v.split('/')[0] / v.split('/')[1] * 100) + '%', v })), goRewrite: () => set({ tab:'r' }),
+      orig: s.ans, acceptL: s.accepted ? 'Saved to my notes' : 'Save improved version to notes', accept: () => set({ accepted:true }),
+      hw: [['Legibility','78%','Good'],['Margins & spacing','85%','Good'],['Underlining','45%','Overused'],['Diagram clarity','40%','Unclear'],['Paragraphing','70%','Fair']].map(([l, w, v]) => ({ l, w, v })),
+      copies: [['GS II 2023 · full copy','Rank holder (verified) · annotated by mentor','c1'],['Essay 2022 · two essays','Rank holder (verified)','c2'],['Ethics 2023 · case studies','Rank holder (verified)','c3']].map(([t, d, id]) => ({ t, d, l: s.opened[id] ? 'Opened (view-only)' : 'Open', open: () => set({ opened: { ...s.opened, [id]: 1 } }) })),
+      opt: s.opt, onOpt: (e) => set({ opt: e.target.value }), optD: { pyq:o[0], m:o[1], done:o[2] },
+      mapOpts: ['Tapti','Narmada','Godavari','Mahanadi'].map((t, i) => ({ t, cls: 'opt' + (s.mp !== null && i === 1 ? ' ok' : s.mp === i ? ' bad' : ''), pick: () => { if (s.mp === null) set({ mp:i }); } })).map(x => ({ ...x, cls: x.cls.replace('opt', 'btn') + ' ' })), mapDone: s.mp !== null,
+      tpls: ['Cause → effect → solution chain','Hub-and-spoke (stakeholders)','Timeline (constitutional amendments)','Two-column comparison']
+    };
+  }
+}
+</script>
+</body>
+</html>

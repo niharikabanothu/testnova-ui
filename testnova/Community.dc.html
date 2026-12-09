@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Study circles</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.lb{display:grid;grid-template-columns:40px minmax(0,1fr) 80px;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:13.5px}
+.lb.me{background:var(--primary-soft);border-radius:8px}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);cursor:pointer;width:100%;text-align:left;font-size:13.5px}
+.opt.ok{border-color:var(--success);background:var(--success-soft)}.opt.bad{border-color:var(--danger);background:var(--danger-soft)}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="community" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Study circles</h1><p class="sub" style="margin-top: 4px">Small moderated groups for daily challenges and answer review. Rankings are optional, and you can stay anonymous.</p></div></div>
+<div class="grid g-main">
+<div class="col" style="gap: 16px; min-width: 0">
+<section class="card" aria-labelledby="dc-h">
+<div class="card-h"><h2 id="dc-h">Daily challenge · PYQ of the day</h2><span class="tag">412 aspirants answered</span></div>
+<p style="font-size: 14px; font-weight: 600">Which Article bars the State from conferring titles, except military and academic distinctions?</p>
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}"><b class="mono">{{ o.k }}</b>{{ o.t }}</button></sc-for>
+<sc-if value="{{ done }}"><div class="row"><span class="hint">{{ doneMsg }} 71% of aspirants chose Article 18.</span><span class="spacer"></span><button class="btn btn-sm" onClick="{{ share }}">{{ shareL }}</button><button class="btn btn-sm" onClick="{{ challenge }}">{{ chalL }}</button></div></sc-if>
+</section>
+<section class="card" aria-labelledby="gr-h">
+<div class="card-h"><h2 id="gr-h">Circles</h2><div class="seg" role="group" aria-label="Filter"><sc-for list="{{ gf }}" as="f" hint-placeholder-count="3"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div></div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4"><div class="li"><div style="flex: 1 1 auto"><b style="font-size: 13.5px">{{ g.n }}</b><div class="hint">{{ g.d }}</div></div><span class="tag {{ g.tone }}">{{ g.kind }}</span><button class="btn btn-sm {{ g.btn }}" onClick="{{ g.toggle }}">{{ g.cta }}</button></div></sc-for>
+</section>
+<section class="card" aria-labelledby="pr-h">
+<div class="card-h"><h2 id="pr-h">Peer review queue</h2><span class="hint">Review 2, get 1 reviewed</span></div>
+<sc-for list="{{ reviews }}" as="r" hint-placeholder-count="2"><div class="li" style="align-items: flex-start"><div style="flex: 1 1 auto"><b style="font-size: 13.5px">{{ r.q }}</b><div class="hint">{{ r.by }} · {{ r.w }} words</div></div><button class="btn btn-sm" onClick="{{ r.go }}">{{ r.l }}</button></div></sc-for>
+<p class="hint">Reviews use the same rubric as mentors. Personal remarks are blocked; reports go to moderators within 24 h.</p>
+</section>
+</div>
+<aside class="col" style="gap: 16px; min-width: 0">
+<section class="card" aria-labelledby="lb-h">
+<div class="card-h"><h2 id="lb-h">Leaderboard</h2><div class="seg" role="group" aria-label="Scope"><sc-for list="{{ scopes }}" as="f" hint-placeholder-count="2"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div></div>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ showLb }}" onChange="{{ toggleLb }}">Show leaderboards to me</label>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ anon }}" onChange="{{ toggleAnon }}">Appear anonymously</label>
+<sc-if value="{{ showLb }}">
+<div><sc-for list="{{ lb }}" as="r" hint-placeholder-count="6"><div class="{{ r.cls }}"><b class="num">#{{ r.r }}</b><span>{{ r.n }}</span><span class="num" style="text-align: right">{{ r.p }}</span></div></sc-for></div>
+<p class="hint">Points come from challenge accuracy and reviews given, not hours online.</p>
+</sc-if>
+<sc-if value="{{ hideLb }}"><div class="empty">Leaderboards hidden. Your circles still work.</div></sc-if>
+</section>
+<section class="card tight"><h3>Consistency</h3><p class="sub" style="font-size: 13px">58 of the last 70 days studied. Rest days don’t break anything here, and nothing resets.</p></section>
+<section class="card tight"><h3>Weekly circle check-in</h3><p class="sub" style="font-size: 13px">Sunday 8 PM · share one goal for the week; members who’ve been inactive for 5 days get a gentle nudge from the circle bot, never a public call-out.</p></section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<sc-if value="{{ toast }}"><div class="toast" role="status">{{ toast }}</div></sc-if>
+<dc-import name="Feedback" screen-id="SCR-STU-32" screen-name="Study circles" context="Community · {{ scope }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pick:null, gf:'all', joined:{ g1:1 }, scope:'region', showLb:true, anon:true, shared:false, chal:false, rev:{}, toast:'' }; }
+  flash(t){ this.setState({ toast:t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast:'' }), 2600); }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const O = ['Article 16','Article 17','Article 18','Article 19'];
+    const G = [['g1','Group I Prelims · Polity circle','24 members · Telugu & English · daily 20 Qs','Exam','primary'],['g2','Hyderabad aspirants','180 members · weekend library meet-ups (opt-in)','Regional','lens'],['g3','Warangal aspirants','64 members','Regional','lens'],['g4','UPSC GS II answer-writing circle','12 members · 3 answers a week, peer-reviewed','Answer writing','violet'],['g5','Working professionals · evenings','40 members · 9–11 PM sessions','Journey','']];
+    const groups = G.filter(g => s.gf === 'all' || (s.gf === 'mine' ? s.joined[g[0]] : g[3] === 'Regional')).map(([k, n, d, kind, tone]) => ({ n, d, kind, tone, cta: s.joined[k] ? 'Leave' : 'Join', btn: s.joined[k] ? '' : 'btn-primary', toggle: () => { set({ joined: { ...s.joined, [k]: s.joined[k] ? 0 : 1 } }); this.flash(s.joined[k] ? 'Left ' + n : 'Joined ' + n); } }));
+    const me = s.anon ? 'You (shown as “Aspirant #4821”)' : 'You (Nikki B.)';
+    const LB = { region:[['Aspirant #1190',412],['R. Varma',398],['Aspirant #2207',377],[me,352],['S. Reddy',341],['Aspirant #0973',330]], circle:[['Aspirant #1190',140],[me,132],['K. Naik',118],['Aspirant #3310',97]] };
+    return {
+      crumbs: [{ label:'Community', href:'Community.dc.html' }, { label:'Study circles' }], scope: s.scope,
+      opts: O.map((t, i) => ({ k:'ABCD'[i], t, cls: 'opt' + (s.pick !== null && i === 2 ? ' ok' : s.pick === i ? ' bad' : ''), pick: () => { if (s.pick === null) set({ pick:i }); } })),
+      done: s.pick !== null, doneMsg: s.pick === 2 ? 'Correct.' : 'It’s Article 18.',
+      shareL: s.shared ? 'Card copied' : 'Share result card', share: () => set({ shared:true }), chalL: s.chal ? 'Link copied' : 'Challenge a friend', challenge: () => set({ chal:true }),
+      gf: [['all','All'],['mine','Joined'],['reg','Regional']].map(([k, l]) => ({ l, on: s.gf === k, cls: s.gf === k ? 'on' : '', pick: () => set({ gf:k }) })), groups,
+      reviews: [['r1','GS II: Article 32 and the High Courts','Aspirant #2207',238],['r2','GS III: Wetlands as flood buffers','Aspirant #0973',190]].map(([k, q, by, w]) => ({ q, by, w, l: s.rev[k] ? 'Reviewed' : 'Review', go: () => { set({ rev: { ...s.rev, [k]:1 } }); this.flash('Thanks. Your rubric review was sent anonymously.'); } })),
+      scopes: [['region','Hyderabad'],['circle','My circle']].map(([k, l]) => ({ l, on: s.scope === k, cls: s.scope === k ? 'on' : '', pick: () => set({ scope:k }) })),
+      showLb: s.showLb, hideLb: !s.showLb, toggleLb: () => set({ showLb: !s.showLb }), anon: s.anon, toggleAnon: () => set({ anon: !s.anon }),
+      lb: LB[s.scope].map(([n, p], i) => ({ r:i + 1, n, p, cls: 'lb' + (n === me ? ' me' : '') })), toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Ethics case-study simulator</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.stp{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.stp.on{color:var(--ink)}
+.stp b{width:24px;height:24px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:11px}
+.optc{appearance:none;text-align:left;width:100%;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.optc.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:var(--primary-soft)}
+.rb{display:grid;grid-template-columns:200px minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:13px}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="mains" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Ethics case-study simulator</h1><p class="sub" style="margin-top: 4px">GS IV · work through stakeholders, values and options, then get rubric feedback.</p></div><span class="tag amber">Rubric score is guidance, not a UPSC mark</span></div>
+<div class="row" style="gap: 18px"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><button class="{{ s.cls }}" style="background: none; border: 0; cursor: pointer" onClick="{{ s.go }}" aria-current="{{ s.cur }}"><b>{{ s.n }}</b>{{ s.l }}</button></sc-for></div>
+<div class="grid g-main">
+<section class="card" aria-labelledby="case-h">
+<sc-if value="{{ s0 }}">
+<span class="eyebrow">Case · fictional</span><h2 id="case-h">Relief stock in a flooded district</h2>
+<p style="font-size: 14px; line-height: 1.65">You are the district collector during severe floods. A trusted subordinate tells you that a local legislator’s associates are diverting relief kits to their own supporters’ villages. The legislator is influential and has publicly praised your work. Two remote villages report they have received nothing for three days. A journalist has requested a comment by evening.</p>
+<button class="btn btn-primary" style="align-self: flex-start" onClick="{{ next }}">Start analysis</button>
+</sc-if>
+<sc-if value="{{ s1 }}">
+<h2 id="case-h">Who is affected?</h2><p class="hint">Select every stakeholder you’d address in your answer.</p>
+<div class="row" style="gap: 6px"><sc-for list="{{ stake }}" as="x" hint-placeholder-count="8"><button class="{{ x.cls }}" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{ x.l }}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{ s2 }}">
+<h2 id="case-h">Which values are in tension?</h2>
+<div class="row" style="gap: 6px"><sc-for list="{{ vals }}" as="x" hint-placeholder-count="8"><button class="{{ x.cls }}" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{ x.l }}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{ s3 }}">
+<h2 id="case-h">Choose a course of action</h2>
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}"><b style="font-size: 13.5px">{{ o.t }}</b><span class="hint">+ {{ o.pro }}</span><span class="hint">− {{ o.con }}</span></button></sc-for>
+</sc-if>
+<sc-if value="{{ s4 }}">
+<h2 id="case-h">Justify your decision</h2>
+<label for="just" class="sr-only">Justification</label>
+<textarea id="just" class="textarea" style="min-height: 200px" value="{{ just }}" onChange="{{ onJust }}" placeholder="State the immediate step, the longer-term fix, and the value that guides you."></textarea>
+<span class="hint">{{ jw }} words · aim for 120–200</span>
+<button class="btn btn-primary" style="align-self: flex-start" onClick="{{ score }}" disabled="{{ cantScore }}">Score my analysis</button>
+</sc-if>
+<div class="row" style="margin-top: 8px"><button class="btn" onClick="{{ back }}" disabled="{{ isFirst }}">Back</button><span class="spacer"></span><sc-if value="{{ midStep }}"><button class="btn btn-primary" onClick="{{ next }}">Continue</button></sc-if></div>
+</section>
+<section class="card" aria-labelledby="sc-h">
+<h2 id="sc-h">Rubric</h2>
+<sc-if value="{{ scored }}">
+<div class="kpi"><b>{{ total }} / 10</b><span>rubric guidance</span></div>
+<sc-for list="{{ rub }}" as="r" hint-placeholder-count="5"><div class="rb"><span>{{ r.l }}</span><div class="bar thin"><span style="width: {{ r.w }}"></span></div><span class="num" style="text-align: right">{{ r.v }}</span></div></sc-for>
+<div class="well" style="font-size: 13px">{{ tip }}</div>
+<a class="btn btn-sm" href="Mentors.dc.html" style="align-self: flex-start">Ask a mentor to review</a>
+</sc-if>
+<sc-if value="{{ notScored }}"><div class="empty">Complete the four steps to see how your analysis scores on stakeholders, values, options, justification and practicality.</div></sc-if>
+</section>
+</div>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-31" screen-name="Ethics case-study simulator" context="Case: relief stock · step {{ stepN }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { step:0, st:{}, va:{}, op:null, just:'', scored:false }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const ST = [['villagers','Affected villagers',1],['remote','Remote villages without aid',1],['sub','Your subordinate (whistle-blower)',1],['leg','The legislator',1],['assoc','Associates diverting kits',1],['media','Media & public',1],['you','You, as collector',1],['contract','Kit suppliers',0]];
+    const VA = [['integ','Integrity',1],['fair','Fairness / equity',1],['acc','Accountability',1],['comp','Compassion',1],['courage','Courage',1],['loyal','Loyalty to superiors',0],['obed','Political neutrality',1],['eff','Efficiency',0]];
+    const OP = [['ignore','Stay silent until floods end','Avoids conflict now','Villagers suffer; complicity'],['confront','Publicly accuse the legislator today','Fast, transparent','Unverified; may politicise relief'],['verify','Re-route kits immediately, verify quietly, then act on evidence','Relief first, due process, protects whistle-blower','Takes coordination under pressure'],['delegate','Hand the matter to the police and step back','Formal process','Relief gap continues; abdicates responsibility']];
+    const stN = ST.filter(x => s.st[x[0]] && x[2]).length, stBad = ST.filter(x => s.st[x[0]] && !x[2]).length;
+    const vaN = VA.filter(x => s.va[x[0]] && x[2]).length;
+    const jw = s.just.trim() ? s.just.trim().split(/\s+/).length : 0;
+    const r1 = Math.max(0, Math.min(2, stN / 7 * 2 - stBad * 0.3)), r2 = Math.min(2, vaN / 6 * 2), r3 = s.op === 'verify' ? 2 : s.op === 'delegate' ? 1 : s.op === 'confront' ? 0.8 : 0;
+    const j = s.just.toLowerCase(); const r4 = Math.min(2, (jw >= 80 ? 1 : jw / 80) + (/(immediate|today|now)/.test(j) ? 0.5 : 0) + (/(audit|system|tracking|long)/.test(j) ? 0.5 : 0));
+    const r5 = s.op === 'verify' ? 1.6 : s.op ? 0.8 : 0;
+    const L = ['Case','Stakeholders','Values','Options','Justify'];
+    const tot = r1 + r2 + r3 + r4 + r5;
+    return {
+      crumbs: [{ label:'Mains', href:'Mains.dc.html' }, { label:'Ethics case studies' }], stepN: s.step + 1,
+      steps: L.map((l, i) => ({ n:i + 1, l, cls: 'stp' + (s.step === i ? ' on' : ''), cur: s.step === i ? 'step' : 'false', go: () => set({ step:i }) })),
+      s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, midStep: s.step > 0 && s.step < 4, isFirst: s.step === 0,
+      next: () => set({ step: Math.min(4, s.step + 1) }), back: () => set({ step: Math.max(0, s.step - 1) }),
+      stake: ST.map(([k, l]) => ({ l, on: !!s.st[k], cls: 'chip' + (s.st[k] ? ' on' : ''), pick: () => set({ st: { ...s.st, [k]: !s.st[k] } }) })),
+      vals: VA.map(([k, l]) => ({ l, on: !!s.va[k], cls: 'chip' + (s.va[k] ? ' on' : ''), pick: () => set({ va: { ...s.va, [k]: !s.va[k] } }) })),
+      opts: OP.map(([k, t, pro, con]) => ({ t, pro, con, on: s.op === k, cls: 'optc' + (s.op === k ? ' on' : ''), pick: () => set({ op:k }) })),
+      just: s.just, onJust: (e) => set({ just: e.target.value }), jw, cantScore: jw < 30 || !s.op, score: () => set({ scored:true }),
+      scored: s.scored, notScored: !s.scored, total: (Math.round(tot * 10) / 10).toString(),
+      rub: [['Stakeholder coverage',r1],['Values identified',r2],['Options analysis',r3],['Justification',r4],['Practicality',r5]].map(([l, v]) => ({ l, v: (Math.round(v * 10) / 10) + '/2', w: Math.round(v / 2 * 100) + '%' })),
+      tip: s.op !== 'verify' ? 'Strong answers put relief first and act on evidence. Consider re-routing kits today while verifying the complaint quietly.' : stN < 6 ? 'Good choice. Name more stakeholders, especially the whistle-blower and the remote villages.' : 'Well balanced. Add one systemic fix, such as GPS-tracked relief distribution, to lift practicality.'
+    };
+  }
+}
+</script>
+</body>
+</html>

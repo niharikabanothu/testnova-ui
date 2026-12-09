@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Current affairs</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.ca{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ca:last-child{border-bottom:0}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);cursor:pointer;width:100%;text-align:left;font-size:13.5px}
+.opt.ok{border-color:var(--success);background:var(--success-soft)}.opt.bad{border-color:var(--danger);background:var(--danger-soft)}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="ca" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Current affairs</h1><p class="sub" style="margin-top: 4px">Tagged to the syllabus, linked to a Prelims question and a Mains angle. Reviewed batches publish every 15 days.</p></div><span class="tag outline">Next review batch: Tue 15 Dec</span></div>
+<div class="tabs" role="tablist" aria-label="Sections"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+
+<sc-if value="{{ tD }}">
+<div class="row" style="gap: 6px"><sc-for list="{{ papers }}" as="p" hint-placeholder-count="5"><button class="{{ p.cls }}" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.l }}</button></sc-for><span class="spacer"></span><label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ mine }}" onChange="{{ toggleMine }}">Only what my exams test</label></div>
+<section class="card" aria-label="Digest">
+<sc-for list="{{ items }}" as="i" hint-placeholder-count="4">
+<article class="ca">
+<div class="row" style="gap: 6px"><span class="tag primary">{{ i.paper }}</span><a class="tag" href="Syllabus.dc.html">{{ i.topic }}</a><span class="tag {{ i.rTone }}">{{ i.review }}</span><span class="hint">{{ i.date }} · sources: {{ i.src }}</span></div>
+<h3 style="font-size: 15px">{{ i.t }}</h3>
+<p class="sub" style="font-size: 13px">{{ i.sum }}</p>
+<div class="row"><button class="btn btn-sm" onClick="{{ i.mcq }}">Prelims MCQ</button><button class="btn btn-sm" onClick="{{ i.mains }}">Mains angle</button><button class="btn btn-sm btn-ghost" onClick="{{ i.save }}" aria-pressed="{{ i.saved }}">{{ i.saveL }}</button></div>
+<sc-if value="{{ i.showMcq }}"><div class="well col" style="gap: 6px"><b style="font-size: 13px">{{ i.q }}</b><sc-for list="{{ i.opts }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}"><b class="mono">{{ o.k }}</b>{{ o.t }}</button></sc-for><sc-if value="{{ i.answered }}"><span class="hint">{{ i.why }}</span></sc-if></div></sc-if>
+<sc-if value="{{ i.showMains }}"><div class="well" style="font-size: 13px"><b>Mains angle ({{ i.mp }}):</b> {{ i.angle }}</div></sc-if>
+</article>
+</sc-for>
+</section>
+<p class="demo-note">Sample items written to show the format; they are not real news reports. Live items carry publication date, source links and review status.</p>
+</sc-if>
+
+<sc-if value="{{ tM }}">
+<div class="grid g3"><sc-for list="{{ months }}" as="m" hint-placeholder-count="3"><section class="card"><span class="eyebrow">{{ m.m }}</span><h3>{{ m.t }}</h3><p class="hint">{{ m.d }}</p><div class="row"><button class="btn btn-sm" onClick="{{ m.dl }}">{{ m.dlL }}</button><a class="btn btn-sm btn-ghost" href="Practice.dc.html">Monthly quiz</a></div></section></sc-for></div>
+</sc-if>
+
+<sc-if value="{{ tE }}">
+<div class="grid g2">
+<section class="card"><h2>Editorial → answer</h2><p class="hint">Paste an editorial you have the right to use. TestNova turns it into a Mains answer outline; it doesn’t write the answer for you.</p>
+<div class="field"><label for="ed">Editorial text</label><textarea id="ed" class="textarea" style="min-height: 200px" value="{{ ed }}" onChange="{{ onEd }}" placeholder="Paste at least 80 words"></textarea><span class="{{ edCls }}">{{ edHint }}</span></div>
+<div class="field"><label for="ep">Target paper</label><select id="ep" class="select" value="{{ ep }}" onChange="{{ onEp }}"><option>GS II · Polity &amp; governance</option><option>GS III · Economy &amp; environment</option><option>GS IV · Ethics</option></select></div>
+<button class="btn btn-primary" onClick="{{ convert }}" disabled="{{ converting }}">{{ convLabel }}</button></section>
+<section class="card"><h2>Answer outline</h2>
+<sc-if value="{{ hasOut }}">
+<span class="tag violet" style="align-self: flex-start">AI-generated · unreviewed</span>
+<sc-for list="{{ out }}" as="o" hint-placeholder-count="5"><div class="li" style="align-items: flex-start"><span class="tag primary">{{ o.k }}</span><span style="font-size: 13px">{{ o.v }}</span></div></sc-for>
+<a class="btn" href="Mains.dc.html">Write the answer in Mains practice</a>
+</sc-if>
+<sc-if value="{{ noOut }}"><div class="empty">Your outline appears here: demand of the question, intro, dimensions, way forward.</div></sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ tS }}">
+<section class="card"><h2>Saved items</h2>
+<sc-for list="{{ savedList }}" as="s" hint-placeholder-count="2"><div class="li"><span class="tag primary">{{ s.paper }}</span><span style="flex: 1 1 auto; font-size: 13px">{{ s.t }}</span><span class="hint">Added to revision</span></div></sc-for>
+<sc-if value="{{ noSaved }}"><div class="empty">Nothing saved yet. Save items from the daily digest; they join your revision queue.</div></sc-if></section>
+</sc-if>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-27" screen-name="Current affairs" context="Tab: {{ tab }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab:'d', paper:'all', mine:true, open:{}, pick:{}, saved:{}, ed:'', ep:'GS II · Polity & governance', converting:false, out:null, dl:{} }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const I = [
+      ['GS II','Fundamental Rights · Art 32','Supreme Court hears a petition on the scope of writ jurisdiction','A constitution bench is examining when High Courts should be approached first under Article 226 before the Supreme Court under Article 32.','7 Dec','2 (court record, newspaper)','Reviewed','ok','Under which Article can a person move the Supreme Court directly for enforcing fundamental rights?',['Article 226','Article 32','Article 136','Article 141'],1,'Article 32 is itself a fundamental right.','GS II','Discuss whether self-restraint on Article 32 petitions strengthens or weakens access to justice; cite the Article 226 overlap.',true],
+      ['GS III','Economy · Inflation','RBI keeps the policy repo rate unchanged in its review','The monetary policy committee held rates and kept its stance, citing food prices and the growth outlook.','5 Dec','2 (RBI statement, newspaper)','Reviewed','ok','Which body decides the policy repo rate in India?',['Finance Commission','Monetary Policy Committee','NITI Aayog','SEBI'],1,'The six-member MPC sets the repo rate under the RBI Act.','GS III','Examine the trade-off between inflation targeting and growth when food prices drive inflation.',true],
+      ['GS I','Telangana · Culture','State notifies new heritage conservation guidelines','Guidelines cover protected monuments and community participation in upkeep.','4 Dec','1 (state gazette)','In review','amber','Heritage conservation in India is primarily the responsibility of:',['Only the Union','Only states','Union and states under their lists','Local bodies only'],2,'Ancient monuments are split between Union (List I) and State (List II) depending on national importance.','GS I','How can community participation make heritage conservation sustainable?',true],
+      ['GS III','Environment · Wetlands','New wetland sites added to the national list','The listing expands protected wetland coverage; state management plans follow.','2 Dec','2 (ministry release, newspaper)','Reviewed','ok','The Ramsar Convention concerns:',['Ozone layer','Wetlands','Migratory species','Desertification'],1,'Ramsar (1971) is the convention on wetlands of international importance.','GS III','Wetlands as carbon sinks and flood buffers: assess India’s protection framework.',false]
+    ];
+    const items = I.filter(i => (s.paper === 'all' || i[0] === s.paper) && (!s.mine || i[14])).map((i, k) => {
+      const id = i[2]; const op = s.open[id] || ''; const pk = s.pick[id];
+      return { paper:i[0], topic:i[1], t:i[2], sum:i[3], date:i[4], src:i[5], review:i[6], rTone:i[7], q:i[8], why:i[11], mp:i[12], angle:i[13],
+        showMcq: op === 'mcq', showMains: op === 'mains', answered: pk !== undefined, saved: !!s.saved[id], saveL: s.saved[id] ? 'Saved' : 'Save to revision',
+        mcq: () => set({ open: { ...s.open, [id]: op === 'mcq' ? '' : 'mcq' } }), mains: () => set({ open: { ...s.open, [id]: op === 'mains' ? '' : 'mains' } }),
+        save: () => set({ saved: { ...s.saved, [id]: s.saved[id] ? 0 : 1 } }),
+        opts: i[9].map((t, j) => ({ k:'ABCD'[j], t, cls: 'opt' + (pk !== undefined && j === i[10] ? ' ok' : pk === j ? ' bad' : ''), pick: () => { if (pk === undefined) set({ pick: { ...s.pick, [id]: j } }); } })) };
+    });
+    const words = s.ed.trim() ? s.ed.trim().split(/\s+/).length : 0;
+    const first = s.ed.trim().split(/[.!?]/)[0] || '';
+    const MONTHS = [['November 2026','Monthly compilation','86 items · 24 pages · reviewed'],['October 2026','Monthly compilation','92 items · 26 pages · reviewed'],['September 2026','Monthly compilation','78 items · 22 pages · reviewed']];
+    return {
+      crumbs: [{ label:'Preparation', href:'Syllabus.dc.html' }, { label:'Current affairs' }], tab: s.tab,
+      tabs: [['d','Daily digest'],['m','Monthly compilations'],['e','Editorial to answer'],['s','Saved']].map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => set({ tab:k }) })),
+      tD: s.tab === 'd', tM: s.tab === 'm', tE: s.tab === 'e', tS: s.tab === 's',
+      papers: [['all','All'],['GS I','GS I'],['GS II','GS II'],['GS III','GS III']].map(([k, l]) => ({ l, on: s.paper === k, cls: 'chip' + (s.paper === k ? ' on' : ''), pick: () => set({ paper:k }) })),
+      mine: s.mine, toggleMine: () => set({ mine: !s.mine }), items,
+      months: MONTHS.map(([m, t, d]) => ({ m, t, d, dlL: s.dl[m] ? 'Available offline' : 'Download PDF', dl: () => set({ dl: { ...s.dl, [m]: 1 } }) })),
+      ed: s.ed, onEd: (e) => set({ ed: e.target.value }), ep: s.ep, onEp: (e) => set({ ep: e.target.value }),
+      edHint: words < 80 ? words + ' words · need at least 80' : words + ' words', edCls: words && words < 80 ? 'errtxt' : 'hint',
+      converting: s.converting, convLabel: s.converting ? 'Building outline…' : 'Build answer outline',
+      convert: () => { if (words < 80) return; set({ converting:true }); setTimeout(() => set({ converting:false, out: [['Demand','Identify the directive (discuss / examine / critically analyse) and the core issue: ' + first.slice(0, 90) + (first.length > 90 ? '…' : '')],['Intro','One line of context with a fact or constitutional anchor'],['Body','3–4 dimensions: legal, administrative, social, economic; one example each'],['Counterview','Name the strongest opposing argument fairly'],['Way forward','2–3 specific measures; end on a balanced line'],['Paper fit', s.ep + ' · ~150 words for 10 marks, ~250 for 15']] }), 900); },
+      hasOut: !!s.out, noOut: !s.out, out: (s.out || []).map(([k, v]) => ({ k, v })),
+      savedList: I.filter(i => s.saved[i[2]]).map(i => ({ paper:i[0], t:i[2] })), noSaved: !I.some(i => s.saved[i[2]])
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova Admin · Feedback and content review</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.an{flex:1 1 220px;max-width:236px;background:var(--ink);color:#E9ECF1;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.an a,.an span.i{display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:8px;color:#C8CED8;font-size:13.5px;text-decoration:none}
+.an a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.an span.i.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.an .g{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#8D96A6;padding:12px 10px 4px}
+@media (max-width:720px){.an{max-width:none;flex-basis:100%}}
+</style>
+</helmet>
+<div class="tn-app">
+<nav class="an" aria-label="Admin navigation">
+<span style="font-family: var(--font-head); font-weight: 800; font-size: 16px; padding: 4px 10px 12px; color: #fff">TestNova Admin</span>
+<span class="g">Operations</span>
+<span class="i on">Feedback &amp; content</span>
+<span class="i" aria-disabled="true" title="Planned for the next iteration">Exams &amp; syllabus versions<span style="margin-left: auto; font-size: 10px; opacity: .6">NEXT</span></span>
+<span class="i" aria-disabled="true" title="Planned for the next iteration">Question import (CSV)<span style="margin-left: auto; font-size: 10px; opacity: .6">NEXT</span></span>
+<span class="i" aria-disabled="true" title="Planned for the next iteration">Users &amp; mentors<span style="margin-left: auto; font-size: 10px; opacity: .6">NEXT</span></span>
+<span class="i" aria-disabled="true" title="Planned for the next iteration">Payments<span style="margin-left: auto; font-size: 10px; opacity: .6">NEXT</span></span>
+<span class="i" aria-disabled="true" title="Planned for the next iteration">Audit log<span style="margin-left: auto; font-size: 10px; opacity: .6">NEXT</span></span>
+<span class="g">Back</span>
+<a href="Main.dc.html">Student app</a>
+</nav>
+<main class="tn-main">
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><span class="eyebrow">Staff only</span><h1>Feedback &amp; content quality</h1></div><span class="tag amber">Demo data · edits stay in this session</span></div>
+<div class="tabs" role="tablist" aria-label="Admin sections"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+
+<sc-if value="{{ tFb }}">
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ cNew }}</b><span>new</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ cProg }}</b><span>in progress</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ cHigh }}</b><span>high priority open</span></div></div>
+<div class="card tight"><div class="kpi"><b>1.6 d</b><span>median time to resolve</span></div></div>
+</div>
+<div class="row" style="gap: 10px">
+<label for="fc" class="sr-only">Category</label><select id="fc" class="select" style="width: 220px" value="{{ fc }}" onChange="{{ onFc }}"><option value="all">All categories</option><sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><option value="{{ c }}">{{ c }}</option></sc-for></select>
+<div class="seg" role="group" aria-label="Status"><sc-for list="{{ sts }}" as="s" hint-placeholder-count="5"><button class="{{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.l }}</button></sc-for></div>
+</div>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Reference</th><th>Category</th><th>Screen · context</th><th>Rating</th><th>Priority</th><th>Status</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+<tr class="click" onClick="{{ r.open }}" tabindex="0" onKeyDown="{{ r.key }}">
+<td class="mono" style="font-size: 12px">{{ r.id }}</td>
+<td>{{ r.cat }}</td>
+<td><div style="font-weight: 600; font-size: 13px">{{ r.screen }}</div><div class="hint">{{ r.ctx }}</div></td>
+<td class="num">{{ r.rate }}</td>
+<td><span class="tag {{ r.pTone }}">{{ r.pri }}</span></td>
+<td><span class="tag {{ r.sTone }}">{{ r.st }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{ noRows }}"><div class="empty"><b style="color: var(--ink)">Inbox zero for this filter</b></div></sc-if>
+</sc-if>
+
+<sc-if value="{{ tRev }}">
+<p class="sub" style="font-size: 13px">Unverified items never count toward student analytics. Approve only after checking the answer key against the source.</p>
+<sc-for list="{{ queue }}" as="q" hint-placeholder-count="4">
+<section class="card">
+<div class="card-h"><div class="row" style="gap: 6px"><span class="tag {{ q.tone }}">{{ q.src }}</span><span class="tag">{{ q.map }}</span><span class="tag outline">Mapping confidence {{ q.conf }}</span></div><span class="tag {{ q.stTone }}">{{ q.st }}</span></div>
+<p style="font-size: 14px">{{ q.q }}</p>
+<p class="hint">Proposed answer: <b>{{ q.ans }}</b> · {{ q.note }}</p>
+<div class="row"><button class="btn btn-sm btn-primary" onClick="{{ q.approve }}" disabled="{{ q.done }}">Approve &amp; publish</button><button class="btn btn-sm" onClick="{{ q.remap }}" disabled="{{ q.done }}">Change mapping</button><button class="btn btn-sm btn-danger" onClick="{{ q.reject }}" disabled="{{ q.done }}">Reject</button></div>
+</section>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ tDq }}">
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>3,976</b><span>UPSC Prelims PYQs imported</span></div></div>
+<div class="card tight"><div class="kpi"><b>71%</b><span>human-verified</span></div><div class="bar thin ok"><span style="width: 71%"></span></div></div>
+<div class="card tight"><div class="kpi"><b>2.4%</b><span>mapping correction rate</span></div></div>
+<div class="card tight"><div class="kpi"><b>18</b><span>open content reports</span></div></div>
+</div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Exam</th><th>Years with papers</th><th>Answer keys verified</th><th>Syllabus version</th><th>Status</th></tr></thead><tbody>
+<tr><td>UPSC CSE Prelims</td><td class="num">1995–2026</td><td class="num">2013–2025</td><td class="mono">CSE-2026</td><td><span class="tag ok">Published</span></td></tr>
+<tr><td>TGPSC Group I</td><td class="num">2011, 2022–2024</td><td class="num">2022–2024</td><td class="mono">TG-G1-2024</td><td><span class="tag ok">Published</span></td></tr>
+<tr><td>TGPSC Group II</td><td class="num">2016, 2024</td><td class="num">2024</td><td class="mono">TG-G2-2024</td><td><span class="tag amber">Partial</span></td></tr>
+<tr><td>Telangana SI</td><td class="num">2016, 2018, 2022</td><td class="num">2022</td><td class="mono">TG-SI-2022</td><td><span class="tag amber">Partial</span></td></tr>
+<tr><td>APPSC Group I</td><td class="num">2024</td><td class="num">—</td><td class="mono">AP-G1-2023</td><td><span class="tag bad">In review</span></td></tr>
+</tbody></table></div>
+<p class="demo-note">Year ranges are placeholders for the admin register layout.</p>
+</sc-if>
+
+<sc-if value="{{ tMq }}">
+<div class="callout" style="font-size: 13px"><span><b>Staff only.</b> Marked blue (admin-exclusive) in NOVA 7: never shown to students or mentors.</span></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mentor</th><th>Calibration test</th><th>Avg gap vs senior reviewer</th><th>Gap vs AI estimate</th><th>Flag</th><th></th></tr></thead><tbody>
+<sc-for list="{{ mq }}" as="m" hint-placeholder-count="4"><tr><td>{{ m.n }}</td><td><span class="tag {{ m.ct }}">{{ m.c }}</span></td><td class="num">{{ m.g }}</td><td class="num">{{ m.a }}</td><td><span class="tag {{ m.ft }}">{{ m.f }}</span></td><td><button class="btn btn-sm" onClick="{{ m.audit }}" disabled="{{ m.auditing }}">{{ m.al }}</button></td></tr></sc-for>
+</tbody></table></div>
+<p class="hint">A mentor is flagged when their marks differ from a senior reviewer by more than 2 of 15 on 3+ sampled answers. AI comparison is a signal only, never the judge.</p>
+</sc-if>
+<sc-if value="{{ tFl }}">
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Flag</th><th>Audience</th><th>Experiment</th><th>On</th></tr></thead><tbody>
+<sc-for list="{{ flags }}" as="f" hint-placeholder-count="5"><tr><td><b>{{ f.n }}</b><div class="hint mono">{{ f.k }}</div></td><td>{{ f.aud }}</td><td style="font-size: 12.5px">{{ f.ex }}</td><td><input type="checkbox" checked="{{ f.on }}" onChange="{{ f.toggle }}" aria-label="Toggle {{ f.n }}" style="width: 18px; height: 18px; accent-color: var(--primary)"></td></tr></sc-for>
+</tbody></table></div>
+</sc-if>
+<sc-if value="{{ tIng }}">
+<p class="sub" style="font-size: 13px">UPSC PYQ pipeline (NOVA 6, phase 1). Counts are illustrative.</p>
+<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(170px, 1fr))"><sc-for list="{{ pipe }}" as="p" hint-placeholder-count="10"><div class="card tight"><span class="eyebrow">{{ p.n }}</span><b style="font-size: 13.5px">{{ p.t }}</b><span class="num" style="font-weight: 700">{{ p.c }}</span><span class="tag {{ p.tone }}" style="align-self: flex-start">{{ p.s }}</span></div></sc-for></div>
+<section class="card"><div class="card-h"><h2>Possible duplicate</h2><span class="tag amber">98% text match</span></div>
+<div class="grid g2" style="font-size: 13px"><div class="well">CSE 2019 Q.14 · The Basic Structure doctrine was propounded in which case?</div><div class="well">CSE 2019 (Set B) Q.62 · Same question, options reordered</div></div>
+<div class="row"><button class="btn btn-sm btn-primary" onClick="{{ merge }}" disabled="{{ merged }}">{{ mergeL }}</button><button class="btn btn-sm" onClick="{{ keepBoth }}" disabled="{{ merged }}">{{ keepL }}</button></div>
+<p class="hint">Sets A–D of the same paper carry the same questions in different order; they map to one canonical record with per-set answer keys.</p></section>
+</sc-if>
+</div>
+</main>
+</div>
+
+<sc-if value="{{ drawer }}">
+<div class="scrim" onClick="{{ close }}">
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="fd-h" onClick="{{ stop }}">
+<div class="drawer-h"><div style="flex: 1 1 auto"><span class="mono hint">{{ f.id }}</span><h2 id="fd-h">{{ f.cat }}</h2></div><button class="btn btn-ghost btn-icon" aria-label="Close" onClick="{{ close }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="drawer-b">
+<p style="font-size: 14px">“{{ f.msg }}”</p>
+<div class="well" style="font-size: 12.5px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px">
+<span class="muted">Screen</span><span class="mono">{{ f.sid }} · {{ f.screen }}</span>
+<span class="muted">Context</span><span>{{ f.ctx }}</span>
+<span class="muted">App</span><span class="mono">web 0.9.0-demo</span>
+<span class="muted">Received</span><span>{{ f.when }}</span>
+<span class="muted">Contact</span><span>{{ f.contact }}</span>
+<span class="muted">Attachment</span><span>{{ f.att }}</span>
+</div>
+<div class="grid g2" style="gap: 10px">
+<div class="field"><label for="fs">Status</label><select id="fs" class="select" value="{{ f.st }}" onChange="{{ onSt }}"><option>New</option><option>Triaged</option><option>In progress</option><option>Resolved</option><option>Won’t fix</option></select></div>
+<div class="field"><label for="fp">Priority</label><select id="fp" class="select" value="{{ f.pri }}" onChange="{{ onPri }}"><option>High</option><option>Medium</option><option>Low</option></select></div>
+</div>
+<div class="field"><label for="fa">Assign to</label><select id="fa" class="select" value="{{ f.who }}" onChange="{{ onWho }}"><option>Unassigned</option><option>Content editor</option><option>Subject reviewer · Polity</option><option>Frontend team</option></select></div>
+<div class="field"><label for="fn">Internal note</label><textarea id="fn" class="textarea" value="{{ note }}" onChange="{{ onNote }}" placeholder="Not visible to the student"></textarea></div>
+<div class="row"><button class="btn btn-primary" onClick="{{ save }}">Save</button><span class="hint">{{ savedMsg }}</span></div>
+</div>
+</aside>
+</div>
+</sc-if>
+<dc-import name="Feedback" screen-id="SCR-ADM-01" screen-name="Admin · feedback and content" context="Admin tab: {{ tab }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    const F = [
+      ['TN-FB-482113','Wrong question or answer','SCR-STU-10','Test in progress','Q4 · FR-Q004 · UPSC CSE Prelims',3,'High','New','Answer says six freedoms but my book lists seven. Which is current?','Today, 14:20','In-app','None'],
+      ['TN-FB-482090','Wrong syllabus mapping','SCR-STU-08','Topic workspace','POL-CON-FR · lens: TG SI',4,'Medium','Triaged','Article 33 shows 0 SI PYQs but I remember one from 2018.','Today, 11:02','Email','screenshot.png'],
+      ['TN-FB-481977','UI / UX','SCR-STU-05','Study plan','Week of 7 Dec · hybrid',4,'Low','In progress','Dragging blocks on a phone is hard. A “move to tomorrow” button would help.','Yesterday','No follow-up','None'],
+      ['TN-FB-481950','Bug','SCR-STU-14','Daily revision','Combined session',2,'High','In progress','Session restarted from question 1 after I locked my phone.','Yesterday','In-app','None'],
+      ['TN-FB-481902','Feature idea','SCR-STU-03','Overview','Primary: TGPSC Group I',5,'Low','New','Show my weekly goals on the mobile home screen too.','6 Dec','No follow-up','None'],
+      ['TN-FB-481844','Incorrect content','SCR-STU-16','Wrong answer book','Mistake W6 · 1969 agitation',3,'Medium','Resolved','Explanation should mention Marri Chenna Reddy led TPS.','5 Dec','Email','None'],
+      ['TN-FB-481801','Performance','SCR-STU-06','Unified syllabus','Exam filter: all',3,'Medium','New','Tree takes a few seconds to expand on my old phone.','5 Dec','In-app','None']
+    ];
+    this.state = { tab:'fb', fc:'all', fs:'open', items: F.map(f => ({ id:f[0], cat:f[1], sid:f[2], screen:f[3], ctx:f[4], rate:f[5], pri:f[6], st:f[7], msg:f[8], when:f[9], contact:f[10], att:f[11], who:'Unassigned' })), sel:null, note:'', saved:false, qst:{} };
+  }
+  renderVals() {
+    const s = this.state;
+    const open = (x) => x.st !== 'Resolved' && x.st !== 'Won’t fix';
+    const list = s.items.filter(x => (s.fc === 'all' || x.cat === s.fc) && (s.fs === 'all' || (s.fs === 'open' ? open(x) : x.st === s.fs)));
+    const PT = { High:'bad', Medium:'amber', Low:'' }, ST = { New:'primary', Triaged:'lens', 'In progress':'amber', Resolved:'ok', 'Won’t fix':'' };
+    const rows = list.map(x => ({ ...x, pTone:PT[x.pri], sTone:ST[x.st], open: () => this.setState({ sel:x.id, note:'', saved:false }), key: (e) => { if (e.key === 'Enter') this.setState({ sel:x.id, note:'', saved:false }); } }));
+    const f = s.items.find(x => x.id === s.sel) || {};
+    const upd = (k) => (e) => this.setState({ items: s.items.map(x => x.id === s.sel ? { ...x, [k]: e.target.value } : x), saved:false });
+    const QQ = [
+      ['AI-generated · unreviewed','violet','Fundamental Rights › Arts 25–28','0.91','Article 28 restricts religious instruction in which category of educational institutions?','Wholly maintained out of State funds','Generated from verified notes; check wording of option C'],
+      ['Imported PYQ · OCR','amber','Union Govt › President','0.74','The President can promulgate ordinances when:','Either House is not in session','OCR merged two options on page 14; compare with source PDF'],
+      ['Expert-created','ok','Economy › Inflation','0.88','Which tool absorbs liquidity from the banking system?','RBI selling bonds (OMO)','Second reviewer required for economy items'],
+      ['Student report','bad','Fundamental Rights › Arts 19–22','—','How many freedoms does Article 19(1) guarantee today?','Six','Report TN-FB-482113 says seven; current text has six (property removed 1978). Reply and close.']
+    ];
+    const queue = QQ.map((q, i) => { const st = s.qst[i]; const set = (v) => this.setState({ qst: { ...s.qst, [i]: v } });
+      return { src:q[0], tone:q[1], map:q[2], conf:q[3], q:q[4], ans:q[5], note:q[6], st: st || 'Pending review', stTone: st === 'Published' ? 'ok' : st === 'Rejected' ? 'bad' : st === 'Remap requested' ? 'amber' : '', done: !!st, approve: () => set('Published'), reject: () => set('Rejected'), remap: () => set('Remap requested') }; });
+    return {
+      tab: s.tab,
+      tabs: [['fb','Feedback inbox'],['rev','Content review queue'],['ing','Content ingestion'],['dq','Data quality'],['mq','Mentor quality'],['fl','Feature flags']].map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => this.setState({ tab:k }) })),
+      tFb: s.tab === 'fb', tRev: s.tab === 'rev', tDq: s.tab === 'dq', tMq: s.tab === 'mq', tFl: s.tab === 'fl', tIng: s.tab === 'ing',
+      mq: [['Ravi K.','Passed','ok','0.8','1.1','None','ok'],['Ananya S.','Passed','ok','1.2','1.9','None','ok'],['Mentor M-114','Passed','ok','2.6','3.0','Review','bad'],['Mentor M-121','Pending','amber','—','—','New','']].map(([n, c, ct, g, a, f, ft], i) => ({ n, c, ct, g, a, f, ft, auditing: !!(s.aud || {})[i], al: (s.aud || {})[i] ? 'Audit queued' : 'Sample 5 answers', audit: () => this.setState({ aud: { ...(s.aud || {}), [i]: 1 } }) })),
+      flags: [['ff_cross_lens','Exam lens on topic page','All students','—'],['ff_confidence_tag','Confidence tags in tests','All students','—'],['ff_rewrite','Rewrite my answer','10% of Mains users','A/B: rewrite vs model answer · measuring resubmission rate'],['ff_predict','Predicted topics (optional)','Staff only','Hidden until reviewed'],['ff_circles','Study circles','Hyderabad region','Pilot: weekly check-in retention']].map(([k, n, aud, ex]) => ({ k, n, aud, ex, on: (s.fl || {})[k] !== undefined ? s.fl[k] : k !== 'ff_predict', toggle: () => this.setState({ fl: { ...(s.fl || {}), [k]: !((s.fl || {})[k] !== undefined ? s.fl[k] : k !== 'ff_predict') } }) })),
+      pipe: [['1','Collection','64 PDFs','Done','ok'],['2','Inventory & validation','64 checked','Done','ok'],['3','Text extraction / OCR','5,210 pages','Done','ok'],['4','Cleaning','5,210 pages','Done','ok'],['5','Segmentation','4,180 questions','Done','ok'],['6','Structured records','4,180 JSON','Done','ok'],['7','Answer-key matching','3,976 matched','204 unmatched','amber'],['8','Human verification','2,823 approved','1,153 queued','amber'],['9','PostgreSQL import','2,823 rows','Running','primary'],['10','Quality assurance','18 issues','Open','bad']].map(([n, t, c, st, tone]) => ({ n:'Stage ' + n, t, c, s:st, tone })),
+      merged: !!s.merged, mergeL: s.merged === true ? 'Merged into one record' : 'Merge as one canonical question', merge: () => this.setState({ merged:true }), keepL: s.merged === 'kept' ? 'Kept as two records' : 'Keep both', keepBoth: () => this.setState({ merged:'kept' }),
+      cNew: s.items.filter(x => x.st === 'New').length, cProg: s.items.filter(x => x.st === 'In progress').length, cHigh: s.items.filter(x => x.pri === 'High' && open(x)).length,
+      cats: ['Bug','UI / UX','Feature idea','Incorrect content','Wrong question or answer','Wrong syllabus mapping','Performance','Other'], fc: s.fc, onFc: (e) => this.setState({ fc: e.target.value }),
+      sts: [['open','Open'],['New','New'],['In progress','In progress'],['Resolved','Resolved'],['all','All']].map(([k, l]) => ({ l, on: s.fs === k, cls: s.fs === k ? 'on' : '', pick: () => this.setState({ fs:k }) })),
+      rows, noRows: rows.length === 0, queue,
+      drawer: !!s.sel, f, close: () => this.setState({ sel:null }), stop: (e) => e.stopPropagation(),
+      onSt: upd('st'), onPri: upd('pri'), onWho: upd('who'), note: s.note, onNote: (e) => this.setState({ note: e.target.value }),
+      save: () => this.setState({ saved:true }), savedMsg: s.saved ? 'Saved · logged in audit trail' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova top bar</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.tb{position:relative;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 32px;border-bottom:1px solid var(--line);background:var(--surface);font-family:var(--font-ui)}
+.tb-crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);min-width:0;flex:1 1 220px}
+.tb-crumbs a{color:var(--ink-3)}.tb-crumbs a:hover{color:var(--ink)}
+.tb-search{position:relative;flex:1 1 300px;max-width:440px}
+.tb-search input{padding-left:36px;background:var(--surface-2);border-color:transparent}
+.tb-res{position:absolute;top:44px;left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;max-height:360px;overflow:auto}
+.tb-res a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:var(--ink);font-size:13px}
+.tb-res a:hover{background:var(--surface-2);text-decoration:none}
+.tb-pop{position:absolute;right:0;top:46px;width:340px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column}
+.tb-n{display:flex;gap:10px;padding:10px;border-radius:8px;font-size:13px}
+.tb-n:hover{background:var(--surface-2)}
+@media (max-width:720px){.tb{padding:10px 16px}}
+</style>
+</helmet>
+<header class="tb">
+<nav class="tb-crumbs" aria-label="Breadcrumb">
+<sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="2">
+<sc-if value="{{ c.sep }}"><span aria-hidden="true">/</span></sc-if>
+<sc-if value="{{ c.href }}"><a href="{{ c.href }}">{{ c.label }}</a></sc-if>
+<sc-if value="{{ c.last }}"><span style="color: var(--ink); font-weight: 600" aria-current="page">{{ c.label }}</span></sc-if>
+</sc-for>
+</nav>
+<div class="tb-search" role="search">
+<label for="tn-global-search" class="sr-only">Search topics, questions and pages</label>
+<svg class="ico" style="position: absolute; left: 12px; top: 11px; color: var(--ink-3)" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="tn-global-search" class="input" type="search" placeholder="Search topics, PYQs, pages…" value="{{ q }}" onInput="{{ onQ }}" autocomplete="off">
+<sc-if value="{{ showRes }}">
+<div class="tb-res" role="listbox" aria-label="Search results">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
+<a href="{{ r.href }}" role="option"><span class="tag {{ r.tone }}">{{ r.kind }}</span><span>{{ r.label }}</span></a>
+</sc-for>
+<sc-if value="{{ noRes }}"><div class="empty" style="padding: 16px"><b style="color: var(--ink)">No matches for “{{ q }}”</b><span>Try a topic (e.g. “Article 32”) or a page name.</span></div></sc-if>
+</div>
+</sc-if>
+</div>
+<div class="row" style="gap: 6px; position: relative">
+<span class="tag outline" title="Demo date used across all screens">Tue, 8 Dec 2026</span>
+<button class="btn btn-ghost btn-icon" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" onClick="{{ toggleTheme }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg></button>
+<button class="btn btn-ghost btn-icon" aria-label="{{ nLabel }}" aria-expanded="{{ nOpen }}" onClick="{{ toggleN }}" style="position: relative"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 004 0"></path></svg><sc-if value="{{ unread }}"><span style="position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--danger)"></span></sc-if></button>
+<sc-if value="{{ nOpen }}">
+<div class="tb-pop" role="dialog" aria-label="Notifications">
+<div class="row" style="padding: 6px 10px"><b style="font-size: 13px">Notifications</b><span class="spacer"></span><button class="btn btn-ghost btn-sm" onClick="{{ markRead }}">Mark all read</button></div>
+<a class="tb-n" href="Revision.dc.html" style="color: var(--ink); text-decoration: none"><span class="dot" style="background: var(--amber); margin-top: 6px"></span><span><b>8 revisions due today</b><br><span class="muted">Est. 75 min · fits your 4h plan</span></span></a>
+<a class="tb-n" href="WrongBook.dc.html" style="color: var(--ink); text-decoration: none"><span class="dot" style="background: var(--danger); margin-top: 6px"></span><span><b>Article 14 mistake is overdue</b><br><span class="muted">Answer one new question on it to resolve</span></span></a>
+<a class="tb-n" href="Mentors.dc.html" style="color: var(--ink); text-decoration: none"><span class="dot" style="background: var(--primary); margin-top: 6px"></span><span><b>Polity group session · Fri 11 Dec, 6 PM</b><br><span class="muted">4 of 6 seats filled</span></span></a>
+</div>
+</sc-if>
+<a href="Onboarding.dc.html" class="btn btn-ghost" style="padding: 0 6px" aria-label="Account: Nikki, open profile setup"><span style="width: 30px; height: 30px; border-radius: 50%; background: var(--primary-soft); color: var(--primary-strong); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">NB</span></a>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"crumbs":{"editor":null},"$preview":{"width":1200,"height":72}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q:'', nOpen:false, unread:true, dark:false }; }
+  componentDidMount(){
+    let d = false;
+    try { d = localStorage.getItem('tn-theme') === 'dark'; } catch(e) {}
+    if (d) { document.documentElement.classList.add('theme-dark'); this.setState({ dark:true }); }
+  }
+  renderVals() {
+    const raw = this.props.crumbs ?? [{ label:'Workspace', href:'Main.dc.html' }, { label:'Overview' }];
+    const crumbs = raw.map((c, i) => ({ ...c, sep: i > 0, last: !c.href }));
+    const IDX = [
+      ['Fundamental Rights','Topic','Topic.dc.html','primary'], ['Article 32 · Constitutional remedies','Microtopic','Topic.dc.html','primary'],
+      ['Articles 14–18 · Right to Equality','Microtopic','Topic.dc.html','primary'], ['President of India','Topic','Syllabus.dc.html','primary'],
+      ['Parliament','Topic','Syllabus.dc.html','primary'], ['Indian Polity','Subject','Syllabus.dc.html','primary'],
+      ['Overview','Page','Main.dc.html',''], ['Study plan','Page','Planner.dc.html',''], ['Exam calendar','Page','Calendar.dc.html',''],
+      ['Unified syllabus','Page','Syllabus.dc.html',''], ['Syllabus tracker','Page','Tracker.dc.html',''], ['Practice & tests','Page','Practice.dc.html',''],
+      ['Daily revision','Page','Revision.dc.html',''], ['Wrong answer book','Page','WrongBook.dc.html',''], ['Cross-exam intelligence','Page','CrossExam.dc.html',''],
+      ['Bridge plan: Group I → UPSC CSE','Report','CrossExam.dc.html','lens'], ['Exam opportunities','Page','Opportunities.dc.html',''],
+      ['Mentors & sessions','Page','Mentors.dc.html',''], ['UPSC CSE Prelims','Exam','Opportunities.dc.html','lens'], ['Telangana SI','Exam','Opportunities.dc.html','lens']
+    ];
+    const q = this.state.q.trim().toLowerCase();
+    const results = q ? IDX.filter(r => r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q)).slice(0, 8).map(r => ({ label:r[0], kind:r[1], href:r[2], tone:r[3] })) : [];
+    return {
+      crumbs, q: this.state.q, results, showRes: q.length > 0, noRes: q.length > 0 && results.length === 0,
+      onQ: (e) => this.setState({ q: e.target.value }),
+      nOpen: this.state.nOpen, unread: this.state.unread, nLabel: this.state.unread ? 'Notifications, 3 unread' : 'Notifications',
+      toggleN: () => this.setState({ nOpen: !this.state.nOpen }),
+      markRead: () => this.setState({ unread:false, nOpen:false }),
+      themeLabel: this.state.dark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: () => {
+        const dark = !this.state.dark;
+        document.documentElement.classList.toggle('theme-dark', dark);
+        try { localStorage.setItem('tn-theme', dark ? 'dark' : 'light'); } catch(e) {}
+        this.setState({ dark });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

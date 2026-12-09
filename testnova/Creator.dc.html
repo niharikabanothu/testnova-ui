@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova Creator studio</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 32px;background:var(--surface);border-bottom:1px solid var(--line)}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) 140px 110px 120px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+@media (max-width:720px){.cs{grid-template-columns:minmax(0,1fr) 110px}.cs .hide-s{display:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: var(--bg)">
+<header class="ph"><b style="font-family: var(--font-head); font-size: 17px">TestNova <span class="muted" style="font-weight: 600">Creator studio</span></b><span class="spacer"></span><span class="tag outline">Role: Educator</span></header>
+<div class="tn-content" style="margin: 0 auto">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Your content</h1><p class="sub" style="margin-top: 4px">Publish question sets and notes. Everything passes editorial review before students see it.</p></div><button class="btn btn-primary" onClick="{{ openNew }}">New question set</button></div>
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ live }}</b><span>live items</span></div></div>
+<div class="card tight"><div class="kpi"><b>1,284</b><span>student attempts this month</span></div></div>
+<div class="card tight"><div class="kpi"><b>2.1%</b><span>reported-error rate</span></div></div>
+<div class="card tight"><div class="kpi"><b>₹[AMOUNT]</b><span>revenue share this month</span></div></div>
+</div>
+<section class="card" style="padding: 8px 18px">
+<div class="cs" style="border-bottom: 1px solid var(--line-strong)"><span class="eyebrow">Item</span><span class="eyebrow hide-s">Mapped to</span><span class="eyebrow hide-s">Price</span><span class="eyebrow">Status</span></div>
+<sc-for list="{{ items }}" as="i" hint-placeholder-count="4"><div class="cs"><div><b>{{ i.t }}</b><div class="hint">{{ i.d }}</div></div><span class="hide-s">{{ i.m }}</span><span class="hide-s num">{{ i.p }}</span><span class="tag {{ i.tone }}">{{ i.st }}</span></div></sc-for>
+</section>
+<section class="card"><h2>Review standards</h2><p class="sub" style="font-size: 13px">Every question needs a source, a verified answer and a syllabus mapping. AI-assisted items must be labelled. Content that copies coaching material or PYQ explanations without rights is rejected. Revenue share and fees are shown before you publish.</p></section>
+<p class="demo-note">Demo creator account.</p>
+</div>
+</div>
+<sc-if value="{{ newOpen }}">
+<div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="nw-h"><form class="modal" onSubmit="{{ submit }}" novalidate="novalidate">
+<h2 id="nw-h">New question set</h2>
+<div class="field"><label for="nt">Title</label><input id="nt" class="input" value="{{ nt }}" onChange="{{ onNt }}"><sc-if value="{{ ntErr }}"><span class="errtxt">Add a title.</span></sc-if></div>
+<div class="field"><label for="nm">Syllabus mapping</label><select id="nm" class="select" value="{{ nm }}" onChange="{{ onNm }}"><option>Indian Polity › Fundamental Rights</option><option>Indian Economy › Inflation</option></select></div>
+<div class="field"><label for="nf">Questions (CSV)</label><input id="nf" type="file" accept=".csv" class="input" onChange="{{ onFile }}"><span class="hint">{{ fileL }}</span></div>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ rights }}" onChange="{{ toggleRights }}">I own or have rights to this content</label>
+<div class="row" style="justify-content: flex-end"><button type="button" class="btn" onClick="{{ closeNew }}">Cancel</button><button type="submit" class="btn btn-primary" disabled="{{ noRights }}">Submit for review</button></div>
+</form></div>
+</sc-if>
+<dc-import name="Feedback" screen-id="SCR-CRE-01" screen-name="Creator studio" context="Creator portal" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { open:false, nt:'', nm:'Indian Polity › Fundamental Rights', ntErr:false, file:'', rights:false, extra:[] }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const BASE = [['Polity: 100 statement-based questions','Expert-written · 100 Qs','Fundamental Rights, DPSP','₹49','Live','ok'],['Telangana Movement one-pagers','Notes · 12 pages','Telangana History','Free','Live','ok'],['Economy: inflation drill','40 Qs','Inflation','₹29','In review · answer keys','amber'],['Geography maps pack','Map questions · 30','Indian rivers','₹39','Changes requested','bad']];
+    const items = s.extra.concat(BASE).map(([t, d, m, p, st, tone]) => ({ t, d, m, p, st, tone }));
+    return {
+      items, live: items.filter(i => i.st === 'Live').length,
+      newOpen: s.open, openNew: () => set({ open:true, ntErr:false }), closeNew: () => set({ open:false }),
+      nt: s.nt, onNt: (e) => set({ nt: e.target.value }), nm: s.nm, onNm: (e) => set({ nm: e.target.value }), ntErr: s.ntErr, onFile: (e) => set({ file: e.target.files && e.target.files[0] ? e.target.files[0].name : '' }), fileL: s.file || 'Columns: question, options, answer, explanation, source, difficulty',
+      rights: s.rights, noRights: !s.rights, toggleRights: () => set({ rights: !s.rights }),
+      submit: (e) => { e.preventDefault(); if (!s.nt.trim()) { set({ ntErr:true }); return; } set({ extra: [[s.nt.trim(), s.file || 'Draft', s.nm.split(' › ').pop(), '—', 'Submitted for review', 'primary']].concat(s.extra), open:false, nt:'', file:'', rights:false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

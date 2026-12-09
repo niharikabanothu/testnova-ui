@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Revision</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.rt{display:grid;grid-template-columns:minmax(0,1.6fr) 110px 120px 90px 110px;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+.rt:last-child{border-bottom:0}
+.rt.def{opacity:.55}
+.ret{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:160px}
+.ret div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.ret span.b{width:100%;max-width:34px;border-radius:5px 5px 1px 1px;background:var(--amber)}
+.wl{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px}
+.wl span{border-radius:3px 3px 1px 1px;background:var(--primary)}
+.opt{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);cursor:pointer;width:100%;text-align:left;font-size:14px}
+.opt:hover{background:var(--surface-2)}
+.opt.ok{border-color:var(--success);background:var(--success-soft)}
+.opt.bad{border-color:var(--danger);background:var(--danger-soft)}
+@media (max-width:900px){.rt{grid-template-columns:minmax(0,1fr) 90px}.rt .hide-s{display:none}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="daily" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px"><h1>Revision</h1><p class="sub" style="margin-top: 4px">TestNova remembers when you studied each topic, so you don’t have to.</p></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Revision views"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+
+<sc-if value="{{ tabToday }}">
+<sc-if value="{{ inSession }}">
+<section class="card" style="max-width: 760px" aria-labelledby="ses-h">
+<div class="card-h"><div><span class="eyebrow">Combined revision · question {{ qi }} of {{ qn }}</span><h2 id="ses-h" style="margin-top: 4px">{{ cq.topic }} <span class="muted" style="font-weight: 500; font-size: 13px">· studied {{ cq.when }}</span></h2></div><button class="btn btn-sm" onClick="{{ endSession }}">Save &amp; exit</button></div>
+<div class="bar thin"><span style="width: {{ sesW }}"></span></div>
+<p style="font-size: 15px; line-height: 1.55">{{ cq.q }}</p>
+<div class="col">
+<sc-for list="{{ cq.opts }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}" disabled="{{ answered }}"><b class="mono">{{ o.k }}</b><span>{{ o.t }}</span></button></sc-for>
+</div>
+<sc-if value="{{ answered }}"><div class="{{ fbCls }}" style="font-size: 13px"><span><b>{{ fbHead }}</b> {{ cq.why }}</span></div><div class="row" style="justify-content: flex-end"><button class="btn btn-primary" onClick="{{ nextQ }}">{{ nextLabel }}</button></div></sc-if>
+<p class="demo-note">Demo session shows 4 of today’s questions, one per topic.</p>
+</section>
+</sc-if>
+<sc-if value="{{ notSession }}">
+<sc-if value="{{ finished }}"><div class="callout ok" style="font-size: 13px"><span><b>Session saved.</b> {{ sesScore }} correct. Topics answered correctly move to their next interval; misses come back sooner and the questions went to your wrong answer book.</span></div></sc-if>
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ inN }}</b><span>topics in today’s session</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ inQ }}</b><span>questions</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ inMin }} min</b><span>estimated</span></div></div>
+<div class="card tight"><div class="field"><label for="bud">Time for revision today: {{ budget }} min</label><input id="bud" type="range" min="30" max="120" step="5" value="{{ budget }}" onChange="{{ onBudget }}" style="accent-color: var(--amber)"></div></div>
+</div>
+<sc-if value="{{ deferredN }}"><div class="callout amber" style="font-size: 13px"><span>{{ deferredN }} lower-priority topics move to tomorrow so today stays within {{ budget }} minutes. Overdue and weak-retention topics always go first.</span></div></sc-if>
+<section class="card" aria-labelledby="due-h">
+<div class="card-h"><div><h2 id="due-h">Due today · Tue 8 December</h2><p class="muted" style="font-size: 12.5px">Mixed into one session instead of eight separate chapters</p></div>
+<div class="row"><button class="btn" onClick="{{ weakOnly }}">{{ weakLabel }}</button><button class="btn btn-primary" onClick="{{ startSession }}">Start combined revision</button></div></div>
+<div class="rt" style="padding-top: 0; border-bottom: 1px solid var(--line-strong)"><span class="eyebrow">Topic · first studied</span><span class="eyebrow">Stage</span><span class="eyebrow hide-s">Retention</span><span class="eyebrow hide-s">Questions</span><span class="eyebrow hide-s">Priority</span></div>
+<sc-for list="{{ due }}" as="d" hint-placeholder-count="8">
+<div class="{{ d.cls }}">
+<div style="min-width: 0"><div style="font-weight: 600">{{ d.t }}</div><div class="muted" style="font-size: 12px">{{ d.sub }} · {{ d.when }}</div></div>
+<span class="tag {{ d.stTone }}">{{ d.stage }}</span>
+<div class="hide-s col" style="gap: 3px"><div class="{{ d.rbar }}"><span style="width: {{ d.rw }}"></span></div><span class="hint num">{{ d.ret }}% est. recall</span></div>
+<span class="num hide-s" style="font-weight: 600">{{ d.q }} Qs</span>
+<span class="hide-s"><span class="tag {{ d.pTone }}">{{ d.pl }}</span></span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ tabTrack }}">
+<div class="grid g4">
+<sc-for list="{{ sums }}" as="s" hint-placeholder-count="4"><div class="card tight"><div class="kpi"><b>{{ s.v }}</b><span>{{ s.l }}</span></div></div></sc-for>
+</div>
+<div class="grid g2">
+<section class="card" aria-labelledby="int-h">
+<h2 id="int-h">Revision intervals</h2>
+<div class="seg" role="group" aria-label="Interval preset"><sc-for list="{{ presets }}" as="p" hint-placeholder-count="3"><button class="{{ p.cls }}" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.l }}</button></sc-for></div>
+<div class="row" style="gap: 6px"><sc-for list="{{ ints }}" as="i" hint-placeholder-count="7"><span class="tag primary mono">+{{ i }}</span></sc-for></div>
+<div class="field"><label for="ci">Custom pattern (days, comma-separated)</label><input id="ci" class="input mono" value="{{ custom }}" onChange="{{ onCustom }}"><sc-if value="{{ customErr }}"><span class="errtxt">Use increasing whole numbers, e.g. 1, 3, 7, 14, 30.</span></sc-if></div>
+<div class="row"><button class="btn btn-sm" onClick="{{ applyCustom }}">Apply custom pattern</button></div>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ adaptive }}" onChange="{{ toggleAdaptive }}">Adapt to my performance (shorten after misses, lengthen after strong recall)</label>
+<p class="hint">Question count per revision starts at 20 and drops (15 · 12 · 10 · 8 · 7 · 5) while accuracy holds above 80%.</p>
+</section>
+<section class="card" aria-labelledby="ret-h">
+<div class="card-h"><div><h2 id="ret-h">Knowledge retention</h2><p class="muted" style="font-size: 12.5px">Preamble · studied 24 Oct · accuracy at each revision</p></div><span class="tag ok">+9 pts</span></div>
+<div class="ret" role="img" aria-label="Accuracy: day 0 85%, day 1 80%, day 4 75%, day 7 82%, day 11 90%, day 21 92%, day 30 95%, day 45 94%">
+<sc-for list="{{ ret }}" as="r" hint-placeholder-count="8"><div><span class="num" style="font-size: 11px; color: var(--ink-3)">{{ r.v }}%</span><span class="b" style="height: {{ r.h }}"></span><span style="font-size: 11.5px">{{ r.d }}</span></div></sc-for>
+</div>
+<p class="hint">Completing a topic is not the same as recalling it after 45 days. This chart shows the second.</p>
+</section>
+</div>
+<div class="grid g2">
+<section class="card" aria-labelledby="wl-h">
+<h2 id="wl-h">Revision workload · next 14 days</h2>
+<div class="wl" role="img" aria-label="{{ wlDesc }}"><sc-for list="{{ wl }}" as="w" hint-placeholder-count="14"><span style="height: {{ w.h }}; background: {{ w.c }}" title="{{ w.t }}"></span></sc-for></div>
+<div class="row" style="justify-content: space-between; font-size: 11.5px; color: var(--ink-3)"><span>Tue 8</span><span>Mon 21</span></div>
+<p class="hint">Peaks above your 75-minute budget are spread automatically to the days around them.</p>
+</section>
+<section class="card" aria-labelledby="dk-h">
+<h2 id="dk-h">Knowledge decay estimates</h2>
+<sc-for list="{{ decay }}" as="d" hint-placeholder-count="4"><div class="li"><span style="flex: 1 1 auto; font-size: 13px">{{ d.t }}</span><span class="muted num" style="font-size: 12px">{{ d.n }}</span><span class="tag {{ d.tone }}">{{ d.v }}</span></div></sc-for>
+<p class="hint">Estimated from days since last correct recall and your past accuracy on the topic. An estimate, not a test.</p>
+</section>
+</div>
+</sc-if>
+<p class="demo-note">Demonstration data for one aspirant.</p>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-14" screen-name="Daily revision" context="{{ fbCtx }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab:'today', budget:75, weak:false, session:false, qi:0, picked:null, score:0, finished:false, preset:'std', ints:[1,4,7,11,21,30,45], custom:'1, 4, 7, 11, 21, 30, 45', customErr:false, adaptive:true }; }
+  renderVals() {
+    const s = this.state;
+    // title, subject, first studied, stage, retention, qs, priority score
+    const D = [
+      ['Citizenship','Polity','6 Nov','+30 · 2 days overdue',54,5,100,'bad'],
+      ['Judiciary','Polity','7 Dec','+1 · first recall',82,10,70,''],
+      ['Telangana Movement','Telangana History','4 Dec','+4',74,8,72,''],
+      ['Fundamental Rights','Polity','1 Dec','+7',78,12,68,''],
+      ['Inflation','Economy','27 Nov','+11',63,7,80,''],
+      ['President of India','Polity','17 Nov','+21',66,7,64,''],
+      ['Parliament','Polity','8 Nov','+30',71,6,50,''],
+      ['Indian Rivers','Geography','24 Oct','+45',61,5,58,'']
+    ];
+    const rows = D.map(d => ({ t:d[0], sub:d[1], when:'studied ' + d[2], stage:d[3], ret:d[4], q:d[5], pr:d[6], overdue: d[7] === 'bad' }));
+    let pool = rows.slice().sort((a, b) => b.pr - a.pr);
+    if (s.weak) pool = pool.filter(r => r.ret < 70);
+    let used = 0; const inSet = {};
+    pool.forEach(r => { const m = r.q * 1.25; if (used + m <= s.budget || r.overdue) { inSet[r.t] = 1; used += m; } });
+    const due = rows.map(r => { const inc = !!inSet[r.t]; return { ...r, cls: 'rt' + (inc ? '' : ' def'), rw: r.ret + '%', rbar: 'bar thin ' + (r.ret < 65 ? 'amber' : 'ok'),
+      stTone: r.overdue ? 'bad' : 'amber', pl: !inc ? 'Tomorrow' : r.pr >= 80 ? 'High' : r.pr >= 65 ? 'Medium' : 'Normal', pTone: !inc ? '' : r.pr >= 80 ? 'bad' : r.pr >= 65 ? 'amber' : '' }; });
+    const inRows = rows.filter(r => inSet[r.t]);
+    const inQ = inRows.reduce((a, r) => a + r.q, 0);
+    const Q = [
+      { topic:'Citizenship', when:'6 Nov', q:'Which Part of the Constitution deals with citizenship?', opts:['Part I','Part II','Part III','Part IV'], a:1, why:'Part II (Articles 5–11) covers citizenship.' },
+      { topic:'Judiciary', when:'7 Dec', q:'Under which Article can the Supreme Court review its own judgment?', opts:['Article 129','Article 137','Article 143','Article 32'], a:1, why:'Article 137 empowers the Supreme Court to review its judgments.' },
+      { topic:'Fundamental Rights', when:'1 Dec', q:'Which Article abolishes untouchability?', opts:['Article 14','Article 15','Article 17','Article 18'], a:2, why:'Article 17 abolishes untouchability and forbids its practice.' },
+      { topic:'Parliament', when:'8 Nov', q:'A Money Bill can be introduced only in:', opts:['Rajya Sabha','Lok Sabha','Either House','A joint sitting'], a:1, why:'Article 109: a Money Bill is introduced only in the Lok Sabha.' }
+    ];
+    const cq0 = Q[s.qi] || Q[0];
+    const answered = s.picked !== null;
+    const cq = { ...cq0, opts: cq0.opts.map((t, i) => ({ k: 'ABCD'[i], t, cls: 'opt' + (answered && i === cq0.a ? ' ok' : answered && i === s.picked ? ' bad' : ''), pick: () => { if (!answered) this.setState({ picked:i, score: s.score + (i === cq0.a ? 1 : 0) }); } })) };
+    const right = answered && s.picked === cq0.a;
+    const ints = s.ints;
+    const RET = [['D0',85],['D1',80],['D4',75],['D7',82],['D11',90],['D21',92],['D30',95],['D45',94]];
+    const WL = [75,62,48,80,0,70,55,40,66,72,90,0,58,64];
+    return {
+      crumbs: [{ label:'Revision', href:'Revision.dc.html' }, { label: s.tab === 'today' ? 'Daily revision' : 'Revision tracker' }],
+      tabs: [['today','Today’s revision'],['track','Revision tracker']].map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => this.setState({ tab:k }) })),
+      tabToday: s.tab === 'today', tabTrack: s.tab === 'track',
+      due, inN: inRows.length, inQ, inMin: Math.round(inQ * 1.25), deferredN: rows.length - inRows.length,
+      budget: s.budget, onBudget: (e) => this.setState({ budget: Number(e.target.value) }),
+      weakLabel: s.weak ? 'Show all due' : 'Weak concepts only', weakOnly: () => this.setState({ weak: !s.weak }),
+      inSession: s.session, notSession: !s.session, finished: s.finished, sesScore: s.score + ' of ' + Q.length,
+      startSession: () => this.setState({ session:true, qi:0, picked:null, score:0, finished:false }),
+      endSession: () => this.setState({ session:false, finished:true }),
+      qi: s.qi + 1, qn: Q.length, sesW: Math.round((s.qi + (answered ? 1 : 0)) / Q.length * 100) + '%', cq, answered,
+      fbCls: right ? 'callout ok' : 'callout bad', fbHead: right ? 'Correct.' : 'Not quite.',
+      nextLabel: s.qi === Q.length - 1 ? 'Finish session' : 'Next question',
+      nextQ: () => { if (s.qi === Q.length - 1) this.setState({ session:false, finished:true }); else this.setState({ qi: s.qi + 1, picked:null }); },
+      sums: [['8','due today'],['1','overdue'],['23','due in next 7 days'],['46','completed this month']].map(([v, l]) => ({ v, l })),
+      presets: [['std','+1 4 7 11 21 30 45'],['short','+1 3 7 14 30'],['long','+1 4 9 21 45']].map(([k, l]) => ({ l, on: s.preset === k, cls: s.preset === k ? 'on' : '', pick: () => { const m = { std:[1,4,7,11,21,30,45], short:[1,3,7,14,30], long:[1,4,9,21,45] }[k]; this.setState({ preset:k, ints:m, custom:m.join(', '), customErr:false }); } })),
+      ints, custom: s.custom, onCustom: (e) => this.setState({ custom: e.target.value }), customErr: s.customErr,
+      applyCustom: () => { const v = s.custom.split(',').map(x => Number(x.trim())); const ok = v.length > 1 && v.every((x, i) => Number.isInteger(x) && x > 0 && (i === 0 || x > v[i - 1])); this.setState(ok ? { ints:v, preset:'custom', customErr:false } : { customErr:true }); },
+      adaptive: s.adaptive, toggleAdaptive: () => this.setState({ adaptive: !s.adaptive }),
+      ret: RET.map(([d, v]) => ({ d, v, h: Math.round(v * 1.3) + 'px' })),
+      wl: WL.map((v, i) => ({ h: Math.max(3, v) + 'px', c: v > 75 ? 'var(--amber)' : v === 0 ? 'var(--surface-3)' : 'var(--primary)', t: v + ' min' })),
+      wlDesc: 'Daily revision minutes for the next 14 days: ' + WL.join(', '),
+      decay: [['Citizenship','last recall 32 days ago','54%','bad'],['Indian Rivers','45 days','61%','amber'],['Inflation','11 days · 2 misses','63%','amber'],['Preamble','45 days · strong','94%','ok']].map(([t, n, v, tone]) => ({ t, n, v, tone })),
+      fbCtx: s.session ? 'Combined revision session · ' + cq0.topic : 'Daily revision list · 8 due'
+    };
+  }
+}
+</script>
+</body>
+</html>

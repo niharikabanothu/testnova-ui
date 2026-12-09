@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Exam explorer</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.ex{appearance:none;width:100%;text-align:left;border:0;background:none;padding:10px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ex:hover{background:var(--surface-2)}
+.ex.on{background:var(--primary-soft)}
+.wt{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px}
+.co{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.co div{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
+@media (max-width:820px){.hubgrid{grid-template-columns:minmax(0,1fr)!important}}
+.co span.b{width:100%;max-width:30px;background:var(--primary);border-radius:4px 4px 1px 1px}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="exams" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Exam explorer</h1><p class="sub" style="margin-top: 4px">Patterns, syllabus, notifications, papers and past cut-offs for every supported exam.</p></div></div>
+<div class="grid hubgrid" style="grid-template-columns: minmax(240px, 300px) minmax(0, 1fr)">
+<aside class="card" style="padding: 12px; gap: 10px; align-self: start" aria-label="Exams">
+<label for="xq" class="sr-only">Search exams</label><input id="xq" class="input" placeholder="Search exams" value="{{ q }}" onChange="{{ onQ }}">
+<div class="row" style="gap: 4px"><sc-for list="{{ fams }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div>
+<div class="col" style="gap: 2px">
+<sc-for list="{{ list }}" as="e" hint-placeholder-count="10"><button class="{{ e.cls }}" onClick="{{ e.pick }}" aria-pressed="{{ e.on }}"><span><b style="font-size: 13px">{{ e.n }}</b><br><span class="hint">{{ e.body }}</span></span><sc-if value="{{ e.tag }}"><span class="tag {{ e.tone }}">{{ e.tag }}</span></sc-if></button></sc-for>
+<sc-if value="{{ none }}"><div class="empty">No exams match.</div></sc-if>
+</div>
+</aside>
+<section class="col" style="gap: 16px; min-width: 0">
+<div class="card">
+<div class="card-h"><div><span class="eyebrow">{{ d.body }}</span><h2 style="font-size: 20px">{{ d.n }}</h2></div>
+<div class="row"><sc-if value="{{ d.isPrimary }}"><span class="tag primary">Your primary exam</span></sc-if><sc-if value="{{ d.canAdd }}"><button class="btn btn-sm" onClick="{{ addSec }}">{{ secLabel }}</button></sc-if><button class="btn btn-sm" onClick="{{ openSwitch }}" disabled="{{ d.isPrimary }}">Make primary</button><a class="btn btn-sm btn-lens" href="CrossExam.dc.html">Compatibility</a></div></div>
+<div class="tabs" role="tablist" aria-label="Exam sections"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+
+<sc-if value="{{ tOv }}">
+<div class="grid g3"><div class="well"><span class="eyebrow">Next exam</span><div style="font-weight: 700">{{ d.date }}</div><span class="tag amber">Tentative</span></div><div class="well"><span class="eyebrow">Written papers</span><div style="font-weight: 700">{{ d.papers }}</div></div><div class="well"><span class="eyebrow">Marking</span><div style="font-weight: 700">{{ d.marking }}</div></div></div>
+<h3>Selection stages</h3>
+<sc-for list="{{ d.stages }}" as="s" hint-placeholder-count="3"><div class="li"><span class="tag {{ s.tone }}">{{ s.k }}</span><span style="flex: 1 1 auto; font-size: 13px">{{ s.l }}</span><span class="hint">{{ s.note }}</span></div></sc-for>
+<p class="hint">Written preparation is measured in TestNova. Physical tests and interviews are listed separately and never scored.</p>
+<h3>Eligibility (summary)</h3><p class="sub" style="font-size: 13px">{{ d.elig }} Confirm in the official notification.</p>
+</sc-if>
+
+<sc-if value="{{ tSyl }}">
+<p class="hint">Official wording is preserved; each line maps to nodes in the unified syllabus.</p>
+<sc-for list="{{ d.syl }}" as="s" hint-placeholder-count="5"><div class="li" style="align-items: flex-start"><span class="tag mono">{{ s.code }}</span><span style="flex: 1 1 auto; font-size: 13px">“{{ s.w }}”</span><a class="tag primary" href="Syllabus.dc.html">{{ s.map }}</a></div></sc-for>
+<p class="demo-note">Syllabus version {{ d.ver }} · wording shown is a paraphrased placeholder until the official PDF is imported.</p>
+</sc-if>
+
+<sc-if value="{{ tNot }}">
+<sc-for list="{{ d.notifs }}" as="n" hint-placeholder-count="3"><div class="li"><span class="tag {{ n.tone }}">{{ n.st }}</span><span style="flex: 1 1 auto; font-size: 13px">{{ n.t }}</span><span class="hint">{{ n.w }}</span></div></sc-for>
+<p class="hint">Outdated notices stay visible but greyed, so old dates are never mistaken for current ones.</p>
+</sc-if>
+
+<sc-if value="{{ tPap }}">
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Year</th><th>Paper</th><th>Questions</th><th>Answer key</th><th></th></tr></thead><tbody>
+<sc-for list="{{ d.papersList }}" as="p" hint-placeholder-count="5"><tr><td class="num">{{ p.y }}</td><td>{{ p.p }}</td><td class="num">{{ p.n }}</td><td><span class="tag {{ p.tone }}">{{ p.k }}</span></td><td><a class="btn btn-sm" href="PYQBank.dc.html">Open</a></td></tr></sc-for>
+</tbody></table></div>
+</sc-if>
+
+<sc-if value="{{ tCut }}">
+<div class="callout amber" style="font-size: 12.5px"><span><b>Illustrative values.</b> Real cut-offs and marks come from the commission’s published result PDFs and are imported through the admin register. The layout and calculations are final; the numbers are not.</span></div>
+<div class="row"><label for="cat" class="lbl">Category</label><select id="cat" class="select" style="width: 160px" value="{{ cat }}" onChange="{{ onCat }}"><option value="gen">General</option><option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option><option value="ews">EWS</option></select><span class="hint">Prelims qualifying marks out of {{ d.maxMarks }}</span></div>
+<div class="co" role="img" aria-label="{{ coDesc }}"><sc-for list="{{ cut }}" as="c" hint-placeholder-count="8"><div><span class="num" style="font-size: 11px">{{ c.v }}</span><span class="b" style="height: {{ c.h }}"></span><span style="font-size: 11px">{{ c.y }}</span></div></sc-for></div>
+<div class="grid g2">
+<div><h3>Where marks came from (PYQ share)</h3><sc-for list="{{ d.weights }}" as="w" hint-placeholder-count="6"><div class="wt" style="margin-top: 6px"><span>{{ w.l }}</span><div class="bar thin"><span style="width: {{ w.w }}"></span></div><span class="num" style="text-align: right">{{ w.v }}%</span></div></sc-for></div>
+<div><h3>What it means for you</h3><p class="sub" style="font-size: 13px">{{ d.cutTake }}</p><a class="btn btn-sm" href="Tracker.dc.html">Compare with your tracker</a></div>
+</div>
+</sc-if>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<sc-if value="{{ switchOpen }}">
+<div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="sw-h"><div class="modal">
+<h2 id="sw-h">Make {{ d.n }} your primary exam?</h2>
+<p class="sub" style="font-size: 13px">Your plan will be rebuilt around it. Nothing you’ve studied is lost: completed topics, attempts, mistakes, revision history and mastery all stay in your knowledge profile. TGPSC Group I becomes a secondary exam.</p>
+<div class="row" style="justify-content: flex-end"><button class="btn" onClick="{{ closeSwitch }}">Cancel</button><button class="btn btn-primary" onClick="{{ doSwitch }}">Switch primary (demo)</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ toast }}"><div class="toast" role="status">{{ toast }}</div></sc-if>
+<dc-import name="Feedback" screen-id="SCR-STU-13" screen-name="Exam explorer" context="Exam: {{ d.n }} · tab: {{ tab }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel:'upsc', q:'', fam:'all', tab:'ov', cat:'gen', sec:{ upsc:1, capf:1, g2:1, si:1 }, sw:false, toast:'' }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const E = {
+      g1:['TGPSC Group I','TGPSC','tg','22 Aug 2027','Prelims 1 · Mains 7','+1 · no negative',150,[['Written','Prelims (objective, screening)','Measured'],['Written','Mains (descriptive)','Measured · Mains workspace'],['Other','Certificate verification','Not scored']],'Graduate; age and local-candidate rules apply.'],
+      g2:['TGPSC Group II','TGPSC','tg','10 Oct 2027','4 papers','+1 · no negative',600,[['Written','Papers I–IV (objective)','Measured'],['Other','Certificate verification','Not scored']],'Graduate; age rules by post.'],
+      g4:['TGPSC Group IV','TGPSC','tg','mid-2027','2 papers','+1 · no negative',300,[['Written','Papers I–II','Measured']],'Varies by post.'],
+      upsc:['UPSC CSE Prelims','UPSC','upsc','30 May 2027','GS I + CSAT','+2 · −0.66',200,[['Written','Prelims GS I (merit) + CSAT (qualifying)','Measured'],['Written','Mains (9 descriptive papers)','Measured · Mains workspace'],['Other','Personality test (interview)','Not scored']],'Graduate; age 21–32 for general category with category relaxations; attempt limits apply.'],
+      capf:['UPSC CAPF (AC)','UPSC','upsc','27 Jun 2027','Paper I + II','+2 · −0.66',250,[['Written','Paper I (objective)','Measured'],['Written','Paper II (essay, comprehension)','Mains workspace'],['Other','Physical & medical','Not scored'],['Other','Interview','Not scored']],'Graduate; age 20–25.'],
+      ap1:['APPSC Group I','APPSC','ap','2027','Prelims 2 · Mains 7','+1 · −1/3',240,[['Written','Prelims','Measured'],['Written','Mains','Measured · Mains workspace'],['Other','Interview','Not scored']],'Graduate; AP local rules.'],
+      si:['Telangana SI','TSLPRB','police','21 Nov 2027','Prelims + Final','+1 · −0.25',200,[['Written','Preliminary written test','Measured'],['Other','Physical measurement & efficiency','Not scored'],['Written','Final written exam','Measured']],'Graduate; height and physical standards apply.'],
+      apsi:['AP SI','APSLPRB','police','2027','Prelims + Final','+1 · −0.25',200,[['Written','Preliminary written test','Measured'],['Other','Physical tests','Not scored']],'Graduate; AP rules.'],
+      mppsc:['MPPSC State Service','MPPSC','state','2027','GS + aptitude','+2 · no negative',200,[['Written','Prelims','Measured'],['Written','Mains','Mains workspace'],['Other','Interview','Not scored']],'Graduate; MP domicile rules for some posts.'],
+      uppsc:['UPPSC PCS','UPPSC','state','2027','GS + CSAT','+2 · −0.66',200,[['Written','Prelims','Measured'],['Written','Mains','Mains workspace'],['Other','Interview','Not scored']],'Graduate.']
+    };
+    const FAM = [['all','All'],['upsc','UPSC'],['tg','TGPSC'],['ap','APPSC'],['police','Police'],['state','Other PSCs']];
+    const q = s.q.trim().toLowerCase();
+    const list = Object.keys(E).filter(k => (s.fam === 'all' || E[k][2] === s.fam) && (!q || E[k][0].toLowerCase().includes(q))).map(k => ({ n:E[k][0], body:E[k][1], on: s.sel === k, cls: 'ex' + (s.sel === k ? ' on' : ''), tag: k === 'g1' ? 'Primary' : s.sec[k] ? 'Secondary' : '', tone: k === 'g1' ? 'primary' : 'lens', pick: () => set({ sel:k }) }));
+    const e = E[s.sel];
+    const CUT = { gen:[92,98,88,95,87,90,84,91], obc:[89,95,85,92,84,87,81,88], sc:[75,82,72,79,70,74,69,76], st:[72,78,70,76,68,71,66,73], ews:[86,92,82,90,81,85,79,87] };
+    const yrs = ['2018','2019','2020','2021','2022','2023','2024','2025'];
+    const scale = e[6] / 200;
+    const cut = CUT[s.cat].map((v, i) => ({ y: yrs[i].slice(2), v: Math.round(v * scale), h: Math.round(v / 100 * 120) + 'px' }));
+    const W = s.sel === 'upsc' || s.sel === 'capf' ? [['Polity',16],['Environment',15],['Economy',14],['History & culture',18],['Geography',13],['Sci & Tech',12],['Current affairs',12]] : [['Polity',14],['State history & culture',20],['Economy',12],['Geography',12],['Reasoning',16],['Science',12],['Current affairs',14]];
+    const d = { n:e[0], body:e[1], date:e[3], papers:e[4], marking:e[5], maxMarks:e[6], elig:e[8], isPrimary: s.sel === 'g1', canAdd: s.sel !== 'g1', ver: s.sel.toUpperCase() + '-2026',
+      stages: e[7].map(([k, l, note]) => ({ k, l, note, tone: k === 'Written' ? 'primary' : '' })),
+      syl: [['GS-1','Indian Polity and Governance: Constitution, political system, rights issues','Indian Polity'],['GS-2','History of India and the national movement','Modern Indian History'],['GS-3','Geography of India and the world','Geography'],['GS-4','Economic and social development','Indian Economy'],['GS-5','Environmental ecology, biodiversity and climate change','Environment']].map(([code, w, map]) => ({ code, w, map })),
+      notifs: [['Expected','Next cycle notification','Watching','amber'],['Current','Syllabus and scheme of examination','Imported','ok'],['Outdated','Previous cycle notice (dates no longer valid)','Archived','']].map(([st, t, w, tone]) => ({ st, t, w, tone })),
+      papersList: [['2025','GS Paper I',100,'Verified','ok'],['2024','GS Paper I',100,'Verified','ok'],['2023','GS Paper I',100,'Verified','ok'],['2022','GS Paper I',100,'In review','amber'],['2021','GS Paper I',100,'Pending import','']].map(([y, p, n, k, tone]) => ({ y, p, n, k, tone })),
+      weights: W.map(([l, v]) => ({ l, v, w: (v / 20 * 100) + '%' })),
+      cutTake: 'Cut-offs have moved within a band of roughly 10% of the paper over eight cycles, so “safe” is a range, not a number. Your largest gaps for this exam sit in the subjects with the biggest PYQ share above, which is where the planner will push first.' };
+    const TABS = [['ov','Overview'],['syl','Official syllabus'],['not','Notifications'],['pap','Previous papers'],['cut','Cut-offs & marks']];
+    return {
+      crumbs: [{ label:'Exams', href:'ExamHub.dc.html' }, { label: e[0] }],
+      q: s.q, onQ: (ev) => set({ q: ev.target.value }), fams: FAM.map(([k, l]) => ({ l, on: s.fam === k, cls: 'chip' + (s.fam === k ? ' on' : ''), pick: () => set({ fam:k }) })), list, none: list.length === 0, d,
+      tab: s.tab, tabs: TABS.map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => set({ tab:k }) })),
+      tOv: s.tab === 'ov', tSyl: s.tab === 'syl', tNot: s.tab === 'not', tPap: s.tab === 'pap', tCut: s.tab === 'cut',
+      cat: s.cat, onCat: (ev) => set({ cat: ev.target.value }), cut, coDesc: 'Illustrative qualifying marks by year: ' + cut.map(c => c.y + ' ' + c.v).join(', '),
+      secLabel: s.sec[s.sel] ? 'Stop tracking' : 'Add as secondary', addSec: () => set({ sec: { ...s.sec, [s.sel]: s.sec[s.sel] ? 0 : 1 } }),
+      switchOpen: s.sw, openSwitch: () => set({ sw:true }), closeSwitch: () => set({ sw:false }),
+      doSwitch: () => { set({ sw:false, toast: e[0] + ' is now primary (demo). All progress kept.' }); setTimeout(() => set({ toast:'' }), 3000); }, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T16:45:00Z"
+ },
+ "title": "TestNova",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Inventory.dc.html": {
+   "x": -1600,
+   "y": 0,
+   "w": 1440,
+   "h": 9400,
+   "title": "00 \u00b7 Audit, inventory & traceability",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "System.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "title": "01 \u00b7 Design system",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Shell.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 264,
+   "h": 960,
+   "title": "Component \u00b7 Navigation",
+   "is_interactive": true
+  },
+  "Topbar.dc.html": {
+   "x": 3384,
+   "y": 0,
+   "w": 1200,
+   "h": 72,
+   "title": "Component \u00b7 Top bar",
+   "is_interactive": true
+  },
+  "Feedback.dc.html": {
+   "x": 3384,
+   "y": 152,
+   "w": 460,
+   "h": 760,
+   "title": "Component \u00b7 Global feedback",
+   "is_interactive": true
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 2960,
+   "w": 1440,
+   "h": 1900,
+   "title": "SCR-STU-03 \u00b7 Overview",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Topic.dc.html": {
+   "x": 1520,
+   "y": 2960,
+   "w": 1440,
+   "h": 1800,
+   "title": "SCR-STU-08 \u00b7 Topic workspace + exam lens",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CrossExam.dc.html": {
+   "x": 3040,
+   "y": 2960,
+   "w": 1440,
+   "h": 1700,
+   "title": "SCR-STU-12 \u00b7 Cross-exam diagnostic & bridge",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Syllabus.dc.html": {
+   "x": 0,
+   "y": 5220,
+   "w": 1440,
+   "h": 1800,
+   "title": "SCR-STU-06 \u00b7 Unified syllabus",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tracker.dc.html": {
+   "x": 1520,
+   "y": 5220,
+   "w": 1440,
+   "h": 1600,
+   "title": "SCR-STU-07 \u00b7 Syllabus tracker",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Planner.dc.html": {
+   "x": 3040,
+   "y": 5220,
+   "w": 1440,
+   "h": 1500,
+   "title": "SCR-STU-05 \u00b7 Study plan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Revision.dc.html": {
+   "x": 0,
+   "y": 7380,
+   "w": 1440,
+   "h": 1500,
+   "title": "SCR-STU-14 \u00b7 Daily revision & tracker",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WrongBook.dc.html": {
+   "x": 1520,
+   "y": 7380,
+   "w": 1440,
+   "h": 1400,
+   "title": "SCR-STU-16 \u00b7 Wrong answer book",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Practice.dc.html": {
+   "x": 3040,
+   "y": 7380,
+   "w": 1440,
+   "h": 1900,
+   "title": "SCR-STU-09/10/11 \u00b7 Custom test engine",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Calendar.dc.html": {
+   "x": 0,
+   "y": 9640,
+   "w": 1440,
+   "h": 1300,
+   "title": "SCR-STU-04 \u00b7 Exam calendar",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Opportunities.dc.html": {
+   "x": 1520,
+   "y": 9640,
+   "w": 1440,
+   "h": 1400,
+   "title": "SCR-STU-20 \u00b7 Exam opportunities",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mentors.dc.html": {
+   "x": 3040,
+   "y": 9640,
+   "w": 1440,
+   "h": 1500,
+   "title": "SCR-STU-21 \u00b7 Mentors, doubts & sessions",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Admin.dc.html": {
+   "x": 0,
+   "y": 16980,
+   "w": 1440,
+   "h": 1500,
+   "title": "SCR-ADM-01 \u00b7 Admin console",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Onboarding.dc.html": {
+   "x": 4560,
+   "y": 15120,
+   "w": 1440,
+   "h": 960,
+   "title": "SCR-AUT-04 \u00b7 Onboarding",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mobile.dc.html": {
+   "x": 4560,
+   "y": 16980,
+   "w": 390,
+   "h": 844,
+   "title": "SCR-MOB-01 \u00b7 Phone app (splash \u2192 today)",
+   "is_interactive": true
+  },
+  "LaptopOverview.dc.html": {
+   "x": 0,
+   "y": 18840,
+   "w": 1280,
+   "h": 3100,
+   "title": "Laptop 1280 \u00b7 Overview",
+   "is_interactive": true
+  },
+  "LaptopTopic.dc.html": {
+   "x": 1360,
+   "y": 18840,
+   "w": 1280,
+   "h": 2500,
+   "title": "Laptop 1280 \u00b7 Topic workspace",
+   "is_interactive": true
+  },
+  "LaptopPlanner.dc.html": {
+   "x": 2720,
+   "y": 18840,
+   "w": 1280,
+   "h": 1640,
+   "title": "Laptop 1280 \u00b7 Study plan",
+   "is_interactive": true
+  },
+  "LaptopPractice.dc.html": {
+   "x": 4080,
+   "y": 18840,
+   "w": 1280,
+   "h": 1500,
+   "title": "Laptop 1280 \u00b7 Create a test",
+   "is_interactive": true
+  },
+  "PhoneOverview.dc.html": {
+   "x": 0,
+   "y": 22300,
+   "w": 390,
+   "h": 5000,
+   "title": "Phone 390 \u00b7 Overview",
+   "is_interactive": true
+  },
+  "PhoneTopic.dc.html": {
+   "x": 470,
+   "y": 22300,
+   "w": 390,
+   "h": 3900,
+   "title": "Phone 390 \u00b7 Topic workspace",
+   "is_interactive": true
+  },
+  "PhoneRevision.dc.html": {
+   "x": 940,
+   "y": 22300,
+   "w": 390,
+   "h": 2600,
+   "title": "Phone 390 \u00b7 Daily revision",
+   "is_interactive": true
+  },
+  "PhonePractice.dc.html": {
+   "x": 1410,
+   "y": 22300,
+   "w": 390,
+   "h": 2300,
+   "title": "Phone 390 \u00b7 Create a test",
+   "is_interactive": true
+  },
+  "PhoneWrongBook.dc.html": {
+   "x": 1880,
+   "y": 22300,
+   "w": 390,
+   "h": 3000,
+   "title": "Phone 390 \u00b7 Wrong answer book",
+   "is_interactive": true
+  },
+  "ExamHub.dc.html": {
+   "x": 0,
+   "y": 11500,
+   "w": 1440,
+   "h": 1500,
+   "title": "SCR-STU-21 \u00b7 Exam explorer & cut-offs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PYQBank.dc.html": {
+   "x": 1520,
+   "y": 11500,
+   "w": 1440,
+   "h": 1400,
+   "title": "SCR-STU-12 \u00b7 PYQ bank & mocks",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CurrentAffairs.dc.html": {
+   "x": 3040,
+   "y": 11500,
+   "w": 1440,
+   "h": 1500,
+   "title": "SCR-STU-13 \u00b7 Current affairs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Analytics.dc.html": {
+   "x": 4560,
+   "y": 11500,
+   "w": 1440,
+   "h": 1300,
+   "title": "SCR-STU-22 \u00b7 Analytics & weekly report",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mains.dc.html": {
+   "x": 0,
+   "y": 13360,
+   "w": 1440,
+   "h": 1400,
+   "title": "SCR-STU-14 \u00b7 Mains answer writing",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ethics.dc.html": {
+   "x": 1520,
+   "y": 13360,
+   "w": 1440,
+   "h": 1100,
+   "title": "SCR-STU-15 \u00b7 Ethics case simulator",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Community.dc.html": {
+   "x": 3040,
+   "y": 13360,
+   "w": 1440,
+   "h": 1300,
+   "title": "SCR-STU-24 \u00b7 Study circles",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Assistant.dc.html": {
+   "x": 4560,
+   "y": 13360,
+   "w": 1440,
+   "h": 1100,
+   "title": "SCR-STU-05 \u00b7 Assistant & reflection",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Resources.dc.html": {
+   "x": 0,
+   "y": 15120,
+   "w": 1440,
+   "h": 1200,
+   "title": "SCR-STU-16 \u00b7 Resources, offline, scan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 1520,
+   "y": 15120,
+   "w": 1440,
+   "h": 1100,
+   "title": "SCR-STU-25 \u00b7 Profile & settings",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Landing.dc.html": {
+   "x": 3040,
+   "y": 15120,
+   "w": 1440,
+   "h": 1500,
+   "title": "SCR-PUB-01 \u00b7 Public website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Institution.dc.html": {
+   "x": 1520,
+   "y": 16980,
+   "w": 1440,
+   "h": 1100,
+   "title": "SCR-INS-01 \u00b7 Institute portal",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Creator.dc.html": {
+   "x": 3040,
+   "y": 16980,
+   "w": 1440,
+   "h": 1000,
+   "title": "SCR-CRE-01 \u00b7 Creator studio",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Inventory.dc.html",
+  "System.dc.html",
+  "Shell.dc.html",
+  "Topbar.dc.html",
+  "Feedback.dc.html",
+  "Main.dc.html",
+  "Topic.dc.html",
+  "CrossExam.dc.html",
+  "Syllabus.dc.html",
+  "Tracker.dc.html",
+  "Planner.dc.html",
+  "Revision.dc.html",
+  "WrongBook.dc.html",
+  "Practice.dc.html",
+  "Calendar.dc.html",
+  "Opportunities.dc.html",
+  "Mentors.dc.html",
+  "Admin.dc.html",
+  "Onboarding.dc.html",
+  "Mobile.dc.html",
+  "LaptopOverview.dc.html",
+  "LaptopTopic.dc.html",
+  "LaptopPlanner.dc.html",
+  "LaptopPractice.dc.html",
+  "PhoneOverview.dc.html",
+  "PhoneTopic.dc.html",
+  "PhoneRevision.dc.html",
+  "PhonePractice.dc.html",
+  "PhoneWrongBook.dc.html",
+  "ExamHub.dc.html",
+  "PYQBank.dc.html",
+  "CurrentAffairs.dc.html",
+  "Analytics.dc.html",
+  "Mains.dc.html",
+  "Ethics.dc.html",
+  "Community.dc.html",
+  "Assistant.dc.html",
+  "Resources.dc.html",
+  "Settings.dc.html",
+  "Landing.dc.html",
+  "Institution.dc.html",
+  "Creator.dc.html"
+ ],
+ "notes": {
+  "n0": {
+   "x": 0,
+   "y": -260,
+   "text": "TestNova \u00b7 design system & shared components",
+   "kind": "title1",
+   "maxW": 4600
+  },
+  "nInv": {
+   "x": -1600,
+   "y": -260,
+   "text": "Audit & checklist",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "r0": {
+   "x": 0,
+   "y": 2700,
+   "text": "Daily workspace & cross-exam intelligence (the USP)",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r1": {
+   "x": 0,
+   "y": 4960,
+   "text": "Syllabus, tracking & planning",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r2": {
+   "x": 0,
+   "y": 7120,
+   "text": "Revision, recovery & the custom test engine",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r3": {
+   "x": 0,
+   "y": 9380,
+   "text": "Calendar, opportunities & mentorship",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r4": {
+   "x": 0,
+   "y": 11240,
+   "text": "Exams, PYQs, current affairs & analytics",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r5": {
+   "x": 0,
+   "y": 13100,
+   "text": "Mains, ethics, community & assistant",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r6": {
+   "x": 0,
+   "y": 14860,
+   "text": "Resources, settings, public site & onboarding",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r7": {
+   "x": 0,
+   "y": 16720,
+   "text": "Admin, institute & creator portals \u00b7 phone app",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "n6": {
+   "x": 0,
+   "y": 18580,
+   "text": "Laptop layouts (1280 px)",
+   "kind": "title1",
+   "maxW": 5200
+  },
+  "n7": {
+   "x": 0,
+   "y": 22040,
+   "text": "Phone layouts (390 px) \u00b7 same live screens",
+   "kind": "title1",
+   "maxW": 2260
+  }
+ },
+ "designSystems": []
+}

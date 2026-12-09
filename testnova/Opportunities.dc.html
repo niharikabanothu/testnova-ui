@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Exam opportunities</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.op{appearance:none;text-align:left;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) 110px;gap:14px;align-items:center;padding:14px 12px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;border-radius:8px}
+.op:hover{background:var(--surface-2)}
+.op.on{background:var(--lens-soft)}
+.cellv{display:flex;flex-direction:column;gap:4px;min-width:0}
+@media (max-width:900px){.op{grid-template-columns:minmax(0,1fr) 100px}.op .hide-s{display:none}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="opps" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px"><h1>Exam opportunities</h1><p class="sub" style="margin-top: 4px">What your Group I preparation already covers elsewhere. Your primary goal stays first.</p></div>
+<div class="field"><label for="freq">Suggest new exams</label><select id="freq" class="select" style="width: 210px" value="{{ freq }}" onChange="{{ onFreq }}"><option value="ask">Only when I open this page</option><option value="month">Monthly digest</option><option value="off">Never</option></select></div>
+</div>
+
+<section class="card" style="padding: 12px" aria-label="Exams">
+<div class="op" style="cursor: default; border-bottom: 1px solid var(--line-strong)"><span class="eyebrow">Exam</span><span class="eyebrow hide-s">Overlap with Group I</span><span class="eyebrow hide-s">Your coverage</span><span class="eyebrow hide-s">Practice evidence</span><span class="eyebrow">Status</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+<button class="{{ r.cls }}" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}">
+<div class="cellv"><b style="font-size: 14px">{{ r.n }}</b><span class="hint">{{ r.date }} · {{ r.cert }}</span></div>
+<div class="cellv hide-s"><span class="num" style="font-weight: 600">{{ r.ov }}%</span><div class="bar thin lens"><span style="width: {{ r.ovw }}"></span></div></div>
+<div class="cellv hide-s"><span class="num" style="font-weight: 600">{{ r.cv }}%</span><div class="bar thin"><span style="width: {{ r.cvw }}"></span></div></div>
+<div class="cellv hide-s"><span style="font-size: 13px">{{ r.ev }}</span></div>
+<span class="tag {{ r.stTone }}">{{ r.st }}</span>
+</button>
+</sc-for>
+</section>
+
+<div class="grid g-main">
+<section class="card" aria-labelledby="dt-h">
+<div class="card-h"><div><h2 id="dt-h">{{ d.n }}</h2><p class="muted" style="font-size: 12.5px">{{ d.body }} · {{ d.date }} ({{ d.cert }})</p></div>
+<div class="row"><sc-if value="{{ d.canAdd }}"><button class="btn btn-primary" onClick="{{ add }}">Add as secondary exam</button></sc-if><sc-if value="{{ d.isSec }}"><button class="btn" onClick="{{ remove }}">Stop tracking</button></sc-if><a class="btn btn-lens" href="CrossExam.dc.html">Generate bridge plan</a></div></div>
+<div class="grid g4">
+<div class="well"><span class="eyebrow">Already covered</span><div class="num" style="font-weight: 700; font-size: 18px">{{ d.cv }}%</div></div>
+<div class="well"><span class="eyebrow">Remaining effort</span><div class="num" style="font-weight: 700; font-size: 18px">~{{ d.hrs }} h</div></div>
+<div class="well"><span class="eyebrow">Additional topics</span><div class="num" style="font-weight: 700; font-size: 18px">{{ d.topics }}</div></div>
+<div class="well"><span class="eyebrow">Practice evidence</span><div style="font-weight: 600; font-size: 13px">{{ d.ev }}</div></div>
+</div>
+<div class="grid g2">
+<div><h3>Conceptual gaps</h3><sc-for list="{{ d.gaps }}" as="g" hint-placeholder-count="3"><div class="li" style="padding: 8px 0; font-size: 13px">{{ g }}</div></sc-for></div>
+<div><h3>Selection stages</h3>
+<sc-for list="{{ d.stages }}" as="g" hint-placeholder-count="3"><div class="li" style="padding: 8px 0"><span style="flex: 1 1 auto; font-size: 13px">{{ g.l }}</span><span class="tag {{ g.tone }}">{{ g.t }}</span></div></sc-for>
+<p class="hint">TestNova measures written-exam preparation only. Physical tests and interviews are listed, never scored.</p></div>
+</div>
+<div class="callout" style="font-size: 13px"><span><b>Eligibility (from your profile):</b> {{ d.elig }} Always confirm in the official notification.</span></div>
+</section>
+<section class="card" aria-labelledby="bk-h">
+<h2 id="bk-h">Backup-plan guidance</h2>
+<p class="sub" style="font-size: 13px">If Group I doesn’t go your way this cycle, your knowledge doesn’t reset. Exams that reuse most of it:</p>
+<div class="li"><span class="tag ok">High reuse</span><span style="font-size: 13px; flex: 1 1 auto">TGPSC Group II, III and IV share Polity, Telangana History and Economy</span></div>
+<div class="li"><span class="tag primary">Medium</span><span style="font-size: 13px; flex: 1 1 auto">Telangana and AP SI: add Reasoning and Arithmetic</span></div>
+<div class="li"><span class="tag">Stretch</span><span style="font-size: 13px; flex: 1 1 auto">UPSC CSE: add Science &amp; Tech, Environment and statement-based practice</span></div>
+<p class="hint">Opportunities never add tasks to your plan unless you choose “Add” and confirm a bridge plan.</p>
+</section>
+</div>
+<p class="demo-note">Illustrative figures consistent with the syllabus tracker. Not eligibility advice; dates are placeholders.</p>
+</div>
+</main>
+</div>
+<sc-if value="{{ toast }}"><div class="toast" role="status" aria-live="polite">{{ toast }}</div></sc-if>
+<dc-import name="Feedback" screen-id="SCR-STU-20" screen-name="Exam opportunities" context="Selected: {{ d.n }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel:'g4', sec:{ upsc:1, capf:1, g2:1, si:1 }, freq:'ask', toast:'' }; }
+  renderVals() {
+    const s = this.state;
+    // key, name, body, date, overlap, coverage, evidence, hours, topics, gaps, stages, elig
+    const E = [
+      ['g4','TGPSC Group IV','TGPSC','Tentative mid-2027',88,48,'No attempts yet',60,9,['Secretarial abilities paper','Basic arithmetic','State welfare schemes'],[['Written paper I & II','Measured','primary'],['Certificate verification','Not scored','']],'Graduate-level posts listed in your profile match; age within limit.'],
+      ['g3','TGPSC Group III','TGPSC','Tentative 2027',84,43,'No attempts yet',80,12,['Paper III: economy & development','Indian society','Mental ability'],[['Written papers I–III','Measured','primary'],['Certificate verification','Not scored','']],'Matches your degree and age.'],
+      ['g2','TGPSC Group II','TGPSC','10 Oct 2027',82,40,'17 Qs · 82%',30,11,['Paper III: Telangana economy','Reasoning','Welfare schemes'],[['Written papers I–IV','Measured','primary'],['Certificate verification','Not scored','']],'Matches your degree and age.'],
+      ['si','Telangana SI','TSLPRB','21 Nov 2027',70,38,'No attempts yet',22,14,['Reasoning & mental ability','Arithmetic','Police & local administration'],[['Prelims written test','Measured','primary'],['Physical measurement & efficiency','Not scored','amber'],['Final written exam','Measured','primary']],'Check height and physical standards in the notification; TestNova doesn’t assess them.'],
+      ['apsi','AP SI','APSLPRB','Tentative 2027',66,34,'No attempts yet',40,18,['AP history & culture','Reasoning','Arithmetic'],[['Prelims written test','Measured','primary'],['Physical tests','Not scored','amber']],'AP domicile rules may apply; confirm in the notification.'],
+      ['ap1','APPSC Group I','APPSC','Tentative 2027',72,27,'No attempts yet',140,32,['AP history & economy','AP reorganisation issues','Mains descriptive papers'],[['Prelims','Measured','primary'],['Mains (descriptive)','Next iteration',''],['Interview','Not scored','']],'Matches your degree and age.'],
+      ['capf','UPSC CAPF (AC)','UPSC','27 Jun 2027',64,24,'5 Qs · 60% (small)',120,38,['Defence & security topics','Modern history: wars','Paper II essay & comprehension'],[['Paper I (objective)','Measured','primary'],['Paper II (descriptive)','Next iteration',''],['Physical & medical','Not scored','amber'],['Interview','Not scored','']],'Age 20–25 rule applies; your profile age fits (demo).'],
+      ['upsc','UPSC CSE Prelims','UPSC','30 May 2027',58,21,'25 Qs · 60%',160,46,['Science & Technology','Environment & Ecology','Statement-based practice'],[['Prelims GS I','Measured','primary'],['CSAT (qualifying)','Measured','primary'],['Mains & interview','Next iteration','']],'Graduate; attempts and age limits apply by category.']
+    ];
+    const rows = E.map(e => { const sec = !!s.sec[e[0]]; return { n:e[1], date:e[3], cert: e[3].startsWith('Tentative') ? 'tentative' : 'illustrative', ov:e[4], ovw:e[4] + '%', cv:e[5], cvw:e[5] + '%', ev:e[6], st: sec ? 'Secondary' : 'Suggested', stTone: sec ? 'lens' : '', on: s.sel === e[0], cls: 'op' + (s.sel === e[0] ? ' on' : ''), pick: () => this.setState({ sel:e[0] }) }; });
+    const e = E.find(x => x[0] === s.sel);
+    const isSec = !!s.sec[e[0]];
+    const flash = (t) => { this.setState({ toast:t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast:'' }), 2800); };
+    return {
+      crumbs: [{ label:'Intelligence', href:'CrossExam.dc.html' }, { label:'Exam opportunities' }],
+      freq: s.freq, onFreq: (ev) => this.setState({ freq: ev.target.value }),
+      rows,
+      d: { n:e[1], body:e[2], date:e[3], cert: e[3].startsWith('Tentative') ? 'tentative' : 'illustrative date', cv:e[5], hrs:e[7], topics:e[8], ev:e[6], gaps:e[9], stages:e[10].map(([l, t, tone]) => ({ l, t, tone })), elig:e[11], isSec, canAdd: !isSec },
+      add: () => { this.setState({ sec: { ...s.sec, [e[0]]: 1 } }); flash(e[1] + ' added as a secondary exam. Your primary plan is unchanged.'); },
+      remove: () => { const n = { ...s.sec }; delete n[e[0]]; this.setState({ sec:n }); flash('Stopped tracking ' + e[1] + '. Your progress on shared concepts is kept.'); },
+      toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Study once, prepare for many exams</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.lw{max-width:1180px;margin:0 auto;padding:0 32px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding:72px 0 56px}
+.xr{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:13px}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:40px 0}.lw{padding:0 18px}}
+</style>
+</helmet>
+<div style="background: var(--bg); min-height: 100vh">
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)"><div class="lw row" style="padding-top: 14px; padding-bottom: 14px">
+<b style="font-family: var(--font-head); font-size: 18px; font-weight: 800">TestNova</b>
+<span class="spacer"></span>
+<nav class="row" aria-label="Site"><a class="btn btn-ghost btn-sm" href="#how">How it works</a><a class="btn btn-ghost btn-sm" href="Institution.dc.html">For institutes</a><a class="btn btn-ghost btn-sm" href="Mentors.dc.html">For mentors</a><a class="btn btn-ghost btn-sm" href="Creator.dc.html">For educators</a></nav>
+<a class="btn btn-sm" href="Onboarding.dc.html">Log in</a><a class="btn btn-sm btn-primary" href="Onboarding.dc.html">Start free</a>
+</div></header>
+<main>
+<section class="lw hero">
+<div class="col" style="gap: 18px">
+<span class="eyebrow" style="color: var(--lens)">UPSC · State PSCs · Police recruitment</span>
+<h1 style="font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Study once.<br>Prepare for many exams.</h1>
+<p class="sub" style="font-size: 17px; max-width: 520px">TestNova maps every topic you study to every exam that tests it, so a Group I aspirant can see exactly how far that preparation already goes for Group II, SI or UPSC, and what’s still missing.</p>
+<div class="row"><a class="btn btn-primary btn-lg" href="Onboarding.dc.html">Set up my preparation</a><a class="btn btn-lg" href="#how">See how it works</a></div>
+<p class="hint">Free to start. No card needed.</p>
+</div>
+<div class="card" style="gap: 12px" aria-label="Example: one topic across exams">
+<span class="eyebrow">Example · Fundamental Rights, studied for Group I</span>
+<sc-for list="{{ xr }}" as="x" hint-placeholder-count="5"><div class="xr"><span>{{ x.n }}</span><div class="bar lens"><span style="width: {{ x.w }}"></span></div><span class="num" style="font-weight: 700">{{ x.v }}%</span></div></sc-for>
+<p class="hint">Share of each exam’s past questions on this topic that need only what you’ve studied. Illustrative, and never a chance of selection.</p>
+</div>
+</section>
+<section id="how" class="lw" style="padding: 24px 0 56px">
+<h2 style="font-size: 24px; margin-bottom: 20px">How it works</h2>
+<div class="grid g3"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="3"><div class="card"><span class="tag primary" style="align-self: flex-start">{{ s.n }}</span><h3 style="font-size: 16px">{{ s.t }}</h3><p class="sub" style="font-size: 14px">{{ s.d }}</p></div></sc-for></div>
+</section>
+<section style="background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><div class="lw grid g4" style="padding-top: 40px; padding-bottom: 40px">
+<sc-for list="{{ feats }}" as="f" hint-placeholder-count="8"><div class="col" style="gap: 4px"><b style="font-size: 14px">{{ f.t }}</b><span class="sub" style="font-size: 13px">{{ f.d }}</span></div></sc-for>
+</div></section>
+<section class="lw" style="padding: 48px 0">
+<div class="card" style="flex-direction: row; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="flex: 1 1 420px"><h2>What we promise, and what we don’t</h2><p class="sub" style="font-size: 14px; margin-top: 8px">We show coverage, accuracy and retention as separate numbers with their calculations. We label every official PYQ, expert question and AI-generated question. We never promise selection.</p></div>
+<a class="btn btn-primary btn-lg" href="Onboarding.dc.html">Start free</a>
+</div>
+</section>
+</main>
+<footer style="border-top: 1px solid var(--line)"><div class="lw row" style="padding-top: 20px; padding-bottom: 28px; font-size: 13px"><span class="muted">TestNova · demo site</span><span class="spacer"></span><a href="Settings.dc.html">Privacy</a><a href="Settings.dc.html">Terms</a><a href="Admin.dc.html">Staff login</a></div></footer>
+</div>
+<dc-import name="Feedback" screen-id="SCR-PUB-01" screen-name="Public website" context="Landing page · not signed in" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      xr: [['TGPSC Group I',81],['TGPSC Group II',82],['Telangana SI',92],['UPSC CAPF',78],['UPSC CSE',80]].map(([n, v]) => ({ n, v, w: v + '%' })),
+      steps: [['1','Pick your main exam and others you’d try','One knowledge profile serves all of them. Change targets any time without losing progress.'],['2','Follow a plan you control','Bring your own books and timetable. TestNova adds revision, mistake recovery and cross-exam practice around it.'],['3','See what transfers, and what’s missing','Switch the exam lens on any topic. Get the minimum extra preparation for another exam, not a whole new course.']].map(([n, t, d]) => ({ n, t, d })),
+      feats: [['Unified syllabus','Subject to concept, mapped to each exam'],['Custom tests','Sources, formats, marking, difficulty'],['Smart revision','+1 to +45 day intervals, adaptive'],['Wrong answer book','Resolved only by a fresh question'],['Current affairs','Tagged to syllabus, every 15 days'],['Mains practice','Mentor evaluation, rewrite your answer'],['Shared mentorship','Group sessions from ₹15 a seat'],['Works offline','Notes and tests sync later']].map(([t, d]) => ({ t, d }))
+    };
+  }
+}
+</script>
+</body>
+</html>

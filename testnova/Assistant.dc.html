@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · AI assistant and daily reflection</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:380px}
+.msg{max-width:78%;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55;white-space:pre-line}
+.msg.me{align-self:flex-end;background:var(--primary);color:var(--on-primary);border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.cmp{display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="assistant" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>{{ title }}</h1><p class="sub" style="margin-top: 4px">{{ subtitle }}</p></div><div class="seg" role="group" aria-label="Mode"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></sc-for></div></div>
+<div class="grid g-main">
+<section class="card" aria-label="Conversation">
+<sc-if value="{{ study }}"><div class="row" style="gap: 6px"><span class="tag">Context: Fundamental Rights</span><span class="tag lens">Lens: UPSC CSE</span></div></sc-if>
+<div class="chat" aria-live="polite">
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3"><div class="{{ m.cls }}">{{ m.t }}<sc-if value="{{ m.src }}"><div class="row" style="gap: 6px; margin-top: 8px"><span class="tag {{ m.srcTone }}">{{ m.src }}</span></div></sc-if></div></sc-for>
+<sc-if value="{{ typing }}"><div class="msg ai"><span class="spin" style="color: var(--ink-3)"></span></div></sc-if>
+</div>
+<sc-if value="{{ study }}"><div class="row" style="gap: 6px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button class="chip" onClick="{{ c.send }}">{{ c.l }}</button></sc-for></div></sc-if>
+<form class="cmp" onSubmit="{{ send }}">
+<label for="msg" class="sr-only">Message</label>
+<textarea id="msg" class="textarea" style="min-height: 48px" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="{{ ph }}"></textarea>
+<button type="button" class="btn btn-icon" aria-label="{{ micL }}" title="{{ micL }}" onClick="{{ mic }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg></button>
+<button type="submit" class="btn btn-primary">Send</button>
+</form>
+<sc-if value="{{ micNote }}"><p class="hint">{{ micNote }}</p></sc-if>
+</section>
+<aside class="col" style="gap: 16px; min-width: 0">
+<sc-if value="{{ study }}">
+<section class="card tight"><h3>How answers are sourced</h3><p class="sub" style="font-size: 13px">Answers draw on reviewed notes and verified PYQs first. Each reply shows its source label. Unverified claims are marked, and you can send any answer to a mentor as a doubt.</p><a class="btn btn-sm" href="Mentors.dc.html">Turn this into a mentor doubt</a></section>
+</sc-if>
+<sc-if value="{{ reflect }}">
+<section class="card tight"><h3>About daily reflection</h3><p class="sub" style="font-size: 13px">A private space to talk through your day. It can suggest plan changes, which you approve. It is not therapy and doesn’t diagnose anything.</p>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ usePlan }}" onChange="{{ togglePlan }}">Let it read my study plan and activity</label>
+<button class="btn btn-sm btn-danger" onClick="{{ clearR }}">Delete reflection history</button></section>
+<section class="card tight" style="border-color: var(--lens)"><h3>If things feel heavy</h3><p class="sub" style="font-size: 13px">Talk to someone you trust. In India you can call Tele-MANAS on 14416 (free, 24×7). In an emergency, call 112.</p></section>
+</sc-if>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-28" screen-name="AI assistant" context="Mode: {{ mode }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { mode:'study', draft:'', typing:false, usePlan:true, listen:false, micNote:'',
+      study:[{ me:true, t:'Why is Article 32 itself a fundamental right?' }, { me:false, t:'Because the Constitution makes the remedy part of Part III. Article 32(1) guarantees the right to move the Supreme Court to enforce fundamental rights, so taking away the remedy would take away the rights in practice.\n\nUPSC angle: questions often contrast Article 32 (fundamental rights only) with Article 226 (any legal right).', src:'From reviewed notes · Art 32', tone:'ok' }],
+      reflect:[{ me:false, t:'How did today go? You planned 3 h 35 m and finished 2 of 5 tasks so far.' }] };
+  }
+  reply(text, m = this.state.mode){
+    const t = text.toLowerCase();
+    let r;
+    if (m === 'study') {
+      if (t.includes('mnemonic')) r = { t:'For Articles 14–18, try “E-N-O-U-T”: Equality, No discrimination, Opportunity in employment, Untouchability, Titles.', src:'AI-generated · unreviewed', tone:'amber' };
+      else if (t.includes('pyq')) r = { t:'3 mapped PYQs on Article 32 in the demo bank: UPSC 2024, CAPF 2022, Group I 2023. Open them from the PYQ bank.', src:'From the PYQ bank', tone:'ok' };
+      else if (t.includes('short')) r = { t:'Art 32: right to constitutional remedies; SC issues 5 writs; cannot be suspended except as Art 359 allows; Art 226 is wider.', src:'From reviewed notes', tone:'ok' };
+      else r = { t:'Here’s a first explanation. I couldn’t find this exact point in reviewed notes, so treat it as a draft and check it against your book.', src:'AI-generated · unreviewed', tone:'amber' };
+    } else {
+      if (/(hopeless|give up|can.?t go on|end it)/.test(t)) r = { t:'That sounds really heavy. You don’t have to carry it alone. Please reach out to someone you trust, or call Tele-MANAS on 14416 any time. Would it help to pause the plan for today?' };
+      else if (t.includes('tired') || t.includes('exhaust')) r = { t:'Thanks for saying so. Want me to move the cross-exam challenge and your own reading to tomorrow? Revision and recovery would still fit in about 90 minutes. Nothing changes unless you confirm.' };
+      else r = { t:'Noted. Biggest win today: Article 32 notes. One thing lagging: Telangana Movement reading has slipped twice this week. Shall I suggest a smaller 20-minute slot for it?' };
+    }
+    return { me:false, ...r };
+  }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const study = s.mode === 'study';
+    const list = study ? s.study : s.reflect;
+    const push = (t) => { if (!t.trim()) return; const key = study ? 'study' : 'reflect'; const next = s[key].concat([{ me:true, t:t.trim() }]); set({ [key]: next, draft:'', typing:true }); setTimeout(() => { this.setState({ [key]: this.state[key].concat([this.reply(t, s.mode)]), typing:false }); }, 800); };
+    return {
+      crumbs: [{ label:'Assistant', href:'Assistant.dc.html' }, { label: study ? 'Study assistant' : 'Daily reflection' }], mode: s.mode,
+      title: study ? 'Study assistant' : 'Daily reflection', subtitle: study ? 'Ask about the topic you’re on. Every answer shows where it came from.' : 'A private check-in on your day, your plan and where you’re stuck.',
+      modes: [['study','Study assistant'],['reflect','Daily reflection']].map(([k, l]) => ({ l, on: s.mode === k, cls: s.mode === k ? 'on' : '', pick: () => set({ mode:k }) })),
+      study, reflect: !study,
+      msgs: list.map(m => ({ t:m.t, cls: 'msg ' + (m.me ? 'me' : 'ai'), src:m.src, srcTone:m.tone })), typing: s.typing,
+      chips: ['Give a mnemonic','Related PYQs','Short note'].map(l => ({ l, send: () => push(l) })),
+      draft: s.draft, onDraft: (e) => set({ draft: e.target.value }), ph: study ? 'Ask a doubt, or tap the mic' : 'How was your day?',
+      send: (e) => { e.preventDefault(); push(s.draft); },
+      micL: s.listen ? 'Stop dictation' : 'Dictate with microphone',
+      mic: () => { if (s.listen && this._sr) { this._sr.stop(); return; } const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { set({ micNote:'Voice input isn’t available in this browser. It works in Chrome and on the mobile app.' }); return; } try { const r = this._sr = new SR(); r.lang = 'en-IN'; r.onresult = (ev) => this.setState({ draft: (this.state.draft + ' ' + ev.results[0][0].transcript).trim(), listen:false }); r.onend = () => this.setState({ listen:false, micNote:'' }); r.start(); set({ listen:true, micNote:'Listening…' }); } catch (x) { set({ micNote:'Microphone permission was blocked.' }); } },
+      micNote: s.micNote, usePlan: s.usePlan, togglePlan: () => set({ usePlan: !s.usePlan }), clearR: () => set({ reflect: [] })
+    };
+  }
+}
+</script>
+</body>
+</html>

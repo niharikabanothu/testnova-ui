@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Unified syllabus</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.tree{display:flex;flex-direction:column}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 92px 64px 84px;gap:10px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);padding:0 8px;border-radius:6px}
+.tr:hover{background:var(--surface-2)}
+.tr.sel{background:var(--primary-soft)}
+.tr-name{display:flex;align-items:center;gap:6px;min-width:0}
+.tw{appearance:none;border:0;background:none;width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-3);flex:none}
+.tw:hover{background:var(--surface-3);color:var(--ink)}
+.nm{appearance:none;border:0;background:none;padding:4px 2px;text-align:left;cursor:pointer;font-size:13.5px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--ink-3);text-transform:uppercase;flex:none;width:58px}
+.freq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.freq span{width:4px;border-radius:1px;background:var(--line-strong)}
+.freq span.on{background:var(--primary)}
+@media (max-width:720px){.tr{grid-template-columns:minmax(0,1fr) 84px}.tr .hide-s{display:none}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="syllabus" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px"><h1>Unified syllabus</h1><p class="sub" style="margin-top: 4px">One master tree for every exam. Subject → Unit → Topic → Subtopic → Microtopic → Concept.</p></div>
+<div class="row"><span class="tag">22 subjects</span><span class="tag">1,184 concept nodes</span><span class="tag amber">v2026.11 · demo subset</span></div>
+</div>
+
+<div class="card tight" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px">
+<div style="position: relative; flex: 1 1 280px"><label for="sq" class="sr-only">Search the syllabus</label><svg class="ico" style="position: absolute; left: 12px; top: 11px; color: var(--ink-3)" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="sq" class="input" style="padding-left: 36px" placeholder="Search topics, articles, concepts" value="{{ q }}" onChange="{{ onQ }}"></div>
+<div class="field" style="flex-direction: row; align-items: center; gap: 8px"><label for="ex">Exam</label><select id="ex" class="select" style="width: 200px" value="{{ ex }}" onChange="{{ onEx }}"><option value="all">All exams</option><option value="g1">TGPSC Group I</option><option value="upsc">UPSC CSE Prelims</option><option value="g2">TGPSC Group II</option><option value="si">Telangana SI</option></select></div>
+<div class="seg" role="group" aria-label="Status filter"><sc-for list="{{ stf }}" as="f" hint-placeholder-count="4"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div>
+<button class="btn btn-sm btn-ghost" onClick="{{ collapseAll }}">Collapse all</button>
+</div>
+
+<div class="grid g-main">
+<section class="card" style="padding: 12px" aria-label="Syllabus tree">
+<div class="tr" style="min-height: 32px; border-bottom: 1px solid var(--line-strong)"><span class="eyebrow" style="padding-left: 30px">Node</span><span class="eyebrow">Status</span><span class="eyebrow hide-s">PYQs</span><span class="eyebrow hide-s">Shared</span></div>
+<div class="tree" role="tree" aria-label="Unified syllabus">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="14">
+<div class="{{ r.cls }}" role="treeitem" aria-level="{{ r.lvl }}" aria-expanded="{{ r.ariaExp }}" aria-selected="{{ r.sel }}">
+<div class="tr-name" style="padding-left: {{ r.pad }}">
+<sc-if value="{{ r.hasKids }}"><button class="tw" onClick="{{ r.toggle }}" aria-label="{{ r.twLabel }}"><svg class="ico" style="width: 14px; height: 14px; transform: {{ r.rot }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></sc-if>
+<sc-if value="{{ r.leaf }}"><span style="width: 24px; flex: none"></span></sc-if>
+<span class="lv">{{ r.level }}</span>
+<button class="nm" style="font-weight: {{ r.fw }}" onClick="{{ r.select }}">{{ r.n }}</button>
+<sc-if value="{{ r.bm }}"><svg class="ico" style="width: 13px; height: 13px; color: var(--primary); fill: currentColor" viewBox="0 0 24 24" aria-label="Bookmarked"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></sc-if>
+</div>
+<span class="tag {{ r.tone }}" style="justify-self: start">{{ r.stl }}</span>
+<span class="freq hide-s" role="img" aria-label="{{ r.pyqLabel }}"><span class="{{ r.f1 }}" style="height: 5px"></span><span class="{{ r.f2 }}" style="height: 9px"></span><span class="{{ r.f3 }}" style="height: 14px"></span><b class="num" style="font-size: 11.5px; margin-left: 6px; color: var(--ink-2)">{{ r.pyq }}</b></span>
+<span class="hide-s" style="font-size: 12px; color: var(--ink-3)">{{ r.shared }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ empty }}"><div class="empty"><b style="color: var(--ink)">Nothing matches</b><span>Clear the search or switch the exam filter. Topics outside an exam’s official syllabus are hidden when an exam is selected.</span><button class="btn btn-sm" onClick="{{ clear }}">Clear filters</button></div></sc-if>
+</div>
+<p class="demo-note" style="padding: 8px">Demo subset: Indian Polity and Telangana History are expanded to concept level; other subjects show their first level.</p>
+</section>
+
+<aside class="col" style="gap: 16px; min-width: 0">
+<section class="card" aria-labelledby="det-h">
+<div class="row" style="gap: 6px"><span class="tag mono">{{ d.id }}</span><span class="tag">{{ d.level }}</span><span class="tag {{ d.tone }}">{{ d.stl }}</span></div>
+<h2 id="det-h" style="font-size: 18px">{{ d.n }}</h2>
+<p class="muted" style="font-size: 12.5px">{{ d.path }}</p>
+<div class="row"><a class="btn btn-primary btn-sm" href="Topic.dc.html">Open workspace</a><a class="btn btn-sm" href="Practice.dc.html">Create test</a><button class="btn btn-sm" onClick="{{ toggleBm }}" aria-pressed="{{ d.bm }}">{{ d.bmLabel }}</button></div>
+<div class="divider"></div>
+<h3>Exam mapping</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Exam</th><th>Mapping</th><th>PYQs</th></tr></thead><tbody>
+<sc-for list="{{ d.maps }}" as="m" hint-placeholder-count="4"><tr><td>{{ m.ex }}</td><td><span class="tag {{ m.tone }}">{{ m.m }}</span></td><td class="num">{{ m.p }}</td></tr></sc-for>
+</tbody></table></div>
+<p class="hint">Explicit = named in the official syllabus · Broad = under a wider heading · — = not in that syllabus.</p>
+<div class="grid g2" style="gap: 10px">
+<div class="well"><span class="eyebrow">Difficulty</span><div style="font-weight: 600">{{ d.diff }}</div></div>
+<div class="well"><span class="eyebrow">Depends on</span><div style="font-weight: 600">{{ d.dep }}</div></div>
+</div>
+<div class="well" style="font-size: 12.5px"><span class="eyebrow">Source</span><div>{{ d.src }}</div></div>
+</section>
+<section class="card tight" aria-labelledby="leg-h">
+<h3 id="leg-h">Reading the tree</h3>
+<div class="row" style="gap: 6px"><span class="tag ok">Mastered</span><span class="tag primary">Studied</span><span class="tag amber">Revision due</span><span class="tag">Not started</span></div>
+<p class="hint">PYQ bars show frequency for the selected exam (all exams combined when none is selected). Shared = how many of your 5 tracked exams test the node.</p>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-06" screen-name="Unified syllabus" context="{{ fbCtx }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { open: { S01:1, U1:1, T5:1, ST3:1 }, sel:'ST3', q:'', ex:'all', st:'all', bm: { T5:1, MT3:1 } }; }
+  renderVals() {
+    const s = this.state;
+    const LV = ['Subject','Unit','Topic','Subtopic','Microtopic','Concept'];
+    // id, parent, name, level, status(m/s/r/n), pyq[g1,upsc,g2,si], diff
+    const N = [
+      ['S01','','Indian Polity and Constitution',0,'s',[118,142,96,61],'Moderate'],
+      ['U1','S01','Indian Constitution',1,'s',[84,101,70,44],'Moderate'],
+      ['T1','U1','Historical background & making',2,'m',[6,7,5,4],'Basic'],
+      ['T2','U1','Preamble',2,'m',[5,6,4,3],'Basic'],
+      ['T3','U1','Union and its territory',2,'m',[3,2,3,2],'Basic'],
+      ['T4','U1','Citizenship',2,'r',[4,5,4,2],'Moderate'],
+      ['T5','U1','Fundamental Rights',2,'s',[42,50,38,24],'Moderate'],
+      ['ST1','T5','Article 12 · Definition of State',3,'s',[3,4,3,2],'Basic'],
+      ['ST2','T5','Article 13 · Laws inconsistent with FRs',3,'s',[2,3,2,1],'Moderate'],
+      ['ST3','T5','Articles 14–18 · Right to Equality',3,'s',[9,9,8,6],'Moderate'],
+      ['MT1','ST3','Article 14 · Equality before law',4,'r',[4,4,3,2],'Moderate'],
+      ['C1','MT1','Equal protection of laws',5,'s',[1,2,1,1],'Moderate'],
+      ['C2','MT1','Reasonable classification',5,'r',[2,2,1,0],'Advanced'],
+      ['MT2','ST3','Articles 15–16 · Non-discrimination',4,'s',[3,3,3,2],'Moderate'],
+      ['MT3','ST3','Article 17 · Abolition of untouchability',4,'m',[1,1,1,1],'Basic'],
+      ['MT4','ST3','Article 18 · Abolition of titles',4,'m',[1,1,1,1],'Basic'],
+      ['ST4','T5','Articles 19–22 · Right to Freedom',3,'s',[10,10,8,6],'Advanced'],
+      ['ST5','T5','Articles 23–28 · Exploitation & Religion',3,'s',[7,10,7,5],'Moderate'],
+      ['ST6','T5','Articles 29–30 · Cultural & Educational',3,'s',[3,4,3,2],'Moderate'],
+      ['ST7','T5','Article 32 · Constitutional Remedies',3,'n',[5,4,4,2],'Advanced'],
+      ['ST9','T5','Articles 33–35 · Related provisions',3,'n',[1,1,2,0],'Moderate'],
+      ['ST8','T5','Judicial doctrines',3,'n',[2,5,1,0],'Advanced'],
+      ['T6','U1','Directive Principles of State Policy',2,'r',[8,9,7,4],'Moderate'],
+      ['T7','U1','Fundamental Duties',2,'m',[2,2,2,2],'Basic'],
+      ['U2','S01','Union Government',1,'s',[22,26,17,11],'Moderate'],
+      ['T8','U2','President of India',2,'r',[8,9,6,4],'Moderate'],
+      ['T9','U2','Parliament',2,'r',[10,12,8,5],'Advanced'],
+      ['U3','S01','Judiciary',1,'r',[12,15,9,6],'Advanced'],
+      ['S18','','Telangana History and Culture',0,'s',[64,0,58,30],'Moderate'],
+      ['U4','S18','Telangana Movement (1948–2014)',1,'r',[22,0,20,9],'Moderate'],
+      ['U5','S18','Kakatiyas and medieval Telangana',1,'n',[9,0,8,5],'Moderate'],
+      ['S08','','Indian Economy',0,'s',[52,68,48,18],'Moderate'],
+      ['S05','','Modern Indian History',0,'r',[40,55,36,22],'Moderate'],
+      ['S07','','Indian and World Geography',0,'r',[38,60,30,20],'Moderate'],
+      ['S09','','Environment and Ecology',0,'n',[18,44,14,8],'Moderate'],
+      ['S11','','Science and Technology',0,'n',[20,48,16,14],'Moderate'],
+      ['S16','','Mental Ability and Reasoning',0,'r',[30,0,24,40],'Moderate'],
+      ['S03','','Ancient Indian History',0,'m',[16,28,14,10],'Moderate']
+    ];
+    const EXI = { g1:0, upsc:1, g2:2, si:3 };
+    const by = {}; N.forEach(n => by[n[0]] = n);
+    const kids = {}; N.forEach(n => { (kids[n[1]] = kids[n[1]] || []).push(n[0]); });
+    const ST = { m:['Mastered','ok'], s:['Studied','primary'], r:['Revision due','amber'], n:['Not started',''] };
+    const ex = s.ex, q = s.q.trim().toLowerCase();
+    const pyqOf = (n) => ex === 'all' ? n[5].reduce((a, b) => a + b, 0) : n[5][EXI[ex]];
+    const inExam = (n) => ex === 'all' || n[5][EXI[ex]] > 0;
+    const matchSelf = (n) => (!q || n[2].toLowerCase().includes(q)) && (s.st === 'all' || n[4] === s.st) && inExam(n);
+    const matchMemo = {};
+    const matches = (id) => { if (id in matchMemo) return matchMemo[id]; const n = by[id]; const r = matchSelf(n) || (kids[id] || []).some(matches); return matchMemo[id] = r; };
+    const filtering = !!q || s.st !== 'all';
+    const rows = [];
+    const walk = (pid) => (kids[pid] || []).forEach(id => {
+      const n = by[id]; if (!matches(id)) return;
+      const hasKids = !!(kids[id] && kids[id].length);
+      const open = hasKids && (filtering || !!s.open[id]);
+      const p = pyqOf(n), mx = ex === 'all' ? 300 : 120;
+      const shared = n[5].filter(v => v > 0).length + (n[5][1] > 0 ? 1 : 0);
+      rows.push({ n:n[2], lvl:n[3] + 1, level:LV[n[3]], pad:(n[3] * 18) + 'px', fw: n[3] === 0 ? 700 : n[3] < 3 ? 600 : 500,
+        hasKids, leaf:!hasKids, rot: open ? 'rotate(90deg)' : 'none', ariaExp: hasKids ? String(open) : undefined, twLabel:(open ? 'Collapse ' : 'Expand ') + n[2],
+        toggle: () => this.setState({ open: { ...s.open, [id]: open ? 0 : 1 } }), select: () => this.setState({ sel:id }),
+        sel: s.sel === id, cls: 'tr' + (s.sel === id ? ' sel' : ''), stl: ST[n[4]][0], tone: ST[n[4]][1],
+        pyq: p, pyqLabel: p + ' mapped PYQs', f1: p > 0 ? 'on' : '', f2: p > mx * 0.08 ? 'on' : '', f3: p > mx * 0.25 ? 'on' : '',
+        shared: shared + ' of 5', bm: !!s.bm[id] });
+      if (open) walk(id);
+    });
+    walk('');
+    const sn = by[s.sel] || N[0];
+    const path = []; let c = sn; while (c) { path.unshift(c[2]); c = by[c[1]]; }
+    const MAP = (v, i) => v === 0 ? ['—',''] : (sn[3] <= 2 && i !== 1 ? ['Explicit','ok'] : i === 1 ? ['Broad','lens'] : ['Explicit','ok']);
+    const exNames = ['TGPSC Group I','UPSC CSE Prelims','TGPSC Group II','Telangana SI'];
+    const d = { id:sn[0].replace(/^([A-Z]+)/, 'POL-$1'), n:sn[2], level:LV[sn[3]], path:path.join(' › '), stl:ST[sn[4]][0], tone:ST[sn[4]][1], diff:sn[6],
+      dep: sn[3] >= 3 ? 'Parent topic + Preamble' : 'None', src: 'Constitution of India (bare text); exam syllabus wording preserved in the admin mapping register',
+      maps: sn[5].map((v, i) => ({ ex: exNames[i], m: MAP(v, i)[0], tone: MAP(v, i)[1], p: v })), bm: !!s.bm[sn[0]], bmLabel: s.bm[sn[0]] ? 'Bookmarked' : 'Bookmark' };
+    return {
+      crumbs: [{ label:'Preparation', href:'Syllabus.dc.html' }, { label:'Unified syllabus' }],
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }), ex, onEx: (e) => this.setState({ ex: e.target.value }),
+      stf: [['all','All'],['n','Not started'],['s','Studied'],['r','Revision due'],['m','Mastered']].map(([k, l]) => ({ l, on: s.st === k, cls: s.st === k ? 'on' : '', pick: () => this.setState({ st:k }) })),
+      collapseAll: () => this.setState({ open:{} }), clear: () => this.setState({ q:'', ex:'all', st:'all' }),
+      rows, empty: rows.length === 0, d,
+      toggleBm: () => this.setState({ bm: { ...s.bm, [sn[0]]: s.bm[sn[0]] ? 0 : 1 } }),
+      fbCtx: 'Node ' + d.id + ' · ' + d.n + ' · exam filter: ' + ex
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova for Institutes</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 32px;background:var(--surface);border-bottom:1px solid var(--line)}
+.wk{display:grid;grid-template-columns:160px repeat(6,minmax(52px,1fr));gap:4px;align-items:center;min-width:560px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: var(--bg)">
+<header class="ph"><b style="font-family: var(--font-head); font-size: 17px">TestNova <span class="muted" style="font-weight: 600">for Institutes</span></b><span class="tag">Demo institute · Hyderabad</span><span class="spacer"></span><a class="btn btn-sm btn-ghost" href="Landing.dc.html">Public site</a><span class="tag outline">Role: Institute admin</span></header>
+<div class="tn-content" style="margin: 0 auto">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Batches &amp; licences</h1><p class="sub" style="margin-top: 4px">Institutes see batch-level progress. Individual data appears only for students who share it.</p></div><button class="btn btn-primary" onClick="{{ openAssign }}">Assign a test</button></div>
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ used }}/250</b><span>licences in use</span></div><div class="bar thin"><span style="width: {{ usedW }}"></span></div></div>
+<div class="card tight"><div class="kpi"><b>3</b><span>active batches</span></div></div>
+<div class="card tight"><div class="kpi"><b>68%</b><span>avg weekly plan adherence</span></div></div>
+<div class="card tight"><div class="kpi"><b>31 Jan</b><span>renewal · annual plan</span></div></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Sections"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+<sc-if value="{{ tB }}">
+<div class="row"><label for="bt" class="lbl">Batch</label><select id="bt" class="select" style="width: 260px" value="{{ batch }}" onChange="{{ onBatch }}"><option value="a">Group I Prelims · Morning (92)</option><option value="b">Group II · Weekend (74)</option><option value="c">UPSC Foundation (68)</option></select></div>
+<section class="card"><h2>Weak topics across the batch</h2><p class="hint">Accuracy by topic and week; consenting students only ({{ consent }} of {{ size }}).</p>
+<div style="overflow-x: auto"><div class="wk" role="table" aria-label="Batch accuracy heatmap"><span></span><sc-for list="{{ weeks }}" as="w" hint-placeholder-count="6"><span class="hint" style="text-align: center">{{ w }}</span></sc-for>
+<sc-for list="{{ heat }}" as="r" hint-placeholder-count="5"><span style="font-size: 13px">{{ r.l }}</span><sc-for list="{{ r.c }}" as="c" hint-placeholder-count="6"><span class="heat {{ c.h }}">{{ c.v }}</span></sc-for></sc-for></div></div></section>
+</sc-if>
+<sc-if value="{{ tS }}">
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Student</th><th>Sharing</th><th>Plan adherence</th><th>Accuracy</th><th>Last active</th></tr></thead><tbody>
+<sc-for list="{{ students }}" as="x" hint-placeholder-count="6"><tr><td>{{ x.n }}</td><td><span class="tag {{ x.tone }}">{{ x.share }}</span></td><td class="num">{{ x.a }}</td><td class="num">{{ x.acc }}</td><td>{{ x.l }}</td></tr></sc-for>
+</tbody></table></div>
+<p class="hint">Students choose what to share. Wellbeing check-ins and reflections are never visible to institutes.</p>
+</sc-if>
+<sc-if value="{{ tL }}">
+<section class="card"><h2>Licences &amp; billing</h2>
+<div class="li"><span style="flex: 1 1 auto">Annual plan · 250 seats</span><span class="num">₹[PRICE]</span><span class="tag ok">Active</span></div>
+<div class="li"><span style="flex: 1 1 auto">Branded question sets (licensed content add-on)</span><span class="tag">Not enabled</span></div>
+<div class="row"><button class="btn btn-sm" onClick="{{ addSeats }}">Add 25 seats</button><button class="btn btn-sm btn-ghost" onClick="{{ invoice }}">Download GST invoice</button></div>
+<p class="hint">Invoices carry the institute’s GSTIN for input tax credit.</p></section>
+</sc-if>
+<p class="demo-note">Demo institute and illustrative figures.</p>
+</div>
+</div>
+<sc-if value="{{ assign }}">
+<div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="as-h"><div class="modal">
+<h2 id="as-h">Assign a test to a batch</h2>
+<div class="field"><label for="ab">Batch</label><select id="ab" class="select"><option>Group I Prelims · Morning (92)</option><option>Group II · Weekend (74)</option><option>UPSC Foundation (68)</option></select></div>
+<div class="field"><label for="at">Test</label><select id="at" class="select"><option>Fundamental Rights · 20 Qs · Group I pattern</option><option>Polity sectional · 50 Qs</option></select></div>
+<div class="field"><label for="ad">Due</label><input id="ad" class="input" type="date" value="2026-12-12"></div>
+<div class="row" style="justify-content: flex-end"><button class="btn" onClick="{{ closeAssign }}">Cancel</button><button class="btn btn-primary" onClick="{{ doAssign }}">Assign</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ toast }}"><div class="toast" role="status">{{ toast }}</div></sc-if>
+<dc-import name="Feedback" screen-id="SCR-INS-01" screen-name="Institute dashboard" context="Institute portal · {{ tab }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab:'b', batch:'a', seats:234, assign:false, toast:'' }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o), flash = (t) => { set({ toast:t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast:'' }), 2800); };
+    const B = { a:[92,71,[['Fundamental Rights',[62,66,70,72,75,77]],['Parliament',[55,57,60,58,63,66]],['Telangana Movement',[70,72,74,76,78,80]],['Inflation',[48,52,55,57,60,61]],['Environment',[40,42,45,44,47,50]]]], b:[74,52,[['Telangana economy',[45,48,52,55,57,60]],['Reasoning',[50,53,55,58,61,63]],['Polity',[68,70,73,74,76,78]],['Welfare schemes',[52,55,57,59,62,64]],['Science',[44,46,48,50,51,53]]]], c:[68,60,[['Polity',[50,55,58,61,63,66]],['Economy',[42,45,49,52,55,57]],['Geography',[46,48,50,53,55,58]],['Environment',[38,40,43,46,48,51]],['Sci & Tech',[36,39,41,44,46,48]]]] };
+    const b = B[s.batch];
+    const h = (v) => v >= 75 ? 'h4' : v >= 62 ? 'h3' : v >= 50 ? 'h2' : 'h1';
+    return {
+      tab: s.tab, used: s.seats, usedW: Math.round(s.seats / 250 * 100) + '%',
+      tabs: [['b','Batch insights'],['s','Students'],['l','Licences & billing']].map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => set({ tab:k }) })), tB: s.tab === 'b', tS: s.tab === 's', tL: s.tab === 'l',
+      batch: s.batch, onBatch: (e) => set({ batch: e.target.value }), size: b[0], consent: b[1], weeks: ['W1','W2','W3','W4','W5','W6'],
+      heat: b[2].map(([l, c]) => ({ l, c: c.map(v => ({ v: v + '%', h: h(v) })) })),
+      students: [['Student A','Full progress','ok','84%','78%','Today'],['Student B','Batch only','','—','—','Yesterday'],['Student C','Full progress','ok','61%','64%','5 days ago'],['Student D','Full progress','ok','92%','81%','Today'],['Student E','Batch only','','—','—','2 days ago'],['Student F','Full progress','ok','55%','58%','3 days ago']].map(([n, share, tone, a, acc, l]) => ({ n, share, tone, a, acc, l })),
+      addSeats: () => flash('Request for 25 seats sent (demo). Billing contact will confirm.'), invoice: () => flash('GST invoice downloaded (demo).'),
+      assign: s.assign, openAssign: () => set({ assign:true }), closeAssign: () => set({ assign:false }), doAssign: () => { set({ assign:false }); flash('Test assigned. Students see it in their plan as an institute task.'); }, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

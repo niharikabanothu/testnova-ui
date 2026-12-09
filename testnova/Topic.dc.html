@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Fundamental Rights</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.lensbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);position:relative}
+.metric{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:10px;background:var(--surface-2);min-width:0}
+.metric b{font-family:var(--font-head);font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.mt{display:grid;grid-template-columns:28px minmax(0,1fr) 90px 70px 92px;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.mt:last-child{border-bottom:0}
+.mt input{width:18px;height:18px;accent-color:var(--primary);cursor:pointer}
+.more{position:absolute;top:52px;right:12px;width:320px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:10px;z-index:30;display:flex;flex-direction:column;gap:8px}
+.more-list{max-height:260px;overflow:auto;display:flex;flex-direction:column}
+.more-list button{appearance:none;border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.more-list button:hover{background:var(--surface-2)}
+.ripple{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:12.5px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ripple:last-child{border-bottom:0}
+@media (max-width:720px){.mt{grid-template-columns:28px minmax(0,1fr) 70px}.mt .hide-s{display:none}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="syllabus" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px">
+<div class="row" style="gap: 6px"><span class="tag">Indian Polity</span><span class="tag">Indian Constitution · Part III</span><span class="tag mono">POL-CON-FR</span></div>
+<h1>Fundamental Rights</h1>
+<p class="sub">Articles 12–35 · {{ studiedN }} of 10 microtopics studied · first studied Tue 1 Dec</p>
+</div>
+<div class="row">
+<button class="btn" aria-pressed="{{ bm }}" onClick="{{ toggleBm }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="fill: {{ bmFill }}"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>{{ bmLabel }}</button>
+<a class="btn" href="Practice.dc.html">Create test on this topic</a>
+<a class="btn btn-primary" href="Practice.dc.html">Practise {{ lensShort }} pattern</a>
+</div>
+</div>
+
+<section class="lensbar" aria-label="Exam lens">
+<span class="eyebrow" style="margin-right: 4px">Exam lens</span>
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+<button class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}<sc-if value="{{ c.primary }}"><span style="font-size: 10px; opacity: .8">PRIMARY</span></sc-if></button>
+</sc-for>
+<button class="chip" aria-expanded="{{ moreOpen }}" onClick="{{ toggleMore }}">+ {{ moreCount }} more exams</button>
+<span class="spacer"></span>
+<span class="hint">Same topic, same notes. Only the lens changes.</span>
+<sc-if value="{{ moreOpen }}">
+<div class="more" role="dialog" aria-label="Choose another exam">
+<label class="sr-only" for="lens-q">Search exams</label>
+<input id="lens-q" class="input" placeholder="Search 24 supported exams" value="{{ lq }}" onInput="{{ onLq }}">
+<div class="more-list">
+<sc-for list="{{ moreList }}" as="m" hint-placeholder-count="6"><button onClick="{{ m.pick }}"><span>{{ m.name }}</span><span class="muted" style="font-size: 11.5px">{{ m.fam }}</span></button></sc-for>
+<sc-if value="{{ moreEmpty }}"><div class="empty" style="padding: 12px">No exam matches “{{ lq }}”.</div></sc-if>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section class="card" aria-labelledby="lens-h" style="border-color: var(--lens)">
+<div class="card-h">
+<div><span class="eyebrow" style="color: var(--lens)">Viewing through</span><h2 id="lens-h" style="font-size: 18px">{{ lens.name }}</h2></div>
+<div class="row"><span class="tag lens">{{ lens.pattern }}</span><span class="tag">Difficulty: {{ lens.diff }}</span><button class="btn btn-sm" onClick="{{ openCalc }}">How this is calculated</button></div>
+</div>
+<sc-if value="{{ lensHasData }}">
+<div class="grid g4">
+<div class="metric"><span class="eyebrow">Syllabus mapping</span><b>{{ lens.map }}</b><span class="hint">{{ lens.mapNote }}</span></div>
+<div class="metric"><span class="eyebrow">Historical PYQ coverage</span><b>{{ cov.pct }}%</b><div class="bar lens thin"><span style="width: {{ cov.w }}"></span></div><span class="hint">{{ cov.covered }} of {{ cov.total }} mapped PYQs ({{ lens.years }}) need only concepts you’ve studied</span></div>
+<div class="metric"><span class="eyebrow">Your study coverage</span><b>{{ sc.pct }}%</b><div class="bar thin"><span style="width: {{ sc.w }}"></span></div><span class="hint">{{ sc.n }} of {{ sc.d }} microtopics this exam tests</span></div>
+<div class="metric"><span class="eyebrow">Practice accuracy</span><b>{{ acc.big }}</b><sc-if value="{{ acc.has }}"><div class="bar ok thin"><span style="width: {{ acc.w }}"></span></div></sc-if><span class="hint">{{ acc.note }}</span></div>
+</div>
+<div class="{{ gapCls }}" style="font-size: 13px; align-items: center; flex-wrap: wrap">
+<span style="flex: 1 1 380px">{{ gapText }}</span>
+<a class="btn btn-sm btn-lens" href="{{ gapHref }}">{{ gapCta }}</a>
+</div>
+</sc-if>
+<sc-if value="{{ lensNoData }}">
+<div class="callout amber" style="font-size: 13px"><span><b>Partial data.</b> {{ lens.name }} papers are still being verified, so PYQ coverage and pattern figures are hidden rather than estimated. Your study coverage still counts: <b>{{ sc.n }} of {{ sc.d }}</b> microtopics.</span></div>
+</sc-if>
+<p class="demo-note">Never a chance of selection. Coverage says what you have studied, accuracy says how you perform; they are shown apart on purpose.</p>
+</section>
+
+<div class="grid g-main">
+<div class="col" style="gap: 16px; min-width: 0">
+<div class="tabs" role="tablist" aria-label="Topic sections">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for>
+</div>
+
+<sc-if value="{{ tabMicro }}">
+<section class="card" aria-label="Microtopic checklist">
+<div class="card-h"><h2>Microtopics</h2><span class="hint">PYQ counts follow the exam lens: {{ lensShort }}</span></div>
+<div class="mt" style="padding-top: 0; border-bottom: 1px solid var(--line-strong)"><span></span><span class="eyebrow">Microtopic</span><span class="eyebrow">Status</span><span class="eyebrow hide-s">PYQs</span><span class="eyebrow hide-s">Your accuracy</span></div>
+<sc-for list="{{ micro }}" as="m" hint-placeholder-count="10">
+<div class="mt">
+<input type="checkbox" checked="{{ m.done }}" onChange="{{ m.toggle }}" aria-label="Mark {{ m.name }} as studied">
+<div style="min-width: 0"><div style="font-weight: 600; font-size: 13.5px">{{ m.name }}</div><div class="muted" style="font-size: 12px">{{ m.sub }}</div></div>
+<span class="tag {{ m.tone }}">{{ m.status }}</span>
+<span class="num hide-s" style="font-weight: 600">{{ m.pyq }}</span>
+<span class="num hide-s" style="font-size: 12.5px; color: var(--ink-2)">{{ m.acc }}</span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ tabPyq }}">
+<section class="card" aria-label="Mapped questions">
+<div class="card-h"><h2>Mapped questions · {{ lensShort }}</h2><div class="seg" role="group" aria-label="Source"><sc-for list="{{ srcs }}" as="s" hint-placeholder-count="4"><button class="{{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.l }}</button></sc-for></div></div>
+<sc-if value="{{ qEmpty }}">
+<div class="empty"><b style="color: var(--ink)">No official PYQs loaded in this demo</b><span>Official papers appear here only after their text and answer key are verified against the source PDF.</span></div>
+</sc-if>
+<sc-for list="{{ qs }}" as="q" hint-placeholder-count="4">
+<div class="li" style="align-items: flex-start; flex-direction: column; gap: 6px">
+<div class="row" style="gap: 6px"><span class="tag {{ q.srcTone }}">{{ q.src }}</span><span class="tag">{{ q.micro }}</span><span class="tag outline">{{ q.diff }}</span><span class="tag outline">{{ q.type }}</span></div>
+<p style="font-size: 13.5px">{{ q.text }}</p>
+<div class="row" style="gap: 6px"><a class="btn btn-sm" href="Practice.dc.html">Practise</a><button class="btn btn-sm btn-ghost" onClick="{{ q.report }}">Report an issue</button></div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ tabNotes }}">
+<section class="card" aria-label="Notes">
+<div class="card-h"><h2>My notes</h2><span class="hint">{{ noteState }}</span></div>
+<label class="sr-only" for="notes">Notes on Fundamental Rights</label>
+<textarea id="notes" class="textarea" style="min-height: 220px" value="{{ notes }}" onChange="{{ onNotes }}"></textarea>
+<div class="row"><button class="btn btn-primary" onClick="{{ saveNotes }}">Save notes</button><span class="hint">Notes stay with the topic whichever exam lens you use.</span></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ tabHist }}">
+<section class="card" aria-label="History">
+<h2>Revision history</h2>
+<sc-for list="{{ revHist }}" as="r" hint-placeholder-count="3"><div class="li"><span class="tag {{ r.tone }}">{{ r.stage }}</span><span style="flex: 1 1 auto; font-size: 13px">{{ r.what }}</span><span class="muted num" style="font-size: 12.5px">{{ r.when }}</span></div></sc-for>
+<h2 style="margin-top: 8px">Mistake history</h2>
+<sc-for list="{{ mistakes }}" as="m" hint-placeholder-count="3"><div class="li"><span class="tag {{ m.tone }}">{{ m.state }}</span><span style="flex: 1 1 auto; font-size: 13px">{{ m.what }}</span><a class="btn btn-sm btn-ghost" href="WrongBook.dc.html">Open</a></div></sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ tabMat }}">
+<section class="card" aria-label="Study material">
+<h2>Study material &amp; sources</h2>
+<div class="li"><span class="tag ok">Official</span><span style="flex: 1 1 auto">Constitution of India, Part III (Articles 12–35), bare text</span><span class="hint">Primary source</span></div>
+<div class="li"><span class="tag primary">Your book</span><span style="flex: 1 1 auto">Your standard Polity reference, chapter on Fundamental Rights</span><span class="hint">Added by you</span></div>
+<div class="li"><span class="tag violet">AI summary</span><span style="flex: 1 1 auto">One-page summary generated from your notes and mistakes</span><span class="hint">Unreviewed · check facts</span></div>
+<p class="hint">TestNova links material; it does not replace the book or coaching you already use.</p>
+</section>
+</sc-if>
+</div>
+
+<div class="col" style="gap: 16px; min-width: 0">
+<section class="card" aria-labelledby="rip-h">
+<div class="card-h"><h2 id="rip-h">Where this progress goes</h2></div>
+<p class="hint">Updates live when you tick a microtopic.</p>
+<div>
+<sc-for list="{{ ripple }}" as="r" hint-placeholder-count="6"><div class="ripple"><span>{{ r.l }}</span><b class="num">{{ r.v }}</b><span class="muted" style="grid-column: 1 / -1; font-size: 12px">{{ r.n }}</span></div></sc-for>
+</div>
+</section>
+<section class="card" aria-labelledby="sched-h">
+<h2 id="sched-h">Revision schedule</h2>
+<p class="hint">Pattern +1 · +4 · +7 · +11 · +21 · +30 · +45 days. Questions shrink as retention holds.</p>
+<sc-for list="{{ sched }}" as="s" hint-placeholder-count="7"><div class="li" style="padding: 8px 0"><span class="tag {{ s.tone }}" style="min-width: 44px; justify-content: center">{{ s.k }}</span><span style="flex: 1 1 auto; font-size: 13px">{{ s.d }}</span><span class="muted num" style="font-size: 12.5px">{{ s.q }} Qs</span></div></sc-for>
+<a class="btn btn-sm" href="Revision.dc.html">Change intervals</a>
+</section>
+<section class="card tight" aria-labelledby="rel-h">
+<h2 id="rel-h">Related concepts</h2>
+<div class="row" style="gap: 6px"><a class="tag primary" href="Syllabus.dc.html">Directive Principles</a><a class="tag primary" href="Syllabus.dc.html">Article 226 writs</a><a class="tag primary" href="Syllabus.dc.html">Basic structure</a><a class="tag primary" href="Syllabus.dc.html">National emergency</a></div>
+<p class="hint">Prerequisite: Preamble and Union &amp; its territory (studied).</p>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<sc-if value="{{ calcOpen }}">
+<div class="scrim" onClick="{{ closeCalc }}">
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="calc-h" onClick="{{ stop }}">
+<div class="drawer-h"><h2 id="calc-h" style="flex: 1 1 auto">How these figures are calculated</h2><button class="btn btn-ghost btn-icon" aria-label="Close" onClick="{{ closeCalc }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="drawer-b" style="font-size: 13px">
+<div class="well col" style="gap: 4px"><b>Historical PYQ coverage</b><span class="mono" style="font-size: 12px">covered PYQs ÷ mapped PYQs × 100</span><span>{{ lens.name }}: {{ cov.covered }} ÷ {{ cov.total }} = <b>{{ cov.pct }}%</b>. A question counts as covered when every concept it needs is in a microtopic you marked studied. Window: {{ lens.years }}.</span></div>
+<div class="well col" style="gap: 4px"><b>Your study coverage</b><span class="mono" style="font-size: 12px">studied microtopics ÷ microtopics this exam tests</span><span>{{ sc.n }} ÷ {{ sc.d }} = <b>{{ sc.pct }}%</b>. Self-reported; it can differ from mastery.</span></div>
+<div class="well col" style="gap: 4px"><b>Practice accuracy</b><span class="mono" style="font-size: 12px">correct ÷ attempted, {{ lensShort }}-pattern questions only</span><span>{{ acc.note }}. Below 20 attempts we label it a small sample.</span></div>
+<div class="well col" style="gap: 4px"><b>Syllabus mapping</b><span>Explicit = named in the official syllabus. Broad = covered by a wider heading (e.g. “Indian Constitution”). Source: the exam’s latest published syllabus, version noted in the admin register.</span></div>
+<div class="callout amber"><span>None of these is a probability of clearing the exam. Readiness also depends on the rest of the syllabus, recall under time pressure, and difficulty.</span></div>
+<p class="hint">Data completeness for this exam: {{ lens.complete }}. Last updated 2 Dec 2026 (demo).</p>
+</div>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{ toast }}"><div class="toast" role="status" aria-live="polite">{{ toast }}</div></sc-if>
+<dc-import name="Feedback" screen-id="SCR-STU-08" screen-name="Topic workspace · Fundamental Rights" context="{{ fbCtx }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { lens:'g1', extra:[], moreOpen:false, lq:'', tab:'micro', bm:true, done:[true,true,true,true,true,true,true,false,false,false], calc:false, src:'all', notes:'Art 12: "State" includes Govt & Parliament of India, state govts & legislatures, local and other authorities.\nArt 32 vs 226: SC (fundamental rights only) vs HC (FR + other legal rights).\nArt 20 & 21 cannot be suspended in emergency (44th Amendment).', noteSaved:true, toast:'' };
+  }
+  flash(t){ this.setState({ toast:t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast:'' }), 3200); }
+  renderVals() {
+    const s = this.state;
+    // PYQ counts per microtopic per exam: [g1, upsc, g2, si, ap1, capf]
+    const M = [
+      ['Article 12 · Definition of State','Who counts as “State”', [3,4,3,2,2,1], 'Basic', '3/3'],
+      ['Article 13 · Laws inconsistent with FRs','Judicial review, “law” defined', [2,3,2,1,2,1], 'Moderate', '2/3'],
+      ['Articles 14–18 · Right to Equality','Equality before law, reasonable classification, untouchability', [9,9,8,6,6,4], 'Moderate', '7/9'],
+      ['Articles 19–22 · Right to Freedom','Six freedoms, Art 20–21, preventive detention', [10,10,8,6,7,4], 'Advanced', '8/11'],
+      ['Articles 23–24 · Against Exploitation','Forced labour, child labour', [3,4,3,2,2,1], 'Basic', '2/2'],
+      ['Articles 25–28 · Freedom of Religion','Conscience, denominations, religious instruction', [4,6,4,3,3,2], 'Moderate', '3/4'],
+      ['Articles 29–30 · Cultural & Educational','Minority rights', [3,4,3,2,2,1], 'Moderate', '1/2'],
+      ['Article 32 · Constitutional Remedies','Writs, Art 32 vs 226', [5,4,4,2,4,2], 'Advanced', '0/1'],
+      ['Articles 33–35 · Related provisions','Armed forces, martial law, legislation', [1,1,2,0,1,1], 'Moderate', '—'],
+      ['Judicial doctrines','Basic structure, eclipse, severability, waiver', [2,5,1,0,2,1], 'Advanced', '—']
+    ];
+    const EX = {
+      g1:{ i:0, name:'TGPSC Group I Prelims', short:'Group I', pattern:'Conceptual + analytical', diff:'Moderate–high', map:'Explicit', mapNote:'Named under “Indian Constitution”', years:'2011–2024 papers', acc:[19,25], complete:'core years verified', primary:true },
+      upsc:{ i:1, name:'UPSC CSE Prelims', short:'UPSC', pattern:'Statement-based, judicial interpretation', diff:'High', map:'Broad', mapNote:'Under “Indian Polity and Governance”', years:'2013–2025 papers', acc:[15,25], complete:'13 of 13 years verified' },
+      g2:{ i:2, name:'TGPSC Group II', short:'Group II', pattern:'Factual + conceptual', diff:'Moderate', map:'Explicit', mapNote:'Named in Paper II', years:'2016–2024 papers', acc:[14,17], complete:'core years verified' },
+      si:{ i:3, name:'Telangana SI (Prelims)', short:'TG SI', pattern:'Factual recall', diff:'Basic–moderate', map:'Broad', mapNote:'Under “Indian Polity”', years:'2016–2022 papers', acc:null, complete:'4 papers verified' },
+      ap1:{ i:4, name:'APPSC Group I Prelims', short:'APPSC G1', pattern:'Conceptual', diff:'Moderate–high', map:'Explicit', mapNote:'Named under “Indian Polity”', years:'2016–2024 papers', acc:null, complete:'partial' },
+      capf:{ i:5, name:'UPSC CAPF (AC)', short:'CAPF', pattern:'Direct + statement', diff:'Moderate', map:'Broad', mapNote:'Under “Indian Polity and Economy”', years:'2013–2025 papers', acc:[3,5], complete:'verified' }
+    };
+    const MORE = [['TGPSC Group III','TGPSC'],['TGPSC Group IV','TGPSC'],['APPSC Group II','APPSC'],['APPSC Group III','APPSC'],['AP SI','AP Police'],['Telangana Constable','TG Police'],['AP Constable','AP Police'],['UPSC CDS','UPSC'],['UPSC NDA','UPSC'],['UPSC EPFO EO/AO','UPSC'],['MPPSC State Service','State PSC'],['UPPSC PCS','State PSC'],['KPSC KAS','State PSC'],['TNPSC Group I','State PSC'],['BPSC CCE','State PSC'],['RPSC RAS','State PSC'],['MPSC Rajyaseva','State PSC'],['GPSC Class I & II','State PSC']];
+    const lensKey = s.lens;
+    const base = EX[lensKey];
+    const L = base || { name: lensKey, short: lensKey, pattern:'Pattern pending', diff:'—', map:'Pending review', mapNote:'', years:'—', complete:'mapping in review' };
+    const hasData = !!base;
+    const ci = hasData ? base.i : -1;
+    const micro = M.map((m, k) => {
+      const d = s.done[k];
+      const cnt = ci >= 0 ? m[2][ci] : null;
+      return { name:m[0], sub:m[1], done:d, status: d ? 'Studied' : (k === 7 ? 'In plan today' : 'Not started'), tone: d ? 'ok' : (k === 7 ? 'primary' : ''), pyq: cnt === null ? '—' : cnt, acc: d ? m[4] : '—',
+        toggle: () => { const n = s.done.slice(); n[k] = !d; this.setState({ done:n }); this.flash((d ? 'Unmarked ' : 'Marked ') + m[0].split(' · ')[0] + (d ? '' : ' as studied') + ' · tracker, plan, revision and exam coverage updated'); } };
+    });
+    const studiedN = s.done.filter(Boolean).length;
+    let cov = { pct:0, w:'0%', covered:0, total:0 }, sc = { n:0, d:10, pct:0, w:'0%' };
+    if (ci >= 0) {
+      const total = M.reduce((a, m) => a + m[2][ci], 0);
+      const covered = M.reduce((a, m, k) => a + (s.done[k] ? m[2][ci] : 0), 0);
+      const pct = Math.round(covered / total * 100);
+      cov = { pct, w: pct + '%', covered, total };
+      const rel = M.map((m, k) => k).filter(k => M[k][2][ci] > 0);
+      const n = rel.filter(k => s.done[k]).length;
+      sc = { n, d: rel.length, pct: Math.round(n / rel.length * 100), w: Math.round(n / rel.length * 100) + '%' };
+    } else { sc = { n: studiedN, d:10, pct: studiedN * 10, w: studiedN * 10 + '%' }; }
+    const a = base && base.acc;
+    const accPct = a ? Math.round(a[0] / a[1] * 100) : 0;
+    const acc = a ? { has:true, big: accPct + '%', w: accPct + '%', note: a[0] + ' of ' + a[1] + ' ' + base.short + '-pattern questions correct' + (a[1] < 20 ? ' · small sample' : '') } : { has:false, big:'No data', note:'No ' + (base ? base.short : '') + '-pattern questions attempted yet' };
+    let gapText = '', gapHref = 'Practice.dc.html', gapCta = 'Practise', gapCls = 'callout lens';
+    if (a && cov.pct - accPct >= 10) { gapText = 'Coverage ' + cov.pct + '% vs accuracy ' + accPct + '%: you have studied the concepts, but ' + base.short + ' questions test them harder (statement-based and judicial interpretation). See which concepts caused the gap.'; gapHref = 'CrossExam.dc.html'; gapCta = 'Open diagnostic'; gapCls = 'callout amber'; }
+    else if (!a) { gapText = 'You have coverage but no ' + (base ? base.short : '') + '-pattern evidence yet. A 15-question challenge will show whether it transfers.'; gapCta = 'Take 15-question challenge'; }
+    else { gapText = 'Coverage and accuracy agree. Keep it warm with revision; ' + (cov.total - cov.covered) + ' mapped PYQs still need unstudied microtopics.'; gapCta = 'Practise 20 questions'; }
+    const pinned = ['g1','upsc','g2','si','ap1','capf'].concat(s.extra);
+    const chips = pinned.map(k => { const e = EX[k]; const on = k === lensKey; return { label: e ? e.short : k, primary: e && e.primary, on, cls: 'chip' + (on ? ' lens-on' : ''), pick: () => this.setState({ lens:k }) }; });
+    const lq = s.lq.trim().toLowerCase();
+    const moreList = MORE.filter(m => !s.extra.includes(m[0]) && (!lq || m[0].toLowerCase().includes(lq))).map(m => ({ name:m[0], fam:m[1], pick: () => this.setState({ extra: s.extra.concat([m[0]]).slice(-3), lens:m[0], moreOpen:false, lq:'' }) }));
+    const delta = studiedN - 7;
+    const f = (b, per) => (b + delta * per).toFixed(1) + '%';
+    const ripple = [
+      { l:'Universal syllabus · Indian Polity', v: (58 + delta) + ' / 126 concepts', n:'One knowledge profile, shared by every exam' },
+      { l:'Primary · TGPSC Group I syllabus', v: f(32, 0.3), n:'Weighted by Group I subject importance' },
+      { l:'Secondary · TGPSC Group IV', v: f(48, 0.5), n:'Polity is a larger share of Group IV' },
+      { l:'Secondary · UPSC CSE Prelims', v: f(21, 0.2), n:'Smaller share; more subjects in scope' },
+      { l:'Today’s plan · new learning task', v: (s.done[7] && s.done[8] ? 'Done' : s.done[7] || s.done[8] ? '1 of 2 parts' : 'Not started'), n:'Articles 32–35 are today’s slot' },
+      { l:'Revision queue', v: delta > 0 ? '+' + delta + ' scheduled 9 Dec' : 'No change', n:'Each newly studied microtopic gets its +1 day check' }
+    ];
+    const SCH = [['+1','Wed 2 Dec',20,'ok'],['+4','Sat 5 Dec',15,'ok'],['+7','Tue 8 Dec · today',12,'amber'],['+11','Sat 12 Dec',10,''],['+21','Tue 22 Dec',8,''],['+30','Thu 31 Dec',7,''],['+45','Fri 15 Jan',5,'']];
+    const sched = SCH.map(([k, d, q, tone]) => ({ k, d, q, tone }));
+    const QS = [
+      ['Expert-created · verified','ok','Arts 14–18','Moderate','Statement-based','Consider: 1. Article 17 abolishes untouchability. 2. Article 18 permits the State to confer military and academic distinctions. Which is/are correct?'],
+      ['Expert-created · verified','ok','Art 32','Advanced','Single answer','Which of these is not a writ the Supreme Court can issue under Article 32? (a) Habeas corpus (b) Quo warranto (c) Injunction (d) Certiorari'],
+      ['AI-generated · reviewed','violet','Arts 19–22','Advanced','Statement-based','With reference to Articles 20 and 21, consider their status during a National Emergency…'],
+      ['AI-generated · unreviewed','amber','Arts 25–28','Moderate','Single answer','Article 28 restricts religious instruction in which category of educational institutions?']
+    ];
+    const srcF = s.src;
+    const qsAll = QS.map(q => ({ src:q[0], srcTone:q[1], micro:q[2], diff:q[3], type:q[4], text:q[5], report: () => this.flash('Report form opened via Feedback → “Wrong question or answer”') }));
+    const qs = srcF === 'off' ? [] : srcF === 'exp' ? qsAll.filter(q => q.src.startsWith('Expert')) : srcF === 'ai' ? qsAll.filter(q => q.src.startsWith('AI')) : qsAll;
+    const TABS = [['micro','Microtopics'],['pyq','Questions'],['notes','Notes'],['hist','History'],['mat','Material']];
+    return {
+      crumbs: [{ label:'Unified syllabus', href:'Syllabus.dc.html' }, { label:'Indian Polity', href:'Syllabus.dc.html' }, { label:'Fundamental Rights' }],
+      studiedN, bm: s.bm, bmFill: s.bm ? 'currentColor' : 'none', bmLabel: s.bm ? 'Bookmarked' : 'Bookmark', toggleBm: () => this.setState({ bm: !s.bm }),
+      chips, moreOpen: s.moreOpen, toggleMore: () => this.setState({ moreOpen: !s.moreOpen }), moreCount: MORE.length - s.extra.length, lq: s.lq, onLq: (e) => this.setState({ lq: e.target.value }), moreList, moreEmpty: moreList.length === 0,
+      lens: L, lensShort: L.short, lensHasData: hasData, lensNoData: !hasData, cov, sc, acc, gapText, gapHref, gapCta, gapCls,
+      openCalc: () => this.setState({ calc:true }), closeCalc: () => this.setState({ calc:false }), calcOpen: s.calc, stop: (e) => e.stopPropagation(),
+      tabs: TABS.map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => this.setState({ tab:k }) })),
+      tabMicro: s.tab === 'micro', tabPyq: s.tab === 'pyq', tabNotes: s.tab === 'notes', tabHist: s.tab === 'hist', tabMat: s.tab === 'mat',
+      micro, ripple, sched,
+      srcs: [['all','All'],['off','Official PYQ'],['exp','Expert'],['ai','AI']].map(([k, l]) => ({ l, on: srcF === k, cls: srcF === k ? 'on' : '', pick: () => this.setState({ src:k }) })),
+      qs, qEmpty: qs.length === 0,
+      notes: s.notes, onNotes: (e) => this.setState({ notes: e.target.value, noteSaved:false }), noteState: s.noteSaved ? 'Saved' : 'Unsaved changes',
+      saveNotes: () => { this.setState({ noteSaved:true }); this.flash('Notes saved'); },
+      revHist: [{ stage:'Learn', what:'First study + 20 questions (16 correct)', when:'1 Dec', tone:'primary' }, { stage:'+1', what:'15 questions, 12 correct', when:'2 Dec', tone:'ok' }, { stage:'+4', what:'12 questions, 10 correct', when:'5 Dec', tone:'ok' }],
+      mistakes: [{ state:'Overdue', tone:'bad', what:'Article 14 · reasonable classification (conceptual, wrong twice)' }, { state:'Due 10 Dec', tone:'amber', what:'Art 32 vs 226 · confused similar provisions' }, { state:'Resolved', tone:'ok', what:'Article 21 scope · resolved on a fresh question' }],
+      toast: s.toast,
+      fbCtx: 'Topic POL-CON-FR · lens: ' + L.name
+    };
+  }
+}
+</script>
+</body>
+</html>

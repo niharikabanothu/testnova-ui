@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Profile and settings</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.sn{appearance:none;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--ink-2)}
+.sn:hover{background:var(--surface-2)}
+.sn.on{background:var(--primary-soft);color:var(--primary-strong);font-weight:600}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,70px);gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.tg input{width:18px;height:18px;accent-color:var(--primary);justify-self:center}
+.plan{border:1px solid var(--line-strong);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.plan.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+@media (max-width:820px){.setgrid{grid-template-columns:minmax(0,1fr)!important}.tg{grid-template-columns:minmax(0,1fr) repeat(4,46px)}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="profile" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<h1>Profile &amp; settings</h1>
+<div class="grid setgrid" style="grid-template-columns: 220px minmax(0, 1fr)">
+<nav class="card" style="padding: 8px; gap: 2px; align-self: start" aria-label="Settings sections"><sc-for list="{{ secs }}" as="x" hint-placeholder-count="9"><button class="{{ x.cls }}" aria-current="{{ x.cur }}" onClick="{{ x.pick }}">{{ x.l }}</button></sc-for></nav>
+<section class="card" aria-live="polite">
+
+<sc-if value="{{ sP }}">
+<h2>Profile</h2>
+<div class="grid g2" style="gap: 12px">
+<div class="field"><label for="n">Name</label><input id="n" class="input" value="{{ name }}" onChange="{{ onName }}"></div>
+<div class="field"><label for="e">Email</label><input id="e" class="input" value="nikki@example.com" disabled="disabled"><span class="hint">Verified</span></div>
+<div class="field"><label for="j">Preparation journey</label><select id="j" class="select"><option>First attempt</option><option>Repeater</option><option>Working professional</option></select></div>
+<div class="field"><label for="c">City (for regional circles)</label><input id="c" class="input" value="Hyderabad"></div>
+</div>
+<div class="well" style="font-size: 13px"><b>Knowledge profile:</b> 58 Polity concepts studied, 1,860 attempts, 24 open mistakes. This stays with you if you change exams.</div>
+<div class="row"><button class="btn btn-primary" onClick="{{ save }}">Save</button><span class="hint">{{ saved }}</span></div>
+</sc-if>
+
+<sc-if value="{{ sE }}">
+<h2>Exams</h2>
+<div class="li"><span class="tag primary">Primary</span><span style="flex: 1 1 auto">TGPSC Group I Prelims</span><a class="btn btn-sm" href="ExamHub.dc.html">Change</a></div>
+<sc-for list="{{ secEx }}" as="x" hint-placeholder-count="4"><div class="li"><span class="tag lens">Secondary</span><span style="flex: 1 1 auto">{{ x }}</span></div></sc-for>
+<a class="btn btn-sm" href="Opportunities.dc.html" style="align-self: flex-start">Manage secondary exams</a>
+<p class="hint">Changing the primary exam rebuilds your plan; completed topics, attempts, mistakes and revision history are kept.</p>
+</sc-if>
+
+<sc-if value="{{ sS }}">
+<h2>Study preferences</h2>
+<div class="field"><label for="h">Daily study time: {{ hrs }} h</label><input id="h" type="range" min="1" max="12" step="0.5" value="{{ hrs }}" onChange="{{ onHrs }}" style="accent-color: var(--primary); max-width: 360px"></div>
+<div class="field"><span class="lbl">Planning mode</span><div class="seg"><sc-for list="{{ plans }}" as="p" hint-placeholder-count="3"><button class="{{ p.cls }}" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.l }}</button></sc-for></div></div>
+<div class="field"><span class="lbl">Revision pattern</span><div class="row"><span class="tag mono">+1 · 4 · 7 · 11 · 21 · 30 · 45</span><a class="btn btn-sm" href="Revision.dc.html">Edit</a></div></div>
+<label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ urg }}" onChange="{{ toggleUrg }}">Exam countdown reminders change plan intensity (asks before changing)</label>
+</sc-if>
+
+<sc-if value="{{ sN }}">
+<h2>Notifications</h2>
+<div class="tg" style="padding-top: 0"><span class="eyebrow">Notify me about</span><span class="eyebrow" style="text-align: center">In-app</span><span class="eyebrow" style="text-align: center">Push</span><span class="eyebrow" style="text-align: center">WhatsApp</span><span class="eyebrow" style="text-align: center">SMS</span></div>
+<sc-for list="{{ notifs }}" as="n" hint-placeholder-count="7"><div class="tg"><span>{{ n.l }}<br><span class="hint">{{ n.d }}</span></span><sc-for list="{{ n.ch }}" as="c" hint-placeholder-count="4"><input type="checkbox" checked="{{ c.on }}" onChange="{{ c.toggle }}" aria-label="{{ c.label }}"></sc-for></div></sc-for>
+<sc-if value="{{ needPhone }}"><div class="callout amber" style="font-size: 13px">WhatsApp and SMS need a verified mobile number. <button class="btn btn-sm" style="margin-left: 8px">Verify number</button></div></sc-if>
+<div class="field"><label for="qh">Quiet hours</label><select id="qh" class="select" style="width: 220px"><option>10 PM – 7 AM</option><option>11 PM – 6 AM</option><option>Off</option></select></div>
+<p class="hint">No guilt messages: streak reminders are off by default and never mention losses.</p>
+</sc-if>
+
+<sc-if value="{{ sL }}">
+<h2>Language</h2>
+<div class="field"><label for="l1">App and question language</label><select id="l1" class="select" style="width: 260px" disabled="disabled"><option>English</option></select></div>
+<div class="callout" style="font-size: 13px">Hindi, Telugu and other languages for the app and question bank are not in scope: “language parity” is marked red (not doing) in NOVA 7, which overrides the earlier plan in NOVA 8. Voice input understands Indian English.</div>
+</sc-if>
+
+<sc-if value="{{ sA }}">
+<h2>Appearance &amp; accessibility</h2>
+<div class="field"><span class="lbl">Theme</span><div class="seg"><sc-for list="{{ themes }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div></div>
+<label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ big }}" onChange="{{ toggleBig }}">Larger text in questions</label>
+<label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ motion }}" onChange="{{ toggleMotion }}">Reduce motion</label>
+<p class="hint">Screen-reader labels, keyboard navigation and contrast are built in everywhere. Text-to-speech for questions and extra-time settings are excluded (red in NOVA 7).</p>
+</sc-if>
+
+<sc-if value="{{ sD }}">
+<h2>Privacy &amp; data</h2>
+<label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ aiP }}" onChange="{{ toggleAiP }}">Use my attempts to personalise recommendations</label>
+<label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ mentorP }}" onChange="{{ toggleMentorP }}">Let mentors see my accuracy on concepts I ask about</label>
+<label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ refl }}" onChange="{{ toggleRefl }}">Keep daily reflection history (stored privately, never used for training)</label>
+<div class="row"><button class="btn" onClick="{{ exportD }}" disabled="{{ exporting }}">{{ exportL }}</button><button class="btn btn-danger" onClick="{{ askDelete }}">Delete account</button></div>
+<sc-if value="{{ delOpen }}"><div class="callout bad col" style="flex-direction: column; gap: 8px; font-size: 13px"><b>Delete your account?</b><span>Everything is removed after 30 days. You can cancel by logging in before then. Type DELETE to confirm.</span><input class="input" style="max-width: 200px" value="{{ delTxt }}" onChange="{{ onDel }}" aria-label="Type DELETE"><div class="row"><button class="btn" onClick="{{ cancelDel }}">Cancel</button><button class="btn btn-danger" disabled="{{ cantDel }}" onClick="{{ doDel }}">Delete</button></div></div></sc-if>
+<sc-if value="{{ deleted }}"><div class="callout ok" style="font-size: 13px">Deletion scheduled (demo). A confirmation email would be sent.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{ sB }}">
+<h2>Subscription &amp; payments</h2>
+<div class="grid g3"><sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3"><div class="{{ t.cls }}"><span class="eyebrow">{{ t.n }}</span><b style="font-size: 20px">{{ t.p }}</b><span class="hint">{{ t.d }}</span><button class="btn btn-sm {{ t.btn }}" onClick="{{ t.pick }}" disabled="{{ t.on }}">{{ t.cta }}</button></div></sc-for></div>
+<p class="hint">Prices are placeholders until pricing is validated with aspirants.</p>
+<h3>Payment history</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Item</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>
+<tr><td>6 Dec</td><td>Polity group session seat</td><td class="num">₹23.60</td><td><span class="tag ok">Paid</span></td><td><button class="btn btn-sm btn-ghost">Invoice</button></td></tr>
+<tr><td>28 Nov</td><td>Economy group session seat</td><td class="num">₹29.50</td><td><span class="tag ok">Paid</span></td><td><button class="btn btn-sm btn-ghost">Invoice</button></td></tr>
+<tr><td>20 Nov</td><td>Mentor evaluation (refund: mentor cancelled)</td><td class="num">₹70.80</td><td><span class="tag">Refunded</span></td><td><button class="btn btn-sm btn-ghost">Invoice</button></td></tr>
+</tbody></table></div>
+</sc-if>
+</section>
+</div>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-25" screen-name="Profile &amp; settings" context="Section: {{ sec }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sec:'p', name:'Nikki B.', saved:'', hrs:4, plan:'hybrid', urg:true, n:{}, theme:'light', big:false, motion:false, aiP:true, mentorP:true, refl:true, exporting:false, exported:false, del:false, delTxt:'', deleted:false, tier:'free' }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const SECS = [['p','Profile'],['e','Exams'],['s','Study preferences'],['n','Notifications'],['l','Language'],['a','Appearance & accessibility'],['d','Privacy & data'],['b','Subscription & payments']];
+    const NT = [['plan','Daily plan','Morning summary',[1,1,0,0]],['rev','Revision due','When topics are due',[1,1,0,0]],['eval','Review ready','Mentor or AI evaluation done',[1,1,1,0]],['week','Weekly report','Sunday evening',[1,0,1,0]],['inact','Inactivity nudge','After 5 days without study',[1,1,0,1]],['exam','Exam countdown','Smart reminders as dates approach',[1,1,1,0]],['streak','Streak reminders','Off by default',[0,0,0,0]]];
+    const chOn = (k, i, d) => s.n[k + i] === undefined ? !!d[i] : s.n[k + i];
+    const notifs = NT.map(([k, l, d, def]) => ({ l, d, ch: ['In-app','Push','WhatsApp','SMS'].map((c, i) => ({ on: chOn(k, i, def), label: l + ' via ' + c, toggle: () => set({ n: { ...s.n, [k + i]: !chOn(k, i, def) } }) })) }));
+    const needPhone = NT.some(([k, l, d, def]) => chOn(k, 2, def) || chOn(k, 3, def));
+    const TI = [['free','Free','₹0','Syllabus map, limited practice, revision basics'],['plus','Plus','₹[PRICE]/month','Full planner, cross-exam reports, PYQ insights, offline'],['inst','Through institute','Via your coaching centre','Licensed by an institution']];
+    return {
+      crumbs: [{ label:'Account', href:'Settings.dc.html' }, { label: SECS.find(x => x[0] === s.sec)[1] }], sec: s.sec,
+      secs: SECS.map(([k, l]) => ({ l, cls: 'sn' + (s.sec === k ? ' on' : ''), cur: s.sec === k ? 'page' : 'false', pick: () => set({ sec:k }) })),
+      sP: s.sec === 'p', sE: s.sec === 'e', sS: s.sec === 's', sN: s.sec === 'n', sL: s.sec === 'l', sA: s.sec === 'a', sD: s.sec === 'd', sB: s.sec === 'b',
+      name: s.name, onName: (e) => set({ name: e.target.value, saved:'' }), save: () => set({ saved:'Saved' }), saved: s.saved,
+      secEx: ['UPSC CSE Prelims','UPSC CAPF (AC)','TGPSC Group II','Telangana SI'],
+      hrs: s.hrs, onHrs: (e) => set({ hrs: Number(e.target.value) }), plans: [['manual','Manual'],['ai','AI-assisted'],['hybrid','Hybrid']].map(([k, l]) => ({ l, on: s.plan === k, cls: s.plan === k ? 'on' : '', pick: () => set({ plan:k }) })),
+      urg: s.urg, toggleUrg: () => set({ urg: !s.urg }), notifs, needPhone,
+      themes: [['light','Light'],['dark','Dark'],['system','System']].map(([k, l]) => ({ l, on: s.theme === k, cls: s.theme === k ? 'on' : '', pick: () => { set({ theme:k }); const d = k === 'dark' || (k === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.classList.toggle('theme-dark', d); try { localStorage.setItem('tn-theme', d ? 'dark' : 'light'); } catch (x) {} } })),
+      big: s.big, toggleBig: () => set({ big: !s.big }), motion: s.motion, toggleMotion: () => set({ motion: !s.motion }),
+      aiP: s.aiP, toggleAiP: () => set({ aiP: !s.aiP }), mentorP: s.mentorP, toggleMentorP: () => set({ mentorP: !s.mentorP }), refl: s.refl, toggleRefl: () => set({ refl: !s.refl }),
+      exporting: s.exporting, exportL: s.exporting ? 'Preparing export…' : s.exported ? 'Export ready · download (JSON + CSV)' : 'Export my data',
+      exportD: () => { set({ exporting:true }); setTimeout(() => this.setState({ exporting:false, exported:true }), 1200); },
+      delOpen: s.del, askDelete: () => set({ del:true }), cancelDel: () => set({ del:false, delTxt:'' }), delTxt: s.delTxt, onDel: (e) => set({ delTxt: e.target.value }), cantDel: s.delTxt !== 'DELETE', doDel: () => set({ del:false, deleted:true }), deleted: s.deleted,
+      tiers: TI.map(([k, n, p, d]) => ({ n, p, d, on: s.tier === k, cls: 'plan' + (s.tier === k ? ' on' : ''), cta: s.tier === k ? 'Current plan' : k === 'inst' ? 'Enter institute code' : k === 'free' ? 'Switch to Free (demo)' : 'Upgrade (demo)', btn: s.tier === k ? '' : 'btn-primary', pick: () => set({ tier:k }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

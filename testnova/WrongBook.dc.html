@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Wrong answer book</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.wr{appearance:none;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;display:grid;grid-template-columns:minmax(0,1fr) 150px 110px;gap:12px;align-items:center;padding:12px 8px;cursor:pointer;border-radius:6px}
+.wr:hover{background:var(--surface-2)}
+.wr.on{background:var(--primary-soft)}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);cursor:pointer;width:100%;text-align:left;font-size:13.5px}
+.opt:hover{background:var(--surface-2)}
+.opt.ok{border-color:var(--success);background:var(--success-soft)}
+.opt.bad{border-color:var(--danger);background:var(--danger-soft)}
+.opt.mine{border-color:var(--danger)}
+.eb{display:grid;grid-template-columns:150px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:12.5px}
+@media (max-width:720px){.wr{grid-template-columns:minmax(0,1fr) 100px}.wr .hide-s{display:none}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="wrong" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px"><h1>Wrong answer book</h1><p class="sub" style="margin-top: 4px">A mistake is resolved only when you answer a fresh question on the same concept correctly.</p></div>
+<a class="btn btn-primary" href="Practice.dc.html">Practise all due ({{ dueN }})</a>
+</div>
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ pendN }}</b><span>pending</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ dueN }}</b><span>due today</span></div></div>
+<div class="card tight"><div class="kpi"><b style="color: var(--danger)">{{ overN }}</b><span>overdue</span></div></div>
+<div class="card tight"><div class="kpi"><b style="color: var(--success)">{{ resN }}</b><span>resolved</span></div></div>
+</div>
+
+<div class="card tight" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px">
+<div class="seg" role="group" aria-label="Status"><sc-for list="{{ stf }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div>
+<label for="et" class="sr-only">Error type</label>
+<select id="et" class="select" style="width: 220px" value="{{ et }}" onChange="{{ onEt }}"><option value="all">All error types</option><sc-for list="{{ types }}" as="t" hint-placeholder-count="6"><option value="{{ t }}">{{ t }}</option></sc-for></select>
+<label class="check" style="font-size: 13px"><input type="checkbox" checked="{{ rep }}" onChange="{{ toggleRep }}">Repeated mistakes only</label>
+</div>
+
+<div class="grid g-main">
+<section class="card" style="padding: 12px" aria-label="Mistakes">
+<div class="wr" style="cursor: default; border-bottom: 1px solid var(--line-strong)"><span class="eyebrow">Concept</span><span class="eyebrow hide-s">Error type</span><span class="eyebrow">Deadline</span></div>
+<sc-for list="{{ list }}" as="m" hint-placeholder-count="8">
+<button class="{{ m.cls }}" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}">
+<div style="min-width: 0"><div style="font-weight: 600; font-size: 13.5px">{{ m.c }}</div><div class="muted" style="font-size: 12px">{{ m.sub }} · wrong {{ m.n }}×</div></div>
+<span class="hide-s"><span class="tag">{{ m.type }}</span></span>
+<span class="tag {{ m.dTone }}">{{ m.dl }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ empty }}"><div class="empty"><b style="color: var(--ink)">Nothing here</b><span>No mistakes match these filters.</span></div></sc-if>
+<p class="demo-note" style="padding: 8px">Demo shows 8 of your 24 pending mistakes.</p>
+</section>
+
+<aside class="col" style="gap: 16px; min-width: 0">
+<section class="card" aria-labelledby="d-h">
+<div class="row" style="gap: 6px"><span class="tag {{ d.dTone }}">{{ d.dl }}</span><span class="tag">{{ d.sub }}</span><span class="tag outline">{{ d.src }}</span></div>
+<h2 id="d-h">{{ d.c }}</h2>
+<p style="font-size: 13.5px">{{ d.q }}</p>
+<div class="col" style="gap: 6px">
+<sc-for list="{{ d.opts }}" as="o" hint-placeholder-count="4"><div class="{{ o.cls }}" style="cursor: default"><b class="mono">{{ o.k }}</b><span style="flex: 1 1 auto">{{ o.t }}</span><span class="hint">{{ o.tag }}</span></div></sc-for>
+</div>
+<div class="well" style="font-size: 13px"><b>Why:</b> {{ d.why }}</div>
+<div class="grid g2" style="gap: 10px">
+<div class="field"><label for="cls">Classification</label><select id="cls" class="select" value="{{ d.type }}" onChange="{{ onType }}"><sc-for list="{{ types }}" as="t" hint-placeholder-count="6"><option value="{{ t }}">{{ t }}</option></sc-for></select></div>
+<div class="field"><label for="dd">Revise by</label><select id="dd" class="select" value="{{ d.dueKey }}" onChange="{{ onDue }}"><option value="0">Today</option><option value="1">Tomorrow</option><option value="2">In 2 days</option><option value="3">In 3 days</option><option value="4">In 4 days</option><option value="7">In a week</option></select></div>
+</div>
+<sc-if value="{{ d.open }}">
+<sc-if value="{{ noVerify }}"><button class="btn btn-primary" onClick="{{ startVerify }}">Verify with a fresh question</button><p class="hint">Reading the explanation doesn’t close a mistake. Answering a new question on the same concept does.</p></sc-if>
+<sc-if value="{{ verify }}">
+<div class="callout lens col" style="flex-direction: column; gap: 8px">
+<span class="eyebrow" style="color: var(--lens)">Fresh question · same concept</span>
+<span style="font-size: 13.5px; font-weight: 600">{{ alt.q }}</span>
+<sc-for list="{{ alt.opts }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}" disabled="{{ altDone }}"><b class="mono">{{ o.k }}</b><span>{{ o.t }}</span></button></sc-for>
+<sc-if value="{{ altDone }}"><span style="font-size: 13px">{{ altMsg }}</span></sc-if>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ d.resolved }}"><div class="callout ok" style="font-size: 13px">Resolved on a fresh question. It stays here for recurrence tracking and returns if you miss this concept again.</div></sc-if>
+</section>
+<section class="card" aria-labelledby="rc-h">
+<h2 id="rc-h">Mistake patterns · last 30 days</h2>
+<sc-for list="{{ pats }}" as="p" hint-placeholder-count="6"><div class="eb"><span>{{ p.l }}</span><div class="bar"><span style="width: {{ p.w }}; background: {{ p.c }}"></span></div><b class="num">{{ p.n }}</b></div></sc-for>
+<p class="hint">Recurrence rate fell from 31% to 18% this month: fewer concepts are being missed a second time.</p>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-16" screen-name="Wrong answer book" context="{{ fbCtx }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { st:'pending', et:'all', rep:false, sel:'w1', verify:false, altPick:null, over:{}, resolved:{} };
+  }
+  renderVals() {
+    const s = this.state;
+    const TYPES = ['Conceptual','Factual','Confused similar options','Careless / misread','Guessing','Time pressure'];
+    const W = [
+      { id:'w1', c:'Article 14 · reasonable classification', sub:'Polity', n:2, type:'Conceptual', due:-2, src:'Group I practice · 3 Dec',
+        q:'Under Article 14, a law that classifies persons is valid when:', opts:['It treats everyone identically','The classification is intelligible and has a rational nexus with the law’s object','Parliament passes it by special majority','It applies only to citizens'], mine:0, a:1,
+        why:'Article 14 permits classification, not class legislation. It must rest on an intelligible differentia that has a rational nexus with the object of the law.',
+        alt:{ q:'Which two tests must a classification pass under Article 14?', opts:['Necessity and proportionality','Intelligible differentia and rational nexus','Reasonableness and urgency','Public interest and morality'], a:1 } },
+      { id:'w2', c:'Article 32 vs Article 226', sub:'Polity', n:1, type:'Confused similar options', due:2, src:'UPSC-lens challenge · 6 Dec',
+        q:'Which statement about writ jurisdiction is correct?', opts:['Only the Supreme Court can issue writs','High Courts can issue writs for fundamental rights and for any other purpose','Article 32 covers ordinary legal rights','Article 226 can be suspended by Parliament at any time'], mine:0, a:1,
+        why:'Article 226 is wider: High Courts issue writs for fundamental rights “and for any other purpose”. Article 32 is limited to fundamental rights.',
+        alt:{ q:'The right to move the Supreme Court for enforcing fundamental rights is guaranteed by:', opts:['Article 226','Article 32','Article 136','Article 143'], a:1 } },
+      { id:'w3', c:'President · ordinance powers', sub:'Polity', n:1, type:'Confused similar options', due:0, src:'Daily revision · 4 Dec',
+        q:'An ordinance issued under Article 123 ceases to operate:', opts:['After six months in all cases','Six weeks after Parliament reassembles unless approved earlier','When the next session begins','Only when the President withdraws it'], mine:0, a:1,
+        why:'It must be laid before both Houses and lapses six weeks after reassembly unless disapproved earlier or replaced by an Act.',
+        alt:{ q:'Ordinance-making power of the President is in which Article?', opts:['Article 72','Article 123','Article 213','Article 352'], a:1 } },
+      { id:'w4', c:'Inflation & monetary policy', sub:'Economy', n:1, type:'Conceptual', due:1, src:'Topic practice · 7 Dec',
+        q:'To reduce demand-pull inflation, the RBI would most likely:', opts:['Cut the repo rate','Raise the repo rate','Lower the CRR','Buy government securities'], mine:0, a:1,
+        why:'Raising the repo rate makes borrowing costlier and slows demand. The other options add liquidity.',
+        alt:{ q:'Which action absorbs liquidity from the banking system?', opts:['RBI buying bonds','RBI selling bonds in open market operations','Cutting CRR','Cutting repo rate'], a:1 } },
+      { id:'w5', c:'Article 19(2) · reasonable restrictions', sub:'Polity', n:3, type:'Conceptual', due:0, src:'Group I practice · 5 Dec',
+        q:'Which is a ground for restricting freedom of speech under Article 19(2)?', opts:['Economic emergency','Contempt of court','Fiscal deficit','Administrative convenience'], mine:3, a:1,
+        why:'Article 19(2) lists sovereignty and integrity, security of the State, friendly relations, public order, decency or morality, contempt of court, defamation and incitement to an offence.',
+        alt:{ q:'Which is NOT a ground under Article 19(2)?', opts:['Public order','Defamation','Contempt of court','Economic emergency'], a:3 } },
+      { id:'w6', c:'Telangana agitation of 1969', sub:'Telangana History', n:1, type:'Factual', due:0, src:'Group II practice · 4 Dec',
+        q:'The 1969 Telangana agitation is most closely associated with:', opts:['Telangana Rashtra Samithi','Telangana Praja Samithi','Andhra Mahasabha','Visalandhra movement'], mine:0, a:1,
+        why:'The Telangana Praja Samithi, led by Marri Chenna Reddy, led the 1969 agitation. TRS was founded in 2001.',
+        alt:{ q:'Who led the Telangana Praja Samithi in 1969?', opts:['K. Chandrashekar Rao','Marri Chenna Reddy','P. V. Narasimha Rao','Konda Laxman Bapuji'], a:1 } },
+      { id:'w7', c:'Joint sitting · Article 108', sub:'Polity', n:1, type:'Guessing', due:3, src:'Mock · 29 Nov',
+        q:'A joint sitting of Parliament cannot be called for:', opts:['An ordinary bill','A Money Bill','A bill rejected by Rajya Sabha','A bill pending for six months'], mine:2, a:1,
+        why:'Joint sittings (Article 108) do not apply to Money Bills or Constitution amendment bills.',
+        alt:{ q:'Who presides over a joint sitting of Parliament?', opts:['President','Speaker of the Lok Sabha','Vice-President','Prime Minister'], a:1 } },
+      { id:'w8', c:'Godavari tributaries', sub:'Geography', n:1, type:'Careless / misread', due:4, src:'Daily revision · 2 Dec',
+        q:'Which of the following is NOT a tributary of the Godavari?', opts:['Manjira','Pranhita','Indravati','Tungabhadra'], mine:0, a:3,
+        why:'You picked a Godavari tributary; the question asked for one that is not. Tungabhadra joins the Krishna.',
+        alt:{ q:'Which river joins the Krishna?', opts:['Pranhita','Tungabhadra','Indravati','Sabari'], a:1 } }
+    ];
+    const DL = (d) => d < 0 ? [Math.abs(d) + ' days overdue','bad'] : d === 0 ? ['Due today','amber'] : ['Due ' + ({ 1:'tomorrow', 2:'Thu 10 Dec', 3:'Fri 11 Dec', 4:'Sat 12 Dec', 7:'Tue 15 Dec' }[d] || 'in ' + d + ' days'), ''];
+    const items = W.map(w => { const res = !!s.resolved[w.id]; const o = s.over[w.id] || {}; const due = o.due ?? w.due; const type = o.type ?? w.type; const dl = res ? ['Resolved','ok'] : DL(due); return { ...w, due, type, res, dl:dl[0], dTone:dl[1] }; });
+    const pend = items.filter(i => !i.res);
+    const pf = (i) => s.st === 'pending' ? !i.res : s.st === 'due' ? (!i.res && i.due === 0) : s.st === 'over' ? (!i.res && i.due < 0) : s.st === 'res' ? i.res : true;
+    const list = items.filter(pf).filter(i => s.et === 'all' || i.type === s.et).filter(i => !s.rep || i.n > 1)
+      .map(i => ({ ...i, on: s.sel === i.id, cls: 'wr' + (s.sel === i.id ? ' on' : ''), pick: () => this.setState({ sel:i.id, verify:false, altPick:null }) }));
+    const di = items.find(i => i.id === s.sel) || items[0];
+    const d = { ...di, open: !di.res, dueKey: String(Math.max(0, di.due)),
+      opts: di.opts.map((t, k) => ({ k:'ABCD'[k], t, cls: 'opt' + (k === di.a ? ' ok' : k === di.mine ? ' mine' : ''), tag: k === di.a ? 'Correct' : k === di.mine ? 'Your answer' : '' })) };
+    const altDone = s.altPick !== null;
+    const altRight = altDone && s.altPick === di.alt.a;
+    const alt = { q: di.alt.q, opts: di.alt.opts.map((t, k) => ({ k:'ABCD'[k], t, cls: 'opt' + (altDone && k === di.alt.a ? ' ok' : altDone && k === s.altPick ? ' bad' : ''),
+      pick: () => { if (altDone) return; const ok = k === di.alt.a; this.setState(ok ? { altPick:k, resolved: { ...s.resolved, [di.id]: true } } : { altPick:k, over: { ...s.over, [di.id]: { ...(s.over[di.id] || {}), due: 1 } } }); } })) };
+    const set = (f) => this.setState({ over: { ...s.over, [di.id]: { ...(s.over[di.id] || {}), ...f } } });
+    const PAT = [['Conceptual',11,'var(--primary)'],['Factual',6,'var(--lens)'],['Confused similar options',5,'var(--violet)'],['Careless / misread',4,'var(--amber)'],['Guessing',3,'var(--ink-3)'],['Time pressure',2,'var(--danger)']];
+    return {
+      crumbs: [{ label:'Revision', href:'Revision.dc.html' }, { label:'Wrong answer book' }],
+      pendN: 16 + pend.length, dueN: pend.filter(i => i.due === 0).length + 5, overN: pend.filter(i => i.due < 0).length, resN: 36 + Object.keys(s.resolved).length,
+      stf: [['pending','Pending'],['due','Due today'],['over','Overdue'],['res','Resolved'],['all','All']].map(([k, l]) => ({ l, on: s.st === k, cls: s.st === k ? 'on' : '', pick: () => this.setState({ st:k }) })),
+      types: TYPES, et: s.et, onEt: (e) => this.setState({ et: e.target.value }), rep: s.rep, toggleRep: () => this.setState({ rep: !s.rep }),
+      list, empty: list.length === 0, d,
+      onType: (e) => set({ type: e.target.value }), onDue: (e) => set({ due: Number(e.target.value) }),
+      verify: s.verify, noVerify: !s.verify, startVerify: () => this.setState({ verify:true, altPick:null }),
+      alt, altDone, altMsg: altRight ? 'Correct. Mistake resolved and moved to Resolved.' : 'Not yet. It stays open and comes back tomorrow with a different question.',
+      pats: PAT.map(([l, n, c]) => ({ l, n, c, w: Math.round(n / 11 * 100) + '%' })),
+      fbCtx: 'Mistake ' + di.id.toUpperCase() + ' · ' + di.c
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Resources, offline and scan</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:18px;font-size:13px;line-height:1.6;display:flex;flex-direction:column;gap:8px}
+@media (max-width:720px){.rs{grid-template-columns:minmax(0,1fr) 130px}.rs .hide-s{display:none}}
+</style>
+</helmet>
+<div class="tn-app">
+<dc-import name="Shell" active="resources" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Resources</h1><p class="sub" style="margin-top: 4px">Notes, compilations and guides, available offline. Your progress syncs when you reconnect.</p></div><span class="{{ syncCls }}">{{ syncL }}</span><button class="btn btn-sm" onClick="{{ toggleOnline }}">{{ onlineL }}</button></div>
+<div class="tabs" role="tablist" aria-label="Sections"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+
+<sc-if value="{{ tL }}">
+<div class="row" style="gap: 6px"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><button class="{{ k.cls }}" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}">{{ k.l }}</button></sc-for></div>
+<section class="card" style="padding: 8px 16px">
+<sc-for list="{{ res }}" as="r" hint-placeholder-count="6"><div class="rs"><div><b style="font-size: 13.5px">{{ r.t }}</b><div class="hint">{{ r.d }}</div></div><span class="hide-s hint">{{ r.size }}</span><button class="btn btn-sm {{ r.btn }}" onClick="{{ r.dl }}" disabled="{{ r.busy }}">{{ r.l }}</button></div></sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ tO }}">
+<div class="grid g3">
+<div class="card tight"><div class="kpi"><b>{{ usedMb }} MB</b><span>of 2 GB used on this device</span></div><div class="bar thin"><span style="width: {{ usedW }}"></span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ pend }}</b><span>changes waiting to sync</span></div></div>
+<div class="card tight"><div class="kpi"><b>Today 9:12 PM</b><span>last successful sync</span></div></div>
+</div>
+<section class="card"><h2>Works offline</h2>
+<div class="li" style="font-size: 13px"><span class="tag ok">Yes</span>Downloaded notes, question sets, tests, revision and your mistake book; answers are recorded and synced later.</div>
+<div class="li" style="font-size: 13px"><span class="tag">Needs internet</span>AI explanations, mentor sessions, new current affairs, leaderboards.</div>
+<sc-if value="{{ conflict }}"><div class="callout amber" style="font-size: 13px; flex-wrap: wrap; align-items: center"><span style="flex: 1 1 320px"><b>Sync conflict:</b> “Fundamental Rights notes” was edited on your phone and this laptop while offline.</span><button class="btn btn-sm" onClick="{{ keepPhone }}">Keep phone version</button><button class="btn btn-sm" onClick="{{ keepBoth }}">Keep both</button></div></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ tN }}">
+<div class="grid g-main">
+<section class="card"><h2>One-page revision sheet</h2><p class="hint">Built from your mistakes and highlights. Pick what goes in.</p>
+<sc-for list="{{ nsrc }}" as="n" hint-placeholder-count="4"><label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ n.on }}" onChange="{{ n.toggle }}">{{ n.l }} <span class="hint">({{ n.c }})</span></label></sc-for>
+<button class="btn btn-primary" style="align-self: flex-start" onClick="{{ build }}">Build sheet</button></section>
+<section class="sheet" aria-label="Generated sheet">
+<sc-if value="{{ built }}"><div class="row"><b style="font-size: 15px">Fundamental Rights · one-pager</b><span class="tag violet">AI-assembled from your data</span></div>
+<sc-for list="{{ sheet }}" as="l" hint-placeholder-count="5"><div>• {{ l }}</div></sc-for>
+<div class="row"><button class="btn btn-sm">Download PDF</button><button class="btn btn-sm">Add to revision</button></div></sc-if>
+<sc-if value="{{ notBuilt }}"><div class="empty">Your sheet appears here.</div></sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ tS }}">
+<div class="grid g2"><sc-for list="{{ guides }}" as="g" hint-placeholder-count="4"><section class="card"><span class="eyebrow">{{ g.k }}</span><h3>{{ g.t }}</h3><p class="sub" style="font-size: 13px">{{ g.d }}</p><span class="hint">{{ g.m }}</span></section></sc-for></div>
+</sc-if>
+
+<sc-if value="{{ tC }}">
+<div class="grid g-main">
+<section class="card"><h2>Scan &amp; solve</h2><p class="hint">Photograph a printed question. We match it to the PYQ bank first; only unknown questions get an AI explanation.</p>
+<label class="btn" style="align-self: flex-start">Take or choose photo<input type="file" accept="image/*" capture="environment" class="sr-only" onChange="{{ onScan }}"></label>
+<button class="btn btn-ghost btn-sm" style="align-self: flex-start" onClick="{{ demoScan }}">Use a demo photo</button>
+<sc-if value="{{ scanning }}"><div class="row"><span class="spin" style="color: var(--primary)"></span><span class="hint">{{ scanStep }}</span></div></sc-if>
+<p class="hint">Photos are processed for this lookup only and not kept unless you save the result.</p>
+</section>
+<section class="card"><h2>Result</h2>
+<sc-if value="{{ scanned }}">
+<div class="well" style="font-size: 13px"><span class="eyebrow">Recognised text</span><div>Which Article of the Constitution abolishes untouchability?</div></div>
+<div class="row" style="gap: 6px"><span class="tag ok">Matched · 96% similarity</span><span class="tag">Demo bank record FR-Q001</span></div>
+<p style="font-size: 14px"><b>Answer:</b> Article 17</p><p class="sub" style="font-size: 13px">Official-key answer from the bank. Explanation by a subject reviewer: Article 17 abolishes untouchability and forbids its practice.</p>
+<div class="row"><a class="btn btn-sm" href="Topic.dc.html">Open topic</a><button class="btn btn-sm" onClick="{{ wrongOcr }}">Text is wrong</button></div>
+<sc-if value="{{ ocrFix }}"><p class="hint">Thanks. Edit the recognised text and search again, or report it via Feedback; the photo isn’t sent unless you attach it.</p></sc-if>
+</sc-if>
+<sc-if value="{{ notScanned }}"><div class="empty">Scan a question to see the matched answer.</div></sc-if>
+</section>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+<dc-import name="Feedback" screen-id="SCR-STU-33" screen-name="Resources" context="Tab {{ tab }} · {{ syncL }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab:'l', kind:'all', dl:{ r1:'done', r4:'done' }, online:true, pend:3, conflict:true, ns:{ m:1, h:1, f:1, c:0 }, built:false, scan:'idle', step:'', ocrFix:false }; }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const R = [['r1','Fundamental Rights · topic notes','Notes · reviewed','2.1 MB','notes'],['r2','Indian Polity · PYQ compilation (UPSC)','PYQs · 2013–2025 demo set','6.4 MB','pyq'],['r3','November 2026 current affairs','Monthly compilation','4.9 MB','ca'],['r4','Telangana Movement timeline','Notes · reviewed','1.2 MB','notes'],['r5','Economy one-pager: inflation','Revision sheet','0.6 MB','notes'],['r6','Group I Prelims mock 01 (offline)','Test · 150 Qs','3.0 MB','test']];
+    const res = R.filter(r => s.kind === 'all' || r[4] === s.kind).map(([k, t, d, size]) => { const st = s.dl[k]; return { t, d, size, busy: st === 'busy', l: st === 'done' ? 'Remove offline copy' : st === 'busy' ? 'Downloading…' : (s.online ? 'Download' : 'Offline · can’t download'), btn: st === 'done' ? '' : 'btn-primary',
+      dl: () => { if (st === 'done') set({ dl: { ...s.dl, [k]: null } }); else if (s.online) { set({ dl: { ...s.dl, [k]: 'busy' } }); setTimeout(() => this.setState({ dl: { ...this.state.dl, [k]: 'done' } }), 900); } } }; });
+    const used = Object.values(s.dl).filter(v => v === 'done').length * 180 + 120;
+    const NS = [['m','Open mistakes',4],['h','Your highlights',9],['f','Frequent PYQ facts',6],['c','Mentor session notes',2]];
+    const SHEET = { m:['Art 14: classification must be intelligible and have a rational nexus (you missed this twice)','Art 19(2) grounds: sovereignty, security, friendly relations, public order, decency, contempt, defamation, incitement'], h:['Art 32 is itself a fundamental right; Art 226 is wider (“any other purpose”)','Art 20 & 21 cannot be suspended in emergency (44th Amendment)'], f:['Art 17 untouchability · Art 18 titles · Art 21A education (86th Amdt)'], c:['Writs: habeas corpus lies even against private persons'] };
+    const sheet = [].concat(...Object.keys(SHEET).filter(k => s.ns[k]).map(k => SHEET[k]));
+    return {
+      crumbs: [{ label:'Resources', href:'Resources.dc.html' }, { label: { l:'Library', o:'Offline & sync', n:'Notes builder', s:'Strategy library', c:'Scan & solve' }[s.tab] }], tab: s.tab,
+      tabs: [['l','Library'],['o','Offline & sync'],['n','Notes builder'],['s','Strategy library'],['c','Scan & solve']].map(([k, l]) => ({ l, on: s.tab === k, cls: 'tab' + (s.tab === k ? ' on' : ''), pick: () => set({ tab:k }) })),
+      tL: s.tab === 'l', tO: s.tab === 'o', tN: s.tab === 'n', tS: s.tab === 's', tC: s.tab === 'c',
+      syncL: s.online ? (s.pend ? 'Syncing ' + s.pend + ' changes…' : 'All changes synced') : 'Offline · ' + s.pend + ' changes saved on device', syncCls: s.online ? 'tag ok' : 'tag amber',
+      onlineL: s.online ? 'Simulate offline' : 'Reconnect', toggleOnline: () => { const on = !s.online; set({ online:on }); if (on) setTimeout(() => { if (this.state.online) this.setState({ pend:0 }); }, 1200); else set({ pend: s.pend + 2 }); },
+      kinds: [['all','All'],['notes','Notes'],['pyq','PYQ sets'],['ca','Current affairs'],['test','Tests']].map(([k, l]) => ({ l, on: s.kind === k, cls: 'chip' + (s.kind === k ? ' on' : ''), pick: () => set({ kind:k }) })), res,
+      usedMb: used, usedW: Math.round(used / 2048 * 100) + '%', pend: s.pend, conflict: s.conflict, keepPhone: () => set({ conflict:false }), keepBoth: () => set({ conflict:false }),
+      nsrc: NS.map(([k, l, c]) => ({ l, c, on: !!s.ns[k], toggle: () => set({ ns: { ...s.ns, [k]: s.ns[k] ? 0 : 1 }, built:false }) })), build: () => set({ built:true }), built: s.built, notBuilt: !s.built, sheet,
+      guides: [['Booklists','Building a Polity booklist that fits you','Pick one standard book, one PYQ source and your own notes. Add, don’t multiply.','6 min read · reviewed by mentors'],['Optional subject','Choosing an optional','Interest, overlap with GS, mentor availability and PYQ stability, compared side by side.','8 min read'],['Job + prep','Preparing alongside a full-time job','Weekday 2-hour blocks, weekend tests, and what to drop first.','5 min read'],['Attempts','Managing attempts and wellbeing','Planning a realistic number of attempts and keeping a life outside preparation.','4 min read']].map(([k, t, d, m]) => ({ k, t, d, m })),
+      onScan: () => this.runScan(), demoScan: () => this.runScan(), scanning: s.scan === 'busy', scanned: s.scan === 'done', notScanned: s.scan !== 'done', scanStep: s.step, ocrFix: s.ocrFix, wrongOcr: () => set({ ocrFix:true })
+    };
+  }
+  runScan(){ this.setState({ scan:'busy', step:'Reading text…' }); setTimeout(() => this.setState({ step:'Matching against the PYQ bank…' }), 700); setTimeout(() => this.setState({ scan:'done' }), 1500); }
+}
+</script>
+</body>
+</html>

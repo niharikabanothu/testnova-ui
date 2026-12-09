@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Custom test engine</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 24px 120px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.thead{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);cursor:pointer;width:100%;text-align:left;font-size:15px;line-height:1.5}
+.opt:hover{border-color:var(--primary)}
+.opt.on{border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt.ok{border-color:var(--success);background:var(--success-soft)}
+.opt.bad{border-color:var(--danger);background:var(--danger-soft)}
+.opt .k{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none;background:var(--surface)}
+.opt.on .k{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.pal{display:grid;grid-template-columns:repeat(5,40px);gap:8px}
+.pq{width:40px;height:40px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);font-weight:600;cursor:pointer;position:relative;font-size:12px;line-height:1.1}
+.pq.nv{background:var(--surface-2);color:var(--ink-3)}
+.pq.ans{background:var(--success-soft);border-color:var(--success);color:var(--success)}
+.pq.na{border-color:var(--danger);color:var(--danger)}
+.pq.mk{border-style:dashed;border-color:var(--violet);color:var(--violet)}
+.pq.cur{box-shadow:0 0 0 2px var(--ink)}
+.pq small{display:block;font-size:9px;font-weight:700}
+.tbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:20}
+.alloc{display:grid;grid-template-columns:minmax(0,1fr) 80px 128px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.step button{appearance:none;border:0;background:var(--surface-2);width:34px;height:34px;cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-2)}
+.step input{width:56px;height:34px;border:0;text-align:center;font-variant-numeric:tabular-nums;background:var(--surface)}
+.ebar{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px}
+.mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13.5px}
+.mt div{padding:8px 10px;border-bottom:1px solid var(--line)}
+@media (max-width:720px){.alloc{grid-template-columns:minmax(0,1fr) 128px}.alloc .hide-s{display:none}.wrap{padding:16px 12px 140px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: var(--bg)">
+
+<sc-if value="{{ scrCfg }}">
+<div class="tn-app">
+<dc-import name="Shell" active="practice" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbs }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Create a test</h1><p class="sub" style="margin-top: 4px">Choose the exam pattern, scope, sources and rules. Everything is checked before you start.</p></div><sc-if value="{{ hasSaved }}"><button class="btn" onClick="{{ resume }}">Resume saved test ({{ savedInfo }})</button></sc-if></div>
+<div class="grid g-main">
+<div class="col" style="gap: 16px; min-width: 0">
+
+<section class="card" aria-labelledby="c1">
+<h2 id="c1">1 · Mode &amp; exam pattern</h2>
+<div class="seg" role="group" aria-label="Mode"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></sc-for></div>
+<p class="hint">{{ modeHint }}</p>
+<div class="grid g2" style="gap: 12px">
+<div class="field"><label for="pex">Test pattern (exam)</label><select id="pex" class="select" value="{{ pat }}" onChange="{{ onPat }}"><optgroup label="Primary"><option value="g1">TGPSC Group I</option></optgroup><optgroup label="Secondary"><option value="upsc">UPSC CSE Prelims</option><option value="g2">TGPSC Group II</option><option value="si">Telangana SI</option><option value="capf">UPSC CAPF</option></optgroup></select></div>
+<div class="field"><label for="msc">Marking scheme</label><select id="msc" class="select" value="{{ mark }}" onChange="{{ onMark }}"><option value="auto">Exam default · {{ patScheme }}</option><option value="nn">+1 · no negative</option><option value="third">+1 · −1/3</option><option value="quarter">+1 · −1/4</option></select></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="c2">
+<h2 id="c2">2 · Scope</h2>
+<div class="grid g3" style="gap: 12px">
+<div class="field"><label for="ssub">Subject</label><select id="ssub" class="select"><option>Indian Polity</option></select></div>
+<div class="field"><label for="stop">Topic</label><select id="stop" class="select"><option>Fundamental Rights</option></select></div>
+<div class="field"><label for="sst">Unit</label><select id="sst" class="select"><option>Indian Constitution</option></select></div>
+</div>
+<span class="lbl">Subtopics &amp; microtopics</span>
+<div class="row" style="gap: 6px"><sc-for list="{{ micros }}" as="m" hint-placeholder-count="7"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></sc-for></div>
+<sc-if value="{{ microErr }}"><span class="errtxt">Pick at least one microtopic.</span></sc-if>
+</section>
+
+<section class="card" aria-labelledby="c3">
+<div class="card-h"><h2 id="c3">3 · Question sources</h2><div class="row"><label class="lbl" for="tot">Total</label><div class="step"><button onClick="{{ totDown }}" aria-label="Fewer questions">−</button><input id="tot" type="number" min="5" max="100" value="{{ total }}" onChange="{{ onTotal }}"><button onClick="{{ totUp }}" aria-label="More questions">+</button></div><button class="btn btn-sm" onClick="{{ autoAlloc }}">Auto-distribute</button></div></div>
+<div class="alloc" style="padding-top: 0; border-bottom: 1px solid var(--line-strong)"><span class="eyebrow">Source</span><span class="eyebrow hide-s">Available</span><span class="eyebrow">Allocate</span></div>
+<sc-for list="{{ alloc }}" as="a" hint-placeholder-count="5">
+<div class="alloc">
+<div><div style="font-weight: 600; font-size: 13.5px">{{ a.l }} <span class="tag {{ a.tone }}">{{ a.tag }}</span></div><div class="hint">{{ a.d }}</div><sc-if value="{{ a.over }}"><div class="errtxt">Only {{ a.avail }} available with these filters.</div></sc-if></div>
+<span class="num hide-s" style="font-weight: 600">{{ a.avail }}</span>
+<div class="step"><button onClick="{{ a.down }}" aria-label="Fewer from {{ a.l }}">−</button><input type="number" min="0" value="{{ a.n }}" onChange="{{ a.set }}" aria-label="{{ a.l }} questions"><button onClick="{{ a.up }}" aria-label="More from {{ a.l }}">+</button></div>
+</div>
+</sc-for>
+<div class="{{ sumCls }}" style="font-size: 13px; align-items: center"><span style="flex: 1 1 auto">Allocated <b>{{ allocSum }}</b> of <b>{{ total }}</b>. {{ sumMsg }}</span></div>
+</section>
+
+<section class="card" aria-labelledby="c4">
+<h2 id="c4">4 · Difficulty, format &amp; rules</h2>
+<span class="lbl">Difficulty mix</span>
+<div class="seg" role="group" aria-label="Difficulty mix"><sc-for list="{{ dmix }}" as="d" hint-placeholder-count="4"><button class="{{ d.cls }}" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.l }}</button></sc-for></div>
+<p class="hint">{{ dmixText }}</p>
+<span class="lbl">Question formats</span>
+<div class="grid g2" style="gap: 8px"><sc-for list="{{ formats }}" as="f" hint-placeholder-count="4"><label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ f.on }}" onChange="{{ f.toggle }}">{{ f.l }} <span class="hint">({{ f.n }} in scope)</span></label></sc-for></div>
+<sc-if value="{{ fmtErr }}"><span class="errtxt">Choose at least one format.</span></sc-if>
+<div class="grid g2" style="gap: 12px">
+<div class="field"><span class="lbl">Timer</span><div class="seg" role="group" aria-label="Timer"><sc-for list="{{ timers }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div><sc-if value="{{ customTime }}"><div class="row"><input class="input" type="number" min="5" max="180" style="width: 100px" value="{{ mins }}" onChange="{{ onMins }}" aria-label="Minutes"><span class="hint">minutes</span></div></sc-if></div>
+<div class="field"><span class="lbl">Show solutions</span><div class="seg" role="group" aria-label="Solution visibility"><sc-for list="{{ sols }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div></div>
+</div>
+<label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ excl }}" onChange="{{ toggleExcl }}">Exclude questions I’ve already answered correctly <span class="hint">({{ exclN }} removed)</span></label>
+<label class="check" style="font-size: 13.5px"><input type="checkbox" checked="{{ dedupe }}" onChange="{{ toggleDedupe }}">Prevent duplicates across sources <span class="hint">({{ dupN }} near-duplicates merged)</span></label>
+</section>
+</div>
+
+<aside class="col" style="gap: 16px; min-width: 0">
+<section class="card" aria-labelledby="sum-h">
+<h2 id="sum-h">Summary</h2>
+<div class="well col" style="gap: 6px; font-size: 13px">
+<span><b>{{ modeL }}</b> · {{ patL }} pattern</span>
+<span>{{ total }} questions · {{ timeL }}</span>
+<span>Marking {{ scheme }}</span>
+<span>{{ microCount }} microtopics · {{ fmtCount }} formats</span>
+<span>Solutions: {{ solL }}</span>
+</div>
+<sc-if value="{{ errors }}"><div class="callout bad" role="alert" style="font-size: 13px; flex-direction: column; gap: 4px"><b>Fix before starting</b><sc-for list="{{ errList }}" as="e" hint-placeholder-count="2"><span>· {{ e }}</span></sc-for></div></sc-if>
+<sc-if value="{{ ready }}"><div class="callout ok" style="font-size: 13px">Allocation valid. Ready to start.</div></sc-if>
+<button class="btn btn-primary btn-lg" onClick="{{ start }}">Start test</button>
+<p class="hint">Demo plays up to 12 questions drawn in your allocation’s proportions; the live bank supplies the full {{ total }}.</p>
+</section>
+<section class="card tight">
+<h3>Keyboard</h3>
+<p class="hint">1–4 or A–D answer · N / P next and previous · M mark for review. Answering sets confidence to Sure; change it to 50-50 or Guess if unsure.</p>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</sc-if>
+
+<sc-if value="{{ scrTest }}">
+<header class="thead">
+<a class="btn btn-ghost btn-sm" href="Main.dc.html" aria-label="Leave test; progress is saved" onClick="{{ saveExit }}">Exit</a>
+<div style="flex: 1 1 260px; min-width: 0"><b style="font-size: 14px">Fundamental Rights · {{ patL }} · {{ modeL }}</b><div class="hint">Question {{ qn }} of {{ qTotal }} · {{ answeredN }} answered · {{ markedN }} marked</div></div>
+<span class="tag outline mono" role="timer" aria-label="Time left">{{ clock }}</span>
+<button class="btn btn-sm" onClick="{{ togglePal }}" aria-expanded="{{ palOpen }}">Palette</button>
+<button class="btn btn-sm btn-primary" onClick="{{ askSubmit }}">Submit</button>
+</header>
+<div class="wrap">
+<section style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px" onKeyDown="{{ onKey }}" tabindex="0" aria-label="Question area">
+<div class="row" style="gap: 6px"><span class="tag">{{ cq.micro }}</span><span class="tag outline">{{ cq.diff }}</span><span class="tag outline">{{ cq.fmt }}</span><span class="tag {{ cq.srcTone }}">{{ cq.src }}</span><sc-if value="{{ cq.marked }}"><span class="tag violet">Marked</span></sc-if></div>
+<h2 style="font-family: var(--font-ui); font-size: 17px; font-weight: 600; line-height: 1.55; white-space: pre-line" id="qtext">{{ cq.n }}. {{ cq.q }}</h2>
+<sc-if value="{{ cq.isMatch }}"><div class="mt" aria-label="Lists to match"><sc-for list="{{ cq.pairs }}" as="p" hint-placeholder-count="4"><div style="grid-column: span 2"><b>{{ p.a }}</b></div><div style="grid-column: span 2">{{ p.b }}</div></sc-for></div></sc-if>
+<div class="col" role="radiogroup" aria-labelledby="qtext" style="gap: 10px">
+<sc-for list="{{ cq.opts }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" disabled="{{ cq.locked }}"><span class="k">{{ o.k }}</span><span>{{ o.t }}</span></button></sc-for>
+</div>
+<sc-if value="{{ cq.answered }}">
+<div class="row"><span class="lbl">Confidence</span><div class="seg" role="group" aria-label="Confidence"><sc-for list="{{ confs }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.l }}</button></sc-for></div></div>
+</sc-if>
+<sc-if value="{{ cq.showSol }}"><div class="{{ cq.solCls }}" style="font-size: 13.5px" role="status"><span><b>{{ cq.verdict }}</b> {{ cq.why }}</span></div></sc-if>
+</section>
+<sc-if value="{{ palOpen }}">
+<aside class="card" style="flex: 1 1 250px; max-width: 290px" aria-label="Question palette">
+<h3>Question palette</h3>
+<div class="pal"><sc-for list="{{ pal }}" as="p" hint-placeholder-count="12"><button class="{{ p.cls }}" onClick="{{ p.go }}" aria-label="{{ p.label }}">{{ p.n }}<small>{{ p.c }}</small></button></sc-for></div>
+<div class="col" style="gap: 5px; font-size: 12px">
+<span><span class="pq nv" style="display: inline-block; width: 18px; height: 18px; vertical-align: middle"></span> Not visited</span>
+<span><span class="pq na" style="display: inline-block; width: 18px; height: 18px; vertical-align: middle"></span> Visited, not answered</span>
+<span><span class="pq ans" style="display: inline-block; width: 18px; height: 18px; vertical-align: middle"></span> Answered (S · 50 · G = confidence)</span>
+<span><span class="pq mk" style="display: inline-block; width: 18px; height: 18px; vertical-align: middle"></span> Marked for review (dashed)</span>
+</div>
+</aside>
+</sc-if>
+</div>
+<nav class="tbar" aria-label="Question navigation">
+<button class="btn" onClick="{{ prev }}" disabled="{{ isFirst }}">Previous</button>
+<button class="btn" onClick="{{ toggleMark }}" aria-pressed="{{ cq.marked }}">{{ markLabel }}</button>
+<button class="btn btn-ghost" onClick="{{ clearAns }}" disabled="{{ cq.cantClear }}">Clear</button>
+<span class="spacer"></span>
+<button class="btn btn-ghost" onClick="{{ skip }}">Skip</button>
+<button class="btn btn-primary" onClick="{{ next }}">{{ nextLabel }}</button>
+</nav>
+</sc-if>
+
+<sc-if value="{{ scrRes }}">
+<div class="tn-app">
+<dc-import name="Shell" active="practice" hint-size="264px,960px"></dc-import>
+<main class="tn-main">
+<dc-import name="Topbar" crumbs="{{ crumbsRes }}" hint-size="100%,64px"></dc-import>
+<div class="tn-content">
+<div class="row" style="align-items: flex-end"><div style="flex: 1 1 400px"><h1>Results · Fundamental Rights</h1><p class="sub" style="margin-top: 4px">{{ patL }} pattern · {{ modeL }} · submitted just now</p></div><div class="row"><button class="btn" onClick="{{ retestWrong }}">Retest mistakes only</button><button class="btn" onClick="{{ restart }}">Same settings again</button><a class="btn btn-primary" href="WrongBook.dc.html">Review mistakes ({{ R.wrong }})</a></div></div>
+<div class="grid g4">
+<div class="card tight"><div class="kpi"><b>{{ R.marks }}</b><span>marks of {{ R.max }} ({{ scheme }})</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ R.acc }}%</b><span>accuracy on attempted</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ R.att }}/{{ qTotal }}</b><span>attempted · {{ R.skip }} skipped</span></div></div>
+<div class="card tight"><div class="kpi"><b>{{ R.time }}</b><span>time taken</span></div></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Result views"><sc-for list="{{ rtabs }}" as="t" hint-placeholder-count="3"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+<sc-if value="{{ rAnalysis }}">
+<div class="grid g2">
+<section class="card"><h2>By microtopic</h2><sc-for list="{{ R.byMicro }}" as="m" hint-placeholder-count="5"><div class="ebar"><span>{{ m.l }}</span><div class="bar ok thin"><span style="width: {{ m.w }}"></span></div><span class="num" style="text-align: right">{{ m.s }}</span></div></sc-for></section>
+<section class="card"><h2>By difficulty</h2><sc-for list="{{ R.byDiff }}" as="m" hint-placeholder-count="3"><div class="ebar"><span>{{ m.l }}</span><div class="bar thin"><span style="width: {{ m.w }}"></span></div><span class="num" style="text-align: right">{{ m.s }}</span></div></sc-for></section>
+<section class="card"><h2>By source</h2><sc-for list="{{ R.bySrc }}" as="m" hint-placeholder-count="5"><div class="ebar"><span>{{ m.l }}</span><div class="bar lens thin"><span style="width: {{ m.w }}"></span></div><span class="num" style="text-align: right">{{ m.s }}</span></div></sc-for></section>
+<section class="card"><h2>By format</h2><sc-for list="{{ R.byFmt }}" as="m" hint-placeholder-count="4"><div class="ebar"><span>{{ m.l }}</span><div class="bar amber thin"><span style="width: {{ m.w }}"></span></div><span class="num" style="text-align: right">{{ m.s }}</span></div></sc-for></section>
+</div>
+<div class="grid g-main">
+<section class="card"><h2>Confidence analysis</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Marked</th><th>Answered</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody><sc-for list="{{ R.conf }}" as="c" hint-placeholder-count="3"><tr><td><b>{{ c.l }}</b></td><td class="num">{{ c.n }}</td><td class="num">{{ c.c }}</td><td class="num">{{ c.a }}</td></tr></sc-for></tbody></table></div>
+<div class="callout" style="font-size: 13px">{{ R.advice }}</div></section>
+<section class="card"><h2>Next steps</h2>
+<div class="li"><span class="dot" style="background: var(--danger)"></span><span style="font-size: 13px">{{ R.wrong }} incorrect answers added to the wrong answer book, due in 3 days.</span></div>
+<div class="li"><span class="dot" style="background: var(--amber)"></span><span style="font-size: 13px">Revise: {{ R.weakest }}</span></div>
+<div class="li"><span class="dot" style="background: var(--lens)"></span><span style="font-size: 13px">{{ patL }}-pattern accuracy feeds the exam lens and cross-exam report.</span></div>
+<a class="btn" href="Revision.dc.html">Schedule revision</a></section>
+</div>
+</sc-if>
+<sc-if value="{{ rSolutions }}">
+<section class="card"><div class="card-h"><h2>Solutions</h2><div class="seg" role="group" aria-label="Show"><sc-for list="{{ solF }}" as="f" hint-placeholder-count="2"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div></div>
+<sc-for list="{{ solList }}" as="q" hint-placeholder-count="8"><div class="li" style="flex-direction: column; align-items: flex-start; gap: 6px"><div class="row" style="gap: 6px"><b>Q{{ q.n }}</b><span class="tag {{ q.tone }}">{{ q.res }}</span><span class="tag">{{ q.micro }}</span><span class="tag outline">{{ q.fmt }}</span><span class="tag {{ q.srcTone }}">{{ q.src }}</span></div><span style="font-size: 14px; white-space: pre-line">{{ q.q }}</span><span style="font-size: 13px"><b>Answer:</b> {{ q.ans }} · <span class="muted">Yours: {{ q.yours }}</span></span><span class="muted" style="font-size: 13px">{{ q.why }}</span></div></sc-for>
+</section>
+</sc-if>
+</div>
+</main>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ confirmOpen }}">
+<div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="sub-h">
+<div class="modal">
+<h2 id="sub-h">Submit test?</h2>
+<div class="grid g3" style="gap: 8px"><div class="well kpi"><b>{{ answeredN }}</b><span>answered</span></div><div class="well kpi"><b>{{ unN }}</b><span>not answered</span></div><div class="well kpi"><b>{{ markedN }}</b><span>marked</span></div></div>
+<sc-if value="{{ unN }}"><p class="sub" style="font-size: 13px">Unanswered questions score 0. Wrong answers cost {{ neg }}.</p></sc-if>
+<div class="row" style="justify-content: flex-end"><button class="btn" onClick="{{ cancelSubmit }}">Keep working</button><button class="btn btn-primary" onClick="{{ doSubmit }}">Submit now</button></div>
+</div>
+</div>
+</sc-if>
+<dc-import name="Feedback" screen-id="{{ fbId }}" screen-name="{{ fbName }}" context="{{ fbCtx }}" in-test="{{ scrTest }}" bottom="{{ fbBottom }}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { scr:'cfg', mode:'practice', pat:'upsc', mark:'auto', micro:{ eq:1, fr:1, rem:1, rel:1, cul:1 }, total:20, alloc:{ tp:6, op:3, hi:3, ai:5, fd:3 }, dmix:'bal',
+      fmt:{ single:1, stmt:1, ar:1, match:1 }, timer:'auto', mins:24, sol:'each', excl:true, dedupe:true, tried:false,
+      cur:0, ans:{}, conf:{}, mark2:{}, seen:{ 0:1 }, left:0, pal:true, confirm:false, saved:null, rtab:'an', solF:'all', took:0, set:null };
+  }
+  componentWillUnmount(){ clearInterval(this._iv); }
+  tick(){ clearInterval(this._iv); this._iv = setInterval(() => { const s = this.state; if (s.scr !== 'test' || s.timer === 'none') return; if (s.left <= 1) { clearInterval(this._iv); this.submit(); } else this.setState({ left: s.left - 1 }); }, 1000); }
+  submit(){ clearInterval(this._iv); this.setState({ scr:'res', confirm:false, took: this._dur ? this._dur - this.state.left : Math.round((Date.now() - this._t0) / 1000), saved:null }); }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    // id, src, diff, fmt, micro, question, options, answer, why, pairs
+    const POOL = [
+      ['tp','e','single','eq','Which Article of the Constitution abolishes untouchability?',['Article 14','Article 15','Article 17','Article 18'],2,'Article 17 abolishes untouchability and makes its practice an offence.'],
+      ['tp','m','stmt','fr','Consider the following statements:\n1. The right to property is a fundamental right under Part III.\n2. Article 21A provides free and compulsory education for children aged 6 to 14.\nWhich of the statements given above is/are correct?',['1 only','2 only','Both 1 and 2','Neither 1 nor 2'],1,'The 44th Amendment (1978) removed property from Part III; it is now a legal right under Article 300A. Article 21A came with the 86th Amendment (2002). Trap word: “is” in statement 1.'],
+      ['op','e','single','fr','How many freedoms does Article 19(1) guarantee today?',['Five','Six','Seven','Eight'],1,'Originally seven; the right to property in 19(1)(f) was deleted in 1978.'],
+      ['hi','h','ar','fr','Assertion (A): Articles 20 and 21 cannot be suspended during a National Emergency.\nReason (R): The 44th Amendment Act, 1978 restricted Article 359 accordingly.',['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is not the correct explanation of A','A is true but R is false','A is false but R is true'],0,'The 44th Amendment amended Article 359 so that enforcement of Articles 20 and 21 cannot be suspended. R explains A.'],
+      ['ai','m','match','rem','Match List I (writ) with List II (purpose) and choose the correct code:',['1-p, 2-q, 3-r, 4-s','1-q, 2-p, 3-s, 4-r','1-p, 2-s, 3-q, 4-r','1-r, 2-q, 3-p, 4-s'],0,'Habeas corpus produces the detained person; mandamus commands a public duty; quo warranto asks by what authority an office is held; certiorari quashes a lower court’s order.',[['1. Habeas corpus','p. Produce the detained person'],['2. Mandamus','q. Perform a public duty'],['3. Quo warranto','r. By what authority an office is held'],['4. Certiorari','s. Quash a lower court’s order']]],
+      ['fd','e','single','eq','Which fundamental right is available to foreigners as well as citizens?',['Article 15','Article 16','Article 19','Article 14'],3,'Article 14 applies to “any person”. Articles 15, 16 and 19 are for citizens only.'],
+      ['hi','h','stmt','cul','Consider the following statements:\n1. Articles 15 and 16 are available only to citizens.\n2. Article 29 protects any section of citizens having a distinct language, script or culture.\n3. Article 30 rights extend to linguistic minorities as well as religious ones.\nWhich of the statements given above are correct?',['1 and 2 only','2 and 3 only','1 and 3 only','1, 2 and 3'],3,'All three are correct. Article 30 covers minorities “whether based on religion or language”.'],
+      ['ai','m','ar','rem','Assertion (A): The Supreme Court is called the guardian of fundamental rights.\nReason (R): Article 32 guarantees the right to move the Supreme Court to enforce fundamental rights.',['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is not the correct explanation of A','A is true but R is false','A is false but R is true'],0,'Article 32 makes the Supreme Court the protector of fundamental rights, which is why A is described that way.'],
+      ['op','m','single','fr','Protection against arrest and detention in certain cases is provided by:',['Article 20','Article 21','Article 22','Article 23'],2,'Article 22 covers arrest, detention and preventive detention.'],
+      ['fd','e','match','eq','Match the Articles with their subjects:',['1-p, 2-q, 3-r, 4-s','1-q, 2-p, 3-r, 4-s','1-p, 2-q, 3-s, 4-r','1-s, 2-r, 3-q, 4-p'],0,'17: untouchability; 18: titles; 21A: education; 24: child labour in hazardous employment.',[['1. Article 17','p. Abolition of untouchability'],['2. Article 18','q. Abolition of titles'],['3. Article 21A','r. Right to education'],['4. Article 24','s. Prohibition of child labour in factories']]],
+      ['tp','m','single','rem','Dr B. R. Ambedkar called which Article the “heart and soul” of the Constitution?',['Article 14','Article 21','Article 32','Article 368'],2,'He described Article 32, the right to constitutional remedies, this way.'],
+      ['hi','h','single','rem','Which writ can be issued against private individuals as well as public authorities?',['Mandamus','Habeas corpus','Prohibition','Certiorari'],1,'Habeas corpus lies against both public authorities and private persons who detain someone unlawfully.'],
+      ['ai','e','single','rel','Article 28 deals with:',['Freedom to manage religious affairs','Freedom from religious instruction in certain educational institutions','Protection of minority interests','Freedom from taxes for promoting a religion'],1,'Article 28 bars religious instruction in wholly State-funded institutions.']
+    ];
+    const SRC = { tp:['Target-exam PYQs','Your selected pattern’s papers','ok','Official',42], op:['Other exams’ PYQs','Keep their original exam identity','primary','Official',31], hi:['Higher-difficulty PYQs','UPSC-grade, deeper reasoning','violet','Official',18], ai:['AI-generated','Pattern-matched, reviewed only','amber','AI · reviewed',40], fd:['Foundational (NCERT-level)','Expert-written basics','lens','Expert',25] };
+    const MIC = { eq:'Arts 14–18 · Equality', fr:'Arts 19–22 · Freedom', rem:'Art 32 · Remedies', rel:'Arts 25–28 · Religion', cul:'Arts 29–30 · Cultural', ex:'Arts 23–24 · Exploitation', st:'Art 12–13 · State' };
+    const FMT = { single:'Single correct', stmt:'Statement-based', ar:'Assertion–reason', match:'Match the following' };
+    const DIF = { e:'Easy', m:'Medium', h:'Hard' };
+    const PAT = { g1:['TGPSC Group I',1,0,'+1 · no negative'], upsc:['UPSC CSE Prelims',2,0.66,'+2 · −0.66'], g2:['TGPSC Group II',1,0,'+1 · no negative'], si:['Telangana SI',1,0.25,'+1 · −0.25'], capf:['UPSC CAPF',2,0.66,'+2 · −0.66'] };
+    const MK = { auto:null, nn:[1,0,'+1 · no negative'], third:[1,0.33,'+1 · −1/3'], quarter:[1,0.25,'+1 · −1/4'] };
+    const pat = PAT[s.pat]; const mk = MK[s.mark] || [pat[1], pat[2], pat[3]];
+    const microOn = Object.keys(s.micro).filter(k => s.micro[k]);
+    const fmtOn = Object.keys(s.fmt).filter(k => s.fmt[k]);
+    const shrink = (microOn.length / 7) * (fmtOn.length / 4);
+    const exclN = s.excl ? 9 : 0, dupN = s.dedupe ? 4 : 0;
+    const avail = (k) => Math.max(0, Math.round(SRC[k][4] * shrink) - (k === 'tp' || k === 'op' ? Math.round(exclN / 2) : 0) - (k === 'ai' ? dupN : 0));
+    const allocSum = Object.values(s.alloc).reduce((a, b) => a + b, 0);
+    const setA = (k, v) => set({ alloc: { ...s.alloc, [k]: Math.max(0, v) } });
+    const alloc = Object.keys(SRC).map(k => { const n = s.alloc[k], av = avail(k); return { l:SRC[k][0], d:SRC[k][1], tone:SRC[k][2], tag:SRC[k][3], avail:av, n, over: n > av,
+      up: () => setA(k, n + 1), down: () => setA(k, n - 1), set: (e) => setA(k, Number(e.target.value) || 0) }; });
+    const errs = [];
+    if (!microOn.length) errs.push('Pick at least one microtopic.');
+    if (!fmtOn.length) errs.push('Pick at least one question format.');
+    if (allocSum !== s.total) errs.push('Source allocation adds to ' + allocSum + ', not ' + s.total + '.');
+    alloc.forEach(a => { if (a.over) errs.push(a.l + ': only ' + a.avail + ' available.'); });
+    if (s.timer === 'custom' && (s.mins < 5 || s.mins > 180)) errs.push('Timer must be 5–180 minutes.');
+    const DM = { bal:[30,50,20,'Balanced: 30% easy · 50% medium · 20% hard'], exam:[20,50,30,'Exam-like: matches the pattern’s historical mix (20 · 50 · 30)'], hard:[10,40,50,'Stretch: 10 · 40 · 50'], easy:[50,40,10,'Foundation: 50 · 40 · 10'] };
+    const mins = s.timer === 'auto' ? Math.round(s.total * 1.2) : s.mins;
+    const autoAlloc = () => { const keys = Object.keys(SRC); const av = keys.map(avail); const tot = av.reduce((a, b) => a + b, 0) || 1; let left = s.total; const a = {}; keys.forEach((k, i) => { a[k] = Math.min(av[i], Math.floor(s.total * av[i] / tot)); left -= a[k]; }); let i = 0; while (left > 0 && i < 50) { const k = keys[i % keys.length]; if (a[k] < av[keys.indexOf(k)]) { a[k]++; left--; } i++; } set({ alloc:a }); };
+    // build demo test set
+    const build = () => { const want = Object.keys(SRC).map(k => [k, s.alloc[k]]); const tot = allocSum || 1; const cap = Math.min(12, s.total); let picked = [];
+      want.forEach(([k, n]) => { const share = Math.round(cap * n / tot); const cand = POOL.map((q, i) => i).filter(i => POOL[i][0] === k && s.micro[POOL[i][3]] && s.fmt[POOL[i][2]]); picked = picked.concat(cand.slice(0, share)); });
+      if (picked.length < 4) picked = POOL.map((q, i) => i).filter(i => s.fmt[POOL[i][2]]).slice(0, cap);
+      return picked; };
+    const Q = (s.set || []).map(i => POOL[i]);
+    const n = Q.length || 1; const cur = Math.min(s.cur, n - 1); const q = Q[cur];
+    const practice = s.mode === 'practice';
+    const answered = q && s.ans[cur] !== undefined;
+    const locked = practice && answered && s.sol === 'each';
+    const setAns = (i) => { if (locked) return; set({ ans: { ...s.ans, [cur]: i }, conf: { ...s.conf, [cur]: s.conf[cur] || 'sure' } }); };
+    const go = (i) => { const j = Math.max(0, Math.min(n - 1, i)); set({ cur:j, seen: { ...s.seen, [j]:1 } }); };
+    const answeredN = Object.keys(s.ans).length, markedN = Object.values(s.mark2).filter(Boolean).length;
+    const mm = String(Math.floor(s.left / 60)).padStart(2, '0'), ss = String(s.left % 60).padStart(2, '0');
+    const CF = { sure:'S', half:'50', guess:'G' };
+    // results
+    let marks = 0, cor = 0, wr = 0; const cs = { sure:[0,0], half:[0,0], guess:[0,0] }; const agg = { m:{}, d:{}, s:{}, f:{} };
+    const add = (o, k, ok) => { o[k] = o[k] || [0,0]; o[k][1]++; if (ok) o[k][0]++; };
+    Q.forEach((x, i) => { const a = s.ans[i]; const ok = a === x[6]; add(agg.m, MIC[x[3]], ok); add(agg.d, DIF[x[1]], ok); add(agg.s, SRC[x[0]][0], ok); add(agg.f, FMT[x[2]], ok);
+      if (a === undefined) return; const c = s.conf[i] || 'sure'; cs[c][0]++; if (ok) { cor++; cs[c][1]++; marks += mk[0]; } else { wr++; marks -= mk[1]; } });
+    const rows = (o) => Object.keys(o).map(k => ({ l:k, s: o[k][0] + '/' + o[k][1], w: Math.round(o[k][0] / o[k][1] * 100) + '%', r: o[k][0] / o[k][1] }));
+    const att = cor + wr, pc = (a) => a[0] ? Math.round(a[1] / a[0] * 100) + '%' : '—';
+    let advice = 'Tag doubtful answers each time. After a few tests this tells you when attempting pays off.';
+    if (cs.guess[0] && cs.guess[1] / cs.guess[0] < 0.4) advice = 'Your guesses are mostly wrong. With ' + mk[2] + ' marking, skip pure guesses.';
+    else if (cs.half[0] && cs.half[1] / cs.half[0] >= 0.6) advice = 'Your 50-50 calls are right ' + pc(cs.half) + ' of the time; with this marking, attempting them pays off.';
+    if (cs.sure[0] > cs.sure[1]) advice += ' ' + (cs.sure[0] - cs.sure[1]) + ' answer(s) marked Sure were wrong: hidden gaps, review them first.';
+    const bm = rows(agg.m).sort((a, b) => a.r - b.r);
+    const R = { marks: String(Math.round(marks * 100) / 100), max: Q.length * mk[0], acc: att ? Math.round(cor / att * 100) : 0, att, skip: Q.length - att, wrong: wr, time: Math.floor(s.took / 60) + 'm ' + (s.took % 60) + 's',
+      byMicro: rows(agg.m), byDiff: rows(agg.d), bySrc: rows(agg.s), byFmt: rows(agg.f), advice, weakest: bm.length ? bm[0].l + ' (' + bm[0].s + ')' : '—',
+      conf: [['Sure', cs.sure], ['50-50', cs.half], ['Guess', cs.guess]].map(([l, a]) => ({ l, n:a[0], c:a[1], a:pc(a) })) };
+    const solList = Q.map((x, i) => { const a = s.ans[i], ok = a === x[6]; const res = a === undefined ? 'Skipped' : ok ? 'Correct' : 'Incorrect';
+      return { n:i + 1, q:x[4], ans:'ABCD'[x[6]] + '. ' + x[5][x[6]], yours: a === undefined ? '—' : 'ABCD'[a] + '. ' + x[5][a], why:x[7], micro:MIC[x[3]], fmt:FMT[x[2]], src:SRC[x[0]][3], srcTone:SRC[x[0]][2], res, tone: a === undefined ? '' : ok ? 'ok' : 'bad', keep: s.solF === 'all' || res !== 'Correct' }; }).filter(x => x.keep);
+    const startWith = (setIdx) => { const dur = (s.timer === 'none' ? 0 : (s.timer === 'auto' ? Math.round(setIdx.length * 1.2) : s.mins) * 60); this._dur = dur; this._t0 = Date.now(); set({ scr:'test', set:setIdx, cur:0, ans:{}, conf:{}, mark2:{}, seen:{ 0:1 }, left:dur }); this.tick(); };
+    const showSol = q && answered && practice && s.sol === 'each';
+    const ok = q && s.ans[cur] === q[6];
+    return {
+      crumbs: [{ label:'Preparation', href:'Practice.dc.html' }, { label:'Create a test' }], crumbsRes: [{ label:'Practice & tests', href:'Practice.dc.html' }, { label:'Results' }],
+      scrCfg: s.scr === 'cfg', scrTest: s.scr === 'test', scrRes: s.scr === 'res',
+      modes: [['practice','Practice'],['mock','Mock test']].map(([k, l]) => ({ l, on: s.mode === k, cls: s.mode === k ? 'on' : '', pick: () => set({ mode:k, sol: k === 'mock' ? 'end' : 'each' }) })),
+      modeHint: practice ? 'Practice: feedback can appear after each answer; the timer is optional.' : 'Mock: exam conditions, no feedback until you submit.',
+      modeL: practice ? 'Practice' : 'Mock', pat: s.pat, onPat: (e) => set({ pat: e.target.value }), patL: pat[0], patScheme: pat[3], mark: s.mark, onMark: (e) => set({ mark: e.target.value }), scheme: mk[2], neg: mk[1] ? '−' + mk[1] : 'nothing',
+      micros: Object.keys(MIC).map(k => ({ l: MIC[k], on: !!s.micro[k], cls: 'chip' + (s.micro[k] ? ' on' : ''), pick: () => set({ micro: { ...s.micro, [k]: s.micro[k] ? 0 : 1 } }) })), microErr: s.tried && !microOn.length,
+      total: s.total, onTotal: (e) => set({ total: Math.max(5, Math.min(100, Number(e.target.value) || 5)) }), totUp: () => set({ total: Math.min(100, s.total + 5) }), totDown: () => set({ total: Math.max(5, s.total - 5) }), autoAlloc,
+      alloc, allocSum, sumCls: allocSum === s.total ? 'callout ok' : 'callout amber', sumMsg: allocSum === s.total ? 'Balanced.' : allocSum < s.total ? 'Add ' + (s.total - allocSum) + ' more, or use Auto-distribute.' : 'Remove ' + (allocSum - s.total) + '.',
+      dmix: Object.keys(DM).map(k => ({ l: { bal:'Balanced', exam:'Exam-like', hard:'Stretch', easy:'Foundation' }[k], on: s.dmix === k, cls: s.dmix === k ? 'on' : '', pick: () => set({ dmix:k }) })),
+      dmixText: DM[s.dmix][3] + ' → ' + Math.round(s.total * DM[s.dmix][0] / 100) + ' / ' + Math.round(s.total * DM[s.dmix][1] / 100) + ' / ' + (s.total - Math.round(s.total * DM[s.dmix][0] / 100) - Math.round(s.total * DM[s.dmix][1] / 100)) + ' questions',
+      formats: Object.keys(FMT).map(k => ({ l: FMT[k], on: !!s.fmt[k], n: Math.round({ single:70, stmt:38, ar:22, match:16 }[k] * microOn.length / 7), toggle: () => set({ fmt: { ...s.fmt, [k]: s.fmt[k] ? 0 : 1 } }) })), fmtErr: s.tried && !fmtOn.length,
+      timers: [['auto','Auto · 1.2 min/Q'],['custom','Custom'],['none','Untimed']].map(([k, l]) => ({ l, on: s.timer === k, cls: s.timer === k ? 'on' : '', pick: () => set({ timer:k }) })), customTime: s.timer === 'custom', mins: s.mins, onMins: (e) => set({ mins: Number(e.target.value) || 0 }),
+      timeL: s.timer === 'none' ? 'untimed' : mins + ' minutes',
+      sols: (practice ? [['each','After each answer'],['end','After submit'],['review','Only in review']] : [['end','After submit'],['review','Only in review']]).map(([k, l]) => ({ l, on: s.sol === k, cls: s.sol === k ? 'on' : '', pick: () => set({ sol:k }) })), solL: { each:'after each answer', end:'after submit', review:'only in review' }[s.sol],
+      excl: s.excl, toggleExcl: () => set({ excl: !s.excl }), exclN, dedupe: s.dedupe, toggleDedupe: () => set({ dedupe: !s.dedupe }), dupN,
+      microCount: microOn.length, fmtCount: fmtOn.length,
+      errors: s.tried && errs.length > 0, errList: errs, ready: errs.length === 0,
+      start: () => { if (errs.length) { set({ tried:true }); return; } startWith(build()); },
+      hasSaved: !!s.saved, savedInfo: s.saved ? s.saved.n + ' answered' : '', resume: () => { set({ scr:'test' }); this.tick(); }, saveExit: () => set({ saved: { n: answeredN } }),
+      qn: cur + 1, qTotal: Q.length, answeredN, markedN, unN: Q.length - answeredN, clock: s.timer === 'none' ? 'Untimed' : mm + ':' + ss,
+      palOpen: s.pal, togglePal: () => set({ pal: !s.pal }),
+      cq: q ? { n:cur + 1, q:q[4], micro:MIC[q[3]], diff:DIF[q[1]], fmt:FMT[q[2]], src:SRC[q[0]][3] + (q[0] === 'tp' || q[0] === 'op' || q[0] === 'hi' ? ' · demo stand-in' : ''), srcTone:SRC[q[0]][2],
+        isMatch: q[2] === 'match', pairs: (q[8] || []).map(([a, b]) => ({ a, b })), marked: !!s.mark2[cur], answered, locked, cantClear: !answered || locked,
+        opts: q[5].map((t, i) => ({ k:'ABCD'[i], t, on: s.ans[cur] === i, cls: 'opt' + (showSol ? (i === q[6] ? ' ok' : s.ans[cur] === i ? ' bad' : '') : (s.ans[cur] === i ? ' on' : '')), pick: () => setAns(i) })),
+        showSol, solCls: ok ? 'callout ok' : 'callout bad', verdict: ok ? 'Correct.' : 'Not quite.', why: q[7] } : {},
+      confs: [['sure','Sure'],['half','50-50'],['guess','Guess']].map(([k, l]) => ({ l, on: (s.conf[cur] || 'sure') === k, cls: (s.conf[cur] || 'sure') === k ? 'on' : '', pick: () => set({ conf: { ...s.conf, [cur]: k } }) })),
+      pal: Q.map((_, i) => { const a = s.ans[i] !== undefined, mk2 = !!s.mark2[i], seen = !!s.seen[i]; return { n:i + 1, c: a ? CF[s.conf[i] || 'sure'] : '', cls: 'pq' + (a ? ' ans' : seen ? ' na' : ' nv') + (mk2 ? ' mk' : '') + (i === cur ? ' cur' : ''), label: 'Question ' + (i + 1) + (a ? ', answered' : seen ? ', not answered' : ', not visited') + (mk2 ? ', marked' : ''), go: () => go(i) }; }),
+      onKey: (e) => { const k = e.key.toLowerCase(); const m = { a:0, b:1, c:2, d:3, '1':0, '2':1, '3':2, '4':3 }; if (k in m) setAns(m[k]); else if (k === 'n' || e.key === 'ArrowRight') go(cur + 1); else if (k === 'p' || e.key === 'ArrowLeft') go(cur - 1); else if (k === 'm') set({ mark2: { ...s.mark2, [cur]: !s.mark2[cur] } }); },
+      prev: () => go(cur - 1), isFirst: cur === 0, skip: () => go(cur + 1),
+      next: () => cur === n - 1 ? set({ confirm:true }) : go(cur + 1), nextLabel: cur === n - 1 ? 'Review & submit' : 'Save & next',
+      toggleMark: () => set({ mark2: { ...s.mark2, [cur]: !s.mark2[cur] } }), markLabel: s.mark2[cur] ? 'Unmark' : 'Mark for review',
+      clearAns: () => { const a = { ...s.ans }; delete a[cur]; const c = { ...s.conf }; delete c[cur]; set({ ans:a, conf:c }); },
+      askSubmit: () => set({ confirm:true }), confirmOpen: s.confirm, cancelSubmit: () => set({ confirm:false }), doSubmit: () => this.submit(),
+      R, rtabs: [['an','Analysis'],['sol','Solutions']].map(([k, l]) => ({ l, on: s.rtab === k, cls: 'tab' + (s.rtab === k ? ' on' : ''), pick: () => set({ rtab:k }) })), rAnalysis: s.rtab === 'an', rSolutions: s.rtab === 'sol',
+      solF: [['all','All'],['wrong','Incorrect & skipped']].map(([k, l]) => ({ l, on: s.solF === k, cls: s.solF === k ? 'on' : '', pick: () => set({ solF:k }) })), solList,
+      restart: () => set({ scr:'cfg' }), retestWrong: () => { const w = (s.set || []).filter((pi, i) => s.ans[i] !== POOL[pi][6]); if (w.length) startWith(w); },
+      fbId: s.scr === 'test' ? 'SCR-STU-10' : s.scr === 'res' ? 'SCR-STU-11' : 'SCR-STU-09', fbName: s.scr === 'test' ? 'Test in progress' : s.scr === 'res' ? 'Test results' : 'Create a test',
+      fbCtx: s.scr === 'test' && q ? 'Q' + (cur + 1) + ' · FR-Q' + String((s.set || [])[cur] + 1).padStart(3, '0') + ' · ' + pat[0] : 'Fundamental Rights · ' + pat[0], fbBottom: s.scr === 'test' ? 88 : 20
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova · Design system</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:40px 40px 96px;display:flex;flex-direction:column;gap:24px}
+.sw{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sw span.c{height:56px;border-radius:8px;border:1px solid var(--line)}
+.ty{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.sp{display:flex;align-items:center;gap:12px;font-size:12px}
+.sp span.b{height:12px;background:var(--primary);border-radius:2px}
+@media (max-width:720px){.wrap{padding:20px 16px 96px}.ty{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="wrap">
+<div class="row" style="align-items: flex-end">
+<div style="flex: 1 1 520px"><span class="eyebrow">TestNova design system · v1</span><h1 style="font-size: 30px; margin-top: 6px">Calm, exact, built for long study days</h1><p class="sub" style="margin-top: 8px; max-width: 760px">Ink-and-paper neutrals, one indigo for action, teal reserved for the exam lens, amber for revision. One token sheet drives every screen and both themes.</p></div>
+<button class="btn" onClick="{{ toggleTheme }}">{{ themeLabel }}</button>
+</div>
+
+<section class="card" aria-labelledby="c-h">
+<h2 id="c-h">Colour roles</h2>
+<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))">
+<sc-for list="{{ colors }}" as="c" hint-placeholder-count="12"><div class="sw"><span class="c" style="background: {{ c.v }}"></span><b style="font-size: 13px">{{ c.n }}</b><span class="mono hint">{{ c.t }}</span><span class="hint">{{ c.u }}</span></div></sc-for>
+</div>
+<p class="hint">Meaning is never carried by colour alone: every status also has a word (tag), a pattern (dashed = tentative, dotted = yours) or a position.</p>
+</section>
+
+<div class="grid g2">
+<section class="card" aria-labelledby="t-h">
+<h2 id="t-h">Type</h2>
+<div class="ty"><span class="hint">Page title · Manrope 24/700</span><span style="font-family: var(--font-head); font-size: 24px; font-weight: 700">Fundamental Rights</span></div>
+<div class="ty"><span class="hint">Section · Manrope 17/700</span><span style="font-family: var(--font-head); font-size: 17px; font-weight: 700">Today’s plan</span></div>
+<div class="ty"><span class="hint">Body · Inter 14/1.5</span><span>Coverage says what you studied; accuracy says how you perform.</span></div>
+<div class="ty"><span class="hint">Question · Inter 18/600</span><span style="font-size: 18px; font-weight: 600">Which Article abolishes untouchability?</span></div>
+<div class="ty"><span class="hint">Meta · Inter 12.5</span><span class="muted" style="font-size: 12.5px">Studied 17 Nov · +21 days</span></div>
+<div class="ty"><span class="hint">IDs · JetBrains Mono</span><span class="mono">POL-CON-FR · TN-FB-482113</span></div>
+</section>
+<section class="card" aria-labelledby="s-h">
+<h2 id="s-h">Space, radius, elevation</h2>
+<sc-for list="{{ spaces }}" as="p" hint-placeholder-count="8"><div class="sp"><span class="mono" style="width: 70px">{{ p.n }}</span><span class="b" style="width: {{ p.w }}"></span><span class="hint">{{ p.v }}</span></div></sc-for>
+<div class="row" style="gap: 12px; margin-top: 8px">
+<div class="well" style="border-radius: var(--r-sm)">r-sm 6</div><div class="well" style="border-radius: var(--r-md)">r-md 8</div><div class="well" style="border-radius: var(--r-lg)">r-lg 12</div>
+</div>
+<div class="row" style="gap: 12px">
+<div class="card tight" style="box-shadow: var(--shadow-sm)">shadow-sm · cards rest</div><div class="card tight" style="box-shadow: var(--shadow-md)">shadow-md · popovers</div><div class="card tight" style="box-shadow: var(--shadow-lg)">shadow-lg · dialogs</div>
+</div>
+</section>
+</div>
+
+<section class="card" aria-labelledby="k-h">
+<h2 id="k-h">Components &amp; states</h2>
+<div class="row"><button class="btn btn-primary">Primary</button><button class="btn">Secondary</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-lens">Exam lens</button><button class="btn btn-danger">Destructive</button><button class="btn btn-primary" disabled="disabled">Disabled</button><button class="btn btn-primary" onClick="{{ load }}" disabled="{{ loading }}"><sc-if value="{{ loading }}"><span class="spin"></span></sc-if>{{ loadLabel }}</button></div>
+<div class="row"><span class="tag ok">Official PYQ · verified</span><span class="tag primary">Expert-created</span><span class="tag violet">AI-generated · reviewed</span><span class="tag amber">AI · unreviewed</span><span class="tag lens">Estimated</span><span class="tag">Your result</span><span class="tag bad">Overdue</span></div>
+<div class="row"><button class="chip on">Selected</button><button class="chip">Chip</button><button class="chip lens-on">Group I lens</button><div class="seg" role="group" aria-label="Example"><button class="on">Week</button><button>Month</button></div></div>
+<div class="grid g3">
+<div class="field"><label for="x1">Text field</label><input id="x1" class="input" placeholder="Search topics"></div>
+<div class="field"><label for="x2">With error</label><input id="x2" class="input err" value="ab" aria-invalid="true"><span class="errtxt">At least 8 characters.</span></div>
+<div class="field"><label for="x3">Select</label><select id="x3" class="select"><option>UPSC CSE Prelims</option></select></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Example tabs"><button class="tab on" role="tab" aria-selected="true">Microtopics</button><button class="tab" role="tab" aria-selected="false">Questions</button><button class="tab" role="tab" aria-selected="false">Notes</button></div>
+<div class="grid g3">
+<div class="col"><span class="lbl">Progress</span><div class="bar"><span style="width: 62%"></span></div><div class="bar lens"><span style="width: 80%"></span></div><div class="bar amber"><span style="width: 40%"></span></div></div>
+<div class="col"><span class="lbl">Callouts</span><div class="callout" style="font-size: 12.5px">Info</div><div class="callout amber" style="font-size: 12.5px">Needs attention</div></div>
+<div class="col"><span class="lbl">Heat scale</span><div class="row" style="gap: 4px"><span class="heat h0" style="width: 40px">0</span><span class="heat h1" style="width: 40px">20</span><span class="heat h2" style="width: 40px">45</span><span class="heat h3" style="width: 40px">70</span><span class="heat h4" style="width: 40px">90</span></div></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="st-h">
+<div class="card-h"><h2 id="st-h">Screen states</h2><div class="seg" role="group" aria-label="State"><sc-for list="{{ states }}" as="x" hint-placeholder-count="5"><button class="{{ x.cls }}" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{ x.l }}</button></sc-for></div></div>
+<div class="well" style="min-height: 150px; background: var(--surface); border: 1px solid var(--line)">
+<sc-if value="{{ sLoad }}"><div class="col" style="gap: 10px" aria-busy="true"><span class="skel" style="height: 18px; width: 40%"></span><span class="skel" style="height: 12px; width: 90%"></span><span class="skel" style="height: 12px; width: 70%"></span><span class="skel" style="height: 40px; width: 100%"></span></div></sc-if>
+<sc-if value="{{ sEmpty }}"><div class="empty"><b style="color: var(--ink)">No mistakes yet</b><span>Answer a few questions and anything you miss lands here.</span><a class="btn btn-sm" href="Practice.dc.html">Start practice</a></div></sc-if>
+<sc-if value="{{ sErr }}"><div class="empty" role="alert"><b style="color: var(--danger)">Couldn’t load your plan</b><span>You’re offline. Changes you make are saved and will sync.</span><button class="btn btn-sm" onClick="{{ toDefault }}">Retry</button></div></sc-if>
+<sc-if value="{{ sPartial }}"><div class="callout amber" style="font-size: 13px">Partial data: APPSC Group I papers are still being verified, so coverage is hidden rather than estimated.</div></sc-if>
+<sc-if value="{{ sOk }}"><div class="callout ok" style="font-size: 13px">Saved. Your plan now has 3 bridge blocks.</div></sc-if>
+<sc-if value="{{ sLock }}"><div class="empty"><b style="color: var(--ink)">Staff only</b><span>You don’t have access to the admin console.</span></div></sc-if>
+</div>
+</section>
+
+<section class="card" aria-labelledby="r-h">
+<h2 id="r-h">Rules</h2>
+<div class="grid g3" style="font-size: 13px">
+<div class="col"><b>Data visualisation</b><span class="sub">Each chart answers one question in its title. Units on every axis. Every chart has a text equivalent (aria label or table toggle). Demo data is labelled.</span></div>
+<div class="col"><b>Trust</b><span class="sub">Official, expert, AI-reviewed and AI-unreviewed content always carry a tag. Estimates and your own results are never mixed in one number.</span></div>
+<div class="col"><b>Accessibility</b><span class="sub">WCAG 2.2 AA contrast, 2 px focus ring, 44 px touch targets on mobile, keyboard paths for tests and drag-and-drop, reduced-motion respected.</span></div>
+</div>
+</section>
+</div>
+<dc-import name="Feedback" screen-id="SCR-DOC-01" screen-name="Design system" context="Documentation board" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { dark:false, loading:false, st:'load' }; }
+  renderVals() {
+    const s = this.state;
+    const C = [['Ink','--ink','var(--ink)','Text, selected chips'],['Ink 2','--ink-2','var(--ink-2)','Secondary text'],['Ink 3','--ink-3','var(--ink-3)','Meta, labels'],['Ground','--bg','var(--bg)','Page background'],['Surface','--surface','var(--surface)','Cards'],['Surface 2','--surface-2','var(--surface-2)','Wells, hovers'],['Line','--line','var(--line)','Dividers'],['Primary','--primary','var(--primary)','Actions, progress'],['Primary soft','--primary-soft','var(--primary-soft)','Selected rows'],['Exam lens','--lens','var(--lens)','Cross-exam only'],['Revision','--amber','var(--amber)','Due, tentative'],['Success','--success','var(--success)','Resolved, mastered'],['Danger','--danger','var(--danger)','Overdue, wrong'],['Mentor','--violet','var(--violet)','Mentorship, AI']];
+    const ST = [['load','Loading'],['empty','Empty'],['err','Error / offline'],['partial','Partial data'],['ok','Success'],['lock','Restricted']];
+    return {
+      colors: C.map(([n, t, v, u]) => ({ n, t, v, u })),
+      spaces: [['s1',4],['s2',8],['s3',12],['s4',16],['s5',20],['s6',24],['s8',32],['s10',40]].map(([n, v]) => ({ n, v: v + 'px', w: (v * 3) + 'px' })),
+      themeLabel: s.dark ? 'Light theme' : 'Dark theme',
+      toggleTheme: () => { const d = !s.dark; document.documentElement.classList.toggle('theme-dark', d); try { localStorage.setItem('tn-theme', d ? 'dark' : 'light'); } catch(e) {} this.setState({ dark:d }); },
+      loading: s.loading, loadLabel: s.loading ? 'Saving…' : 'Click: loading state', load: () => { this.setState({ loading:true }); setTimeout(() => this.setState({ loading:false }), 1400); },
+      states: ST.map(([k, l]) => ({ l, on: s.st === k, cls: s.st === k ? 'on' : '', pick: () => this.setState({ st:k }) })),
+      sLoad: s.st === 'load', sEmpty: s.st === 'empty', sErr: s.st === 'err', sPartial: s.st === 'partial', sOk: s.st === 'ok', sLock: s.st === 'lock', toDefault: () => this.setState({ st:'load' })
+    };
+  }
+}
+</script>
+</body>
+</html>

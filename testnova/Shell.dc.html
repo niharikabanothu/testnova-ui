@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestNova navigation</title>
+<script src="./support.js"></script>
+<script src="./home-link.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+.nv{flex:1 1 248px;max-width:264px;min-width:232px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:16px 12px 20px;font-family:var(--font-ui)}
+.nv-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 12px;text-decoration:none;color:var(--ink)}
+.nv-brand:hover{text-decoration:none;color:var(--ink)}
+.nv-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.nv-target{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;margin:0 2px 8px;background:var(--surface-2)}
+.nv-grp{appearance:none;background:none;border:0;display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 8px 6px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);cursor:pointer}
+.nv-grp:hover{color:var(--ink)}
+.nv-item{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;color:var(--ink-2);font-size:13.5px;font-weight:500;text-decoration:none}
+.nv-item:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+.nv-item.on{background:var(--primary-soft);color:var(--primary-strong);font-weight:600}
+.nv-item.off{color:var(--ink-3);cursor:not-allowed}
+.nv-item.off:hover{background:none;color:var(--ink-3)}
+.nv-count{margin-left:auto;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.nv-item.on .nv-count{color:var(--primary-strong)}
+.nv-soon{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--ink-3);border:1px solid var(--line-strong);border-radius:4px;padding:0 4px}
+.nv-top{display:flex;align-items:center;gap:8px}
+.nv-menu{display:none}
+.nv-body{display:flex;flex-direction:column;gap:6px;flex:1 1 auto}
+@media (max-width:720px){.nv{max-width:none;flex-basis:100%;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}.nv-menu{display:inline-flex;margin-left:auto}.nv-body.closed{display:none}.nv-brand{padding:4px}}
+</style>
+</helmet>
+<nav class="nv" aria-label="Main navigation">
+<div class="nv-top">
+<a class="nv-brand" href="Main.dc.html" aria-label="TestNova home">
+<span class="nv-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+<span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-family: var(--font-head); font-weight: 800; font-size: 16px; letter-spacing: -0.02em">TestNova</span><span style="font-size: 11px; color: var(--ink-3)">Study once. Prepare for many.</span></span>
+</a>
+<button class="btn btn-sm nv-menu" aria-expanded="{{ menu }}" aria-controls="nv-body" onClick="{{ toggleMenu }}">{{ menuLabel }}</button>
+</div>
+<div id="nv-body" class="{{ bodyCls }}">
+<div class="nv-target">
+<span class="eyebrow">Primary target</span>
+<span style="font-weight: 700; font-size: 13.5px">TGPSC Group I · Prelims</span>
+<span style="font-size: 12px; color: var(--ink-3)">+4 secondary exams tracked</span>
+<a href="Opportunities.dc.html" style="font-size: 12px; font-weight: 600">Manage exams</a>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+<div>
+<button class="nv-grp" onClick="{{ g.toggle }}" aria-expanded="{{ g.open }}"><span>{{ g.label }}</span><svg class="ico" style="width: 14px; height: 14px; transform: {{ g.rot }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+<sc-if value="{{ it.ready }}" hint-placeholder-val="{{ true }}">
+<a class="{{ it.cls }}" href="{{ it.href }}" aria-current="{{ it.cur }}"><span>{{ it.label }}</span><sc-if value="{{ it.count }}"><span class="nv-count">{{ it.count }}</span></sc-if></a>
+</sc-if>
+<sc-if value="{{ it.soon }}">
+<span class="nv-item off" aria-disabled="true" title="Planned for the next build iteration"><span>{{ it.label }}</span><span class="nv-soon">NEXT</span></span>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div style="flex: 1 1 auto"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 10px">
+<a class="nv-item" href="Admin.dc.html"><span>Admin console</span><span class="nv-count">Staff</span></a>
+<a class="nv-item" href="Mentors.dc.html#mentor"><span>Mentor workspace</span><span class="nv-count">Mentor</span></a>
+</div>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["overview","plan","calendar","assistant","syllabus","tracker","practice","qbank","ca","mains","resources","daily","wrong","cross","opps","exams","analytics","mentors","community","profile"],"default":"overview"},"$preview":{"width":264,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { closed: {}, menu: false }; }
+  renderVals() {
+    const active = this.props.active ?? 'overview';
+    const G = [
+      { id:'ws', label:'Workspace', items:[
+        { id:'overview', label:'Overview', href:'Main.dc.html' },
+        { id:'plan', label:'Study plan', href:'Planner.dc.html' },
+        { id:'calendar', label:'Exam calendar', href:'Calendar.dc.html' },
+        { id:'assistant', label:'Assistant & reflection', href:'Assistant.dc.html' } ] },
+      { id:'prep', label:'Preparation', items:[
+        { id:'syllabus', label:'Unified syllabus', href:'Syllabus.dc.html' },
+        { id:'tracker', label:'Syllabus tracker', href:'Tracker.dc.html' },
+        { id:'practice', label:'Create a test', href:'Practice.dc.html' },
+        { id:'qbank', label:'PYQ bank & mocks', href:'PYQBank.dc.html' },
+        { id:'ca', label:'Current affairs', href:'CurrentAffairs.dc.html' },
+        { id:'mains', label:'Mains & ethics', href:'Mains.dc.html' },
+        { id:'resources', label:'Resources & offline', href:'Resources.dc.html' } ] },
+      { id:'rev', label:'Revision', items:[
+        { id:'daily', label:'Daily revision', href:'Revision.dc.html', count:'8' },
+        { id:'wrong', label:'Wrong answer book', href:'WrongBook.dc.html', count:'24' },
+        { id:'bookmarks', label:'Bookmarks', soon:true } ] },
+      { id:'intel', label:'Intelligence', items:[
+        { id:'cross', label:'Cross-exam intelligence', href:'CrossExam.dc.html' },
+        { id:'opps', label:'Exam opportunities', href:'Opportunities.dc.html' },
+        { id:'exams', label:'Exam explorer', href:'ExamHub.dc.html' },
+        { id:'analytics', label:'Analytics & weekly report', href:'Analytics.dc.html' } ] },
+      { id:'ment', label:'People', items:[
+        { id:'mentors', label:'Mentors & sessions', href:'Mentors.dc.html' },
+        { id:'community', label:'Study circles', href:'Community.dc.html' } ] },
+      { id:'acct', label:'Account', items:[
+        { id:'profile', label:'Profile & settings', href:'Settings.dc.html' } ] }
+    ];
+    const groups = G.map(g => {
+      const open = !this.state.closed[g.id];
+      return { ...g, open, rot: open ? 'none' : 'rotate(-90deg)',
+        toggle: () => this.setState({ closed: { ...this.state.closed, [g.id]: open } }),
+        items: g.items.map(it => ({ ...it, ready: !it.soon, cls: 'nv-item' + (it.id === active ? ' on' : ''), cur: it.id === active ? 'page' : 'false' })) };
+    });
+    return { groups, menu: this.state.menu, menuLabel: this.state.menu ? 'Close menu' : 'Menu', bodyCls: 'nv-body' + (this.state.menu ? '' : ' closed'), toggleMenu: () => this.setState({ menu: !this.state.menu }) };
+  }
+}
+</script>
+</body>
+</html>
